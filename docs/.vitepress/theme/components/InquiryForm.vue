@@ -79,6 +79,7 @@ watch(
 )
 
 const submit = async () => {
+  if (submitting.value) return
   submitting.value = true
   status.value = ''
 
@@ -91,6 +92,18 @@ const submit = async () => {
     return
   }
 
+  // Capture the accepted request's context before awaiting the network.
+  const submission = {
+    _subject: subjectLine.value,
+    subject: subjectLine.value,
+    product: props.productName,
+    recipient: contactEmail,
+    ...form.value,
+    form_name: 'product_inquiry',
+    page_path: route.path.split(/[?#]/)[0],
+    form_locale: effectiveLocale.value
+  }
+
   try {
     const response = await fetch(formspreeEndpoint, {
       method: 'POST',
@@ -98,13 +111,7 @@ const submit = async () => {
         Accept: 'application/json',
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({
-        _subject: subjectLine.value,
-        subject: subjectLine.value,
-        product: props.productName,
-        recipient: contactEmail,
-        ...form.value
-      })
+      body: JSON.stringify(submission)
     })
 
     if (!response.ok) {
@@ -112,9 +119,11 @@ const submit = async () => {
     }
 
     trackEvent('generate_lead', {
-      form_name: 'product_inquiry',
-      product_name: props.productName,
-      destination_country: form.value.country
+      form_name: submission.form_name,
+      product_name: submission.product,
+      page_path: submission.page_path,
+      form_locale: submission.form_locale,
+      destination_country: submission.country
     })
     form.value = { name: '', company: '', email: '', country: '', need: '' }
     statusType.value = 'success'

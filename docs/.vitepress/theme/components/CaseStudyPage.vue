@@ -92,13 +92,13 @@ const articles = [
     summary: 'See how sensors, data loggers, telemetry, alarm rules, and cloud dashboards work together in a real monitoring workflow.'
   },
   {
-    title: 'Bridge Health Monitoring System: What to Track from Construction to Operation',
+    title: 'Bridge Health Monitoring System: Structural & Foundation Measurements from Construction to Operation',
     href: '/solutions/bridge-health-monitoring-system-what-to-track-from-construction-to-operation',
     categoryId: 'monitoring-applications',
     category: 'Monitoring Applications',
-    image: '/images/shared/hero/bridge-infrastructure-hero.jpg',
-    imageAlt: 'Bridge health monitoring system with sensors tracking deformation and structural response',
-    summary: 'A field-focused guide to bridge monitoring points, sensor choices, alarm logic, and long-term maintenance data.'
+    image: '/images/case/bridge-structure/bridge-structure-hero.jpg',
+    imageAlt: 'Bridge health monitoring system tracking structural strain, pier tilt, and foundation deformation',
+    summary: 'How bridge monitoring pairs superstructure strain and vibration with pier tilt, abutment IPI boreholes, and approach settlement arrays.'
   },
   {
     title: 'Dam Safety Monitoring System: How Seepage, Deformation, Rainfall, and Water Level Work Together',
@@ -164,13 +164,22 @@ const articles = [
     summary: 'A buyer-friendly checklist for accuracy, range, temperature stability, communication, installation, and long-term service.'
   },
   {
-    title: 'Flexible Inclinometer vs Traditional Inclinometer',
+    title: 'Flexible Inclinometer (Shape Array) vs Traditional Inclinometer: Engineering & Cost Comparison',
     href: '/solutions/flexible-inclinometer-vs-traditional-inclinometer',
     categoryId: 'product-guides',
     category: 'Product Guides',
-    image: '/images/shared/hero/bridge-infrastructure-hero.jpg',
-    imageAlt: 'Flexible inclinometer compared with traditional inclinometer casing and probe monitoring',
-    summary: 'Compare flexible array systems and traditional inclinometer probes by workflow, risk, labor, data frequency, and life-cycle cost.'
+    image: '/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg',
+    imageAlt: 'SoilCreate SCIS-SAA-02 flexible shape array inclinometer compared with traditional borehole probes',
+    summary: 'Compare shape array inclinometers (SAA), IPI sensor chains, and traditional sliding probes by geometry, casing, reading frequency, and lifecycle cost.'
+  },
+  {
+    title: 'Inclinometer Monitoring Costs: Compare Quotations on the Same Scope',
+    href: '/solutions/inclinometer-monitoring-total-cost-ownership-worksheet',
+    categoryId: 'distributor-procurement-insights',
+    category: 'Distributor & Procurement Insights',
+    image: '/images/products/in-place-inclinometer/in-place-inclinometer-bundle.jpg',
+    imageAlt: 'SoilCreate inclinometer sensor bundle for project cost and quotation comparison',
+    summary: 'Compare manual and automated inclinometer quotations using a two-year worked budget and a common six-line RFQ schedule.'
   },
   {
     title: 'Inclinometer Operation and Error Control: A Field Guide for Reliable Readings',
@@ -186,9 +195,18 @@ const articles = [
     href: '/solutions/inclinometer-selection-guide-deep-excavation-slope-dam-tunnel',
     categoryId: 'product-guides',
     category: 'Product Guides',
-    image: '/images/shared/hero/bridge-infrastructure-hero.jpg',
-    imageAlt: 'Inclinometer selection guide for excavation slope dam and tunnel monitoring projects',
+    image: '/images/home/soilcreate-monitoring-instruments-hero.jpg',
+    imageAlt: 'SoilCreate geotechnical inclinometer and deformation monitoring instrument lineup',
     summary: 'Choose the right inclinometer setup by project risk, installation conditions, data frequency, and procurement priorities.'
+  },
+  {
+    title: 'IPI Acceptance Testing: What to Agree Before Shipment',
+    href: '/solutions/ipi-factory-site-acceptance-test-evidence',
+    categoryId: 'distributor-procurement-insights',
+    category: 'Distributor & Procurement Insights',
+    image: '/images/products/in-place-inclinometer/in-place-inclinometer-sensor-chain.jpg',
+    imageAlt: 'SoilCreate SCIS-IPI-03 in-place inclinometer sensor chain for factory and site handover',
+    summary: 'Define factory and site handover evidence before shipment: serial-number calibration maps, reproducible exports, and exception closeout.'
   },
   {
     title: 'Open-Pit Mine Slope Monitoring: How Automation Reduces Inspection Blind Spots',
@@ -200,13 +218,22 @@ const articles = [
     summary: 'A practical monitoring plan for mine slopes where manual inspection alone can miss deep movement and fast-changing risk.'
   },
   {
-    title: 'Slope Monitoring System: How Deep Displacement, Rainfall, and Groundwater Work Together',
+    title: 'RS485 Inclinometer Integration: Decode One Response Before Connecting the System',
+    href: '/solutions/rs485-modbus-inclinometer-register-map-compatibility',
+    categoryId: 'automation-monitoring-technology',
+    category: 'Automation & Monitoring Technology',
+    image: '/images/products/data-acquisition-monitoring-cloud/data-acquisition-gateway.jpg',
+    imageAlt: 'SoilCreate RS485 data acquisition gateway and Modbus RTU inclinometer integration',
+    summary: 'Verify device register maps, IEEE-754 float decoding, logger settings, and sample exports before ordering an RS-485 inclinometer package.'
+  },
+  {
+    title: 'Slope Monitoring System: Linking Deep Displacement, Rainfall & Groundwater for Landslide Warning',
     href: '/solutions/slope-monitoring-system-how-deep-displacement-rainfall-and-groundwater-work-together',
     categoryId: 'monitoring-applications',
     category: 'Monitoring Applications',
-    image: '/images/shared/hero/bridge-infrastructure-hero.jpg',
-    imageAlt: 'Slope monitoring system combining deep displacement rainfall and groundwater data',
-    summary: 'Understand how slope monitoring teams connect movement, rainfall, groundwater, and alarm rules into one risk picture.'
+    image: '/images/case/slope-landslide/geohazard-pipeline-monitoring.jpg',
+    imageAlt: 'Automated slope and landslide monitoring station deployed along a hillside geohazard zone',
+    summary: 'Correlate deep borehole shear profiles (IPI and SAA) with GNSS surface movement, piezometers, and rainfall intensity.'
   },
   {
     title: 'SoilCreate Inclinometer Selection Guide for Different Geotechnical Projects',
@@ -218,20 +245,20 @@ const articles = [
     summary: 'A procurement guide for matching SoilCreate inclinometer options to site risk, budget, installation limits, and service needs.'
   },
   {
-    title: 'Tunnel Monitoring System: How to Track Convergence and Rock Mass Stability Over Time',
+    title: 'Tunnel Monitoring System: Tracking Convergence, Crown Settlement & Surrounding Ground Stability',
     href: '/solutions/tunnel-monitoring-system-how-to-track-convergence-and-rock-mass-stability-over-time',
     categoryId: 'monitoring-applications',
     category: 'Monitoring Applications',
-    image: '/images/shared/hero/bridge-infrastructure-hero.jpg',
-    imageAlt: 'Tunnel monitoring system tracking convergence deformation and rock mass stability',
-    summary: 'A site-ready guide to tunnel convergence, crown settlement, surrounding rock response, and automated alarm workflows.'
+    image: '/images/case/rail-transit/rail-transit-hero.jpg',
+    imageAlt: 'Underground rail transit tunnel monitored for lining convergence, settlement, and surrounding ground stability',
+    summary: 'Coordinate ring-laid shape array convergence, crown settlement, borehole ground profiles, and excavation-stage alarm rules.'
   },
   {
     title: 'What Is a 3D Flexible Displacement Array (SAA)? A Practical Guide',
     href: '/solutions/what-is-a-3d-flexible-displacement-array-saa-a-practical-guide',
     categoryId: 'inclinometer-basics',
     category: 'Inclinometer Basics',
-    image: '/images/shared/hero/bridge-infrastructure-hero.jpg',
+    image: '/images/products/flexible-inclinometer/flexible-inclinometer-shape-array.jpg',
     imageAlt: '3D flexible displacement array SAA used for automated geotechnical deformation monitoring',
     summary: 'A plain-English guide to SAA systems, how they measure shape and displacement, and where they fit in geotechnical monitoring.'
   },
@@ -245,13 +272,13 @@ const articles = [
     summary: 'A simple guide to inclinometer types, common applications, and why lateral movement data matters for project risk control.'
   },
   {
-    title: 'What Is an In-Place Inclinometer (IPI)? A Practical Guide for Geotechnical Monitoring',
+    title: 'What Is an In-Place Inclinometer (IPI)? Working Principle, Spacing & Field Guide',
     href: '/solutions/what-is-an-in-place-inclinometer-ipi-a-practical-guide-for-geotechnical-monitoring',
-    categoryId: 'inclinometer-basics',
-    category: 'Inclinometer Basics',
-    image: '/images/shared/hero/bridge-infrastructure-hero.jpg',
-    imageAlt: 'In-place inclinometer IPI installed for continuous geotechnical monitoring',
-    summary: 'Learn how IPI systems work, when they beat manual readings, and what buyers should check before procurement.'
+    categoryId: 'product-guides',
+    category: 'Product Guides',
+    image: '/images/products/in-place-inclinometer/in-place-inclinometer-ipi-product.jpg',
+    imageAlt: 'SoilCreate SCIS-IPI-03 in-place inclinometer sensor chain',
+    summary: 'How permanent IPI sensor chains work inside grooved casing, how to plan sensor spacing, and when to specify SCIS-IPI-03.'
   }
 ]
 

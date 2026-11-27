@@ -1,8 +1,9 @@
 ---
 layout: page
 schemaType: product
-title: "Shape Displacement Array SAA for 3D Deformation Monitoring"
-description: "Shape displacement array SAA and flexible inclinometer system for continuous 3D deformation monitoring in tunnels, slopes, embankments, settlement lines, and boreholes."
+title: "Flexible Inclinometer & Shape Array (SAA) | SCIS-SAA-02"
+description: "SCIS-SAA-02 flexible inclinometer and shape array inclinometer (SAA) for 3D borehole displacement, horizontal settlement, and tunnel convergence monitoring. Review specs, RS-485 Modbus integration, and procurement inputs."
+primaryKeyword: "shape array inclinometer"
 category: "Deformation Monitoring"
 subcategory: "Shape Displacement Array / SAA"
 model: "SCIS-SAA-02"
@@ -18,7 +19,7 @@ specs:
 head:
   - - meta
     - name: keywords
-      content: "shape displacement array, SAA inclinometer, 3D flexible inclinometer array, shape displacement array for tunnel convergence, recoverable shape array monitoring, flexible inclinometer for settlement monitoring"
+      content: "shape array inclinometer, flexible inclinometer, shape arrays, shape displacement array, SAA inclinometer, 3D flexible inclinometer array, shape displacement array for tunnel convergence, recoverable shape array monitoring, flexible inclinometer for settlement monitoring"
 ---
 
 <ImportedProductPage product="flexible-inclinometer" />

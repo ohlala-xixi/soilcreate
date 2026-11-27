@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
+import { useRoute } from 'vitepress'
 import { contactEmail, formspreeEndpoint } from '../data/site.js'
 import { trackEvent } from '../utils/tracking.js'
 
@@ -13,6 +14,8 @@ const props = defineProps({
     default: 'en'
   }
 })
+
+const route = useRoute()
 
 const form = ref({
   name: '',
@@ -57,8 +60,21 @@ const copy = computed(() => isSpanish.value
     })
 
 const submit = async () => {
+  if (submitting.value) return
   submitting.value = true
   status.value = ''
+
+  // Capture the accepted request's context before awaiting the network.
+  const submission = {
+    _subject: subjectLine.value,
+    subject: subjectLine.value,
+    product: props.productName,
+    recipient: contactEmail,
+    ...form.value,
+    form_name: 'contact_form',
+    page_path: route.path.split(/[?#]/)[0],
+    form_locale: props.locale
+  }
 
   try {
     const response = await fetch(formspreeEndpoint, {
@@ -67,20 +83,16 @@ const submit = async () => {
         Accept: 'application/json',
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({
-        _subject: subjectLine.value,
-        subject: subjectLine.value,
-        product: props.productName,
-        recipient: contactEmail,
-        ...form.value
-      })
+      body: JSON.stringify(submission)
     })
 
     if (!response.ok) throw new Error('Submission failed')
 
     trackEvent('generate_lead', {
-      form_name: 'contact_form',
-      product_name: props.productName
+      form_name: submission.form_name,
+      product_name: submission.product,
+      page_path: submission.page_path,
+      form_locale: submission.form_locale
     })
     form.value = { name: '', company: '', email: '', phone: '', message: '' }
     statusType.value = 'success'

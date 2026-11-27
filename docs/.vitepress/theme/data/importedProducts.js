@@ -47,13 +47,43 @@ export const importedProducts = {
   },
   'in-place-inclinometer': {
     title: 'In-Place Inclinometer',
-    seoTitle: 'In-Place Inclinometer (IPI) | SoilCreate',
+    seoTitle: 'In-Place Inclinometer (IPI) System | SCIS-IPI-03 | SoilCreate',
     description: 'SCIS-IPI-03 in-place inclinometer for 7x24 deep-displacement monitoring. One RS485 cable chains up to 128 sensors with lightweight carbon-fiber rods, 0.005 mm/m displacement resolution at a 1 m gauge length, and IP68 / 5 MPa protection.',
     category: 'Deformation Monitoring',
     subcategory: 'In-Place Inclinometer',
     model: 'SCIS-IPI-03 · RS485 x128 · Carbon Fiber',
     image: '/images/products/in-place-inclinometer/in-place-inclinometer-sensor-chain.jpg',
     imageAlt: 'In-place inclinometer sensor chain with lightweight rods and RS485 bus cabling',
+    relatedSolutions: [
+      {
+        title: 'What Is an In-Place Inclinometer (IPI)? A Practical Guide',
+        href: '/solutions/what-is-an-in-place-inclinometer-ipi-a-practical-guide-for-geotechnical-monitoring',
+        category: 'Product Guide',
+        image: '/images/products/in-place-inclinometer/in-place-inclinometer-ipi-product.jpg',
+        summary: 'How IPI sensor chains work, spacing design, casing requirements, and when automation beats manual surveys.'
+      },
+      {
+        title: 'IPI Acceptance Testing: What to Agree Before Shipment',
+        href: '/solutions/ipi-factory-site-acceptance-test-evidence',
+        category: 'Procurement & Handover',
+        image: '/images/products/in-place-inclinometer/in-place-inclinometer-sensor-chain.jpg',
+        summary: 'Define factory and site handover evidence, serial-number maps, and reproducible export checks before shipment.'
+      },
+      {
+        title: 'RS485 Inclinometer Integration: Decode One Response First',
+        href: '/solutions/rs485-modbus-inclinometer-register-map-compatibility',
+        category: 'System Integration',
+        image: '/images/products/data-acquisition-monitoring-cloud/data-acquisition-gateway.jpg',
+        summary: 'Verify Modbus RTU register maps, float decoding, and logger compatibility before ordering.'
+      },
+      {
+        title: 'Inclinometer Monitoring Costs: Compare Quotations on the Same Scope',
+        href: '/solutions/inclinometer-monitoring-total-cost-ownership-worksheet',
+        category: 'Procurement Guide',
+        image: '/images/products/in-place-inclinometer/in-place-inclinometer-bundle.jpg',
+        summary: 'Compare manual and automated IPI quotations across equipment, visits, communications, and handover.'
+      }
+    ],
     downloads: [
       {
         name: 'IPI / SAA RS485 Proprietary Protocol',
@@ -107,13 +137,43 @@ export const importedProducts = {
   },
   'flexible-inclinometer': {
     title: 'Flexible Inclinometer (Shape Array, SAA)',
-    seoTitle: 'Flexible Inclinometer / Shape Array SAA | SoilCreate',
+    seoTitle: 'Flexible Inclinometer & Shape Array (SAA) | SCIS-SAA-02 | SoilCreate',
     description: 'SCIS-SAA-02 flexible inclinometer shape array for 3D deformation monitoring. Segmented, recoverable, reusable hardware with +/-0.002 degree repeatability, 0.01 mm/m displacement resolution at a 1 m gauge length, and IP68 / 5 MPa protection.',
     category: 'Deformation Monitoring',
     subcategory: 'Flexible Inclinometer / SAA',
     model: 'SCIS-SAA-02 · 3-Axis · Segmented & Recoverable',
     image: '/images/products/flexible-inclinometer/flexible-inclinometer-shape-array.jpg',
     imageAlt: 'Flexible inclinometer shape array with rigid sensing segments and flexible joints',
+    relatedSolutions: [
+      {
+        title: 'Flexible Inclinometer vs Traditional Inclinometer',
+        href: '/solutions/flexible-inclinometer-vs-traditional-inclinometer',
+        category: 'Product Comparison',
+        image: '/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg',
+        summary: 'Compare shape array inclinometers (SAA), IPI strings, and manual probes by geometry, frequency, and lifecycle cost.'
+      },
+      {
+        title: 'Inclinometer Selection Guide: Excavation, Slope, Dam & Tunnel',
+        href: '/solutions/inclinometer-selection-guide-deep-excavation-slope-dam-tunnel',
+        category: 'Selection Guide',
+        image: '/images/products/flexible-inclinometer/saa-convergence-monitoring.svg',
+        summary: 'Match instrument type to deformation risk, borehole depth, site access, and reporting requirements.'
+      },
+      {
+        title: 'RS485 Inclinometer Integration: Decode One Response First',
+        href: '/solutions/rs485-modbus-inclinometer-register-map-compatibility',
+        category: 'System Integration',
+        image: '/images/products/data-acquisition-monitoring-cloud/data-acquisition-gateway.jpg',
+        summary: 'Check register maps, IEEE-754 float decoding, and logger compatibility for SCIS-SAA-02 Modbus RTU integration.'
+      },
+      {
+        title: 'Inclinometer Monitoring Costs: Compare Quotations on the Same Scope',
+        href: '/solutions/inclinometer-monitoring-total-cost-ownership-worksheet',
+        category: 'Procurement Guide',
+        image: '/images/products/in-place-inclinometer/in-place-inclinometer-bundle.jpg',
+        summary: 'Evaluate hardware, installation, visits, and reuse economics on an apples-to-apples scope.'
+      }
+    ],
     downloads: [
       {
         name: 'Flexible Inclinometer / Shape Array SAA Product Information',

@@ -2284,7 +2284,7 @@ a { text-underline-offset: 3px; }
   font-weight: 620;
   letter-spacing: 0;
   transition: color 0.2s ease;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .sc-company-highlight {
@@ -3726,8 +3726,8 @@ a { text-underline-offset: 3px; }
 .sc-trust-bar {
   gap: 24px;
   justify-content: space-between;
-  flex-wrap: nowrap;
-  white-space: nowrap;
+  flex-wrap: wrap;
+  white-space: normal;
   font-size: 1.05em;
   letter-spacing: 1px;
   font-weight: 500;
@@ -4461,7 +4461,7 @@ a { text-underline-offset: 3px; }
 
 .sc-protocol-heading h2 {
   max-width: var(--sc-content-width);
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .sc-home-data,

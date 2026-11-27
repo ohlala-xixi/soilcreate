@@ -1,8 +1,9 @@
 ---
 layout: page
 schemaType: product
-title: "In-Place Inclinometer IPI for Automated Borehole Monitoring"
-description: "Automated in-place inclinometer IPI sensor chain for real-time borehole displacement monitoring in deep excavations, slopes, tunnels, dams, and retaining walls."
+title: "In-Place Inclinometer (IPI) System | SCIS-IPI-03"
+description: "SCIS-IPI-03 in-place inclinometer (IPI) sensor chain for automated borehole displacement monitoring in deep excavations, slopes, tunnels, and dams. Review specs, casing fit, and RS-485 integration."
+primaryKeyword: "in-place inclinometer"
 category: "Deformation Monitoring"
 subcategory: "In-Place Inclinometer"
 model: "SCIS-IPI-03"
@@ -18,7 +19,7 @@ specs:
 head:
   - - meta
     - name: keywords
-      content: "in-place inclinometer, IPI sensor chain, automated borehole inclinometer monitoring, real-time deep displacement monitoring, RS485 inclinometer, automated retaining wall displacement monitoring"
+      content: "in-place inclinometer, in place inclinometer, IPI sensor chain, SCIS-IPI-03, automated borehole inclinometer monitoring, real-time deep displacement monitoring, RS485 inclinometer, automated retaining wall displacement monitoring"
 ---
 
 <ImportedProductPage product="in-place-inclinometer" />
