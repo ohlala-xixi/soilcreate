@@ -284,6 +284,78 @@ const articles = [
 
 const spanishSolutionArticles = [
   {
+    title: 'Inclinómetro Flexible (Shape Array) vs Inclinómetro Tradicional: Comparativa Técnica y de Costos',
+    href: '/es/solutions/inclinometro-flexible-vs-inclinometro-tradicional',
+    categoryId: 'product-guides',
+    category: 'Guías de productos',
+    image: '/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg',
+    imageAlt: 'Segmentos del inclinómetro flexible Shape Array SCIS-SAA-02 de SoilCreate',
+    summary: 'Compare matrices Shape Array (SAA), cadenas IPI y sondas deslizantes manuales por geometría, tubería, frecuencia de lectura y costo de ciclo de vida.'
+  },
+  {
+    title: '¿Qué es un Inclinómetro Fijo (IPI)? Principio de Funcionamiento, Espaciamiento y Guía de Campo',
+    href: '/es/solutions/que-es-un-inclinometro-fijo-ipi-guia-practica',
+    categoryId: 'product-guides',
+    category: 'Guías de productos',
+    image: '/images/products/in-place-inclinometer/in-place-inclinometer-ipi-product.jpg',
+    imageAlt: 'Cadena de inclinómetro fijo SCIS-IPI-03 de SoilCreate',
+    summary: 'Cómo funciona una cadena IPI dentro de tubería ranurada, diseño de espaciamiento y puntos críticos de instalación.'
+  },
+  {
+    title: 'Sistema de Monitoreo de Túneles: Convergencia, Asentamiento de Clave y Estabilidad del Macizo Rocoso',
+    href: '/es/solutions/sistema-monitoreo-tuneles-convergencia-estabilidad-macizo-rocoso',
+    categoryId: 'monitoring-applications',
+    category: 'Aplicaciones de monitoreo',
+    image: '/images/case/rail-transit/rail-transit-hero.jpg',
+    imageAlt: 'Túnel ferroviario monitoreado para convergencia y estabilidad del macizo',
+    summary: 'Coordine matrices flexibles en anillo, asentamiento de clave, sondeos en portales y alarmas vinculadas al avance del frente.'
+  },
+  {
+    title: 'Sistema de Monitoreo de Salud Estructural de Puentes: Estructura y Cimentación',
+    href: '/es/solutions/sistema-monitoreo-salud-estructural-puentes',
+    categoryId: 'monitoring-applications',
+    category: 'Aplicaciones de monitoreo',
+    image: '/images/case/bridge-structure/bridge-structure-hero.jpg',
+    imageAlt: 'Estructura de puente instrumentada para monitoreo estructural y de cimentación',
+    summary: 'Integre sensores de superestructura con inclinación de pilas, inclinómetros IPI en estribos y matrices SAA en terraplenes de acceso.'
+  },
+  {
+    title: 'Sistema de Monitoreo de Taludes: Desplazamiento Profundo, Lluvia y Agua Subterránea',
+    href: '/es/solutions/sistema-monitoreo-taludes-desplazamiento-lluvia-agua-subterranea',
+    categoryId: 'monitoring-applications',
+    category: 'Aplicaciones de monitoreo',
+    image: '/images/case/slope-landslide/geohazard-pipeline-monitoring.jpg',
+    imageAlt: 'Estación automatizada de monitoreo de taludes y deslizamientos',
+    summary: 'Correlacione perfiles profundos IPI y SAA con estaciones GNSS, piezómetros de presión de poros y lluvia.'
+  },
+  {
+    title: 'Integración de Inclinómetros RS485: Decodifique Una Respuesta Antes de Conectar el Sistema',
+    href: '/es/solutions/integracion-inclinometro-rs485-modbus-mapa-registros',
+    categoryId: 'automation-monitoring-technology',
+    category: 'Automatización y tecnología de monitoreo',
+    image: '/images/products/data-acquisition-monitoring-cloud/data-acquisition-gateway.jpg',
+    imageAlt: 'Gateway de adquisición RS485 de SoilCreate',
+    summary: 'Verifique mapas de registros Modbus RTU, decodificación IEEE-754 y compatibilidad de registradores antes de ordenar.'
+  },
+  {
+    title: 'Pruebas de Aceptación IPI (FAT/SAT): Qué Acordar Antes del Envío',
+    href: '/es/solutions/pruebas-aceptacion-ipi-fat-sat-antes-envio',
+    categoryId: 'distributor-procurement-insights',
+    category: 'Distribuidores y compras técnicas',
+    image: '/images/products/in-place-inclinometer/in-place-inclinometer-sensor-chain.jpg',
+    imageAlt: 'Cadena SCIS-IPI-03 para pruebas de aceptación en fábrica y sitio',
+    summary: 'Defina registros de calibración por serie, verificación en fábrica y entregables reproducibles antes del despacho.'
+  },
+  {
+    title: 'Costos de Monitoreo con Inclinómetro: Compare Cotizaciones con el Mismo Alcance',
+    href: '/es/solutions/costos-monitoreo-inclinometro-comparar-cotizaciones',
+    categoryId: 'distributor-procurement-insights',
+    category: 'Distribuidores y compras técnicas',
+    image: '/images/products/in-place-inclinometer/in-place-inclinometer-bundle.jpg',
+    imageAlt: 'Conjunto de sensores inclinómétricos SoilCreate para planificación presupuestaria',
+    summary: 'Compare ofertas manuales y automatizadas con un presupuesto ejemplo a dos años y una tabla RFQ de seis partidas.'
+  },
+  {
     title: 'Monitoreo de Excavación Profunda con IPI: Datos de Primera Mano del Incidente en la Estación Huajiachi',
     href: '/es/solutions/deep-excavation-monitoring-huajiachi-station-es',
     categoryId: 'solutions-field-notes',

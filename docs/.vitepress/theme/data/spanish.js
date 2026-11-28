@@ -113,6 +113,36 @@ export const spanishProductPages = {
       { label: 'RS485 Proprietary Protocol', href: '/specs/ipi-saa-rs485-proprietary-protocol.pdf' },
       { label: 'Modbus Protocol', href: '/specs/ipi-saa-modbus-protocol.pdf' }
     ],
+    relatedSolutions: [
+      {
+        title: '¿Qué es un inclinómetro fijo (IPI)? Guía práctica',
+        href: '/es/solutions/que-es-un-inclinometro-fijo-ipi-guia-practica',
+        category: 'Guía de producto',
+        image: '/images/products/in-place-inclinometer/in-place-inclinometer-ipi-product.jpg',
+        summary: 'Cómo funciona una cadena de sensores IPI, diseño de espaciamiento, tubería ranurada y cuándo automatizar.'
+      },
+      {
+        title: 'Pruebas de aceptación IPI (FAT/SAT): qué acordar antes del envío',
+        href: '/es/solutions/pruebas-aceptacion-ipi-fat-sat-antes-envio',
+        category: 'Compras y entrega',
+        image: '/images/products/in-place-inclinometer/in-place-inclinometer-sensor-chain.jpg',
+        summary: 'Defina registros de calibración por serie, verificación en fábrica y entregables de recepción en sitio.'
+      },
+      {
+        title: 'Integración de inclinómetros RS485: decodifique una respuesta primero',
+        href: '/es/solutions/integracion-inclinometro-rs485-modbus-mapa-registros',
+        category: 'Integración de sistemas',
+        image: '/images/products/data-acquisition-monitoring-cloud/data-acquisition-gateway.jpg',
+        summary: 'Verifique mapas de registros Modbus RTU, decodificación flotante y compatibilidad con registradores.'
+      },
+      {
+        title: 'Costos de monitoreo con inclinómetro: compare cotizaciones con el mismo alcance',
+        href: '/es/solutions/costos-monitoreo-inclinometro-comparar-cotizaciones',
+        category: 'Guía de compras',
+        image: '/images/products/in-place-inclinometer/in-place-inclinometer-bundle.jpg',
+        summary: 'Compare ofertas manuales y automatizadas IPI cubriendo equipos, visitas, comunicaciones y entrega.'
+      }
+    ],
     related: ['flexible-inclinometer', 'sliding-inclinometer']
   },
   'flexible-inclinometer': {
@@ -144,6 +174,36 @@ export const spanishProductPages = {
       { label: 'Shape Displacement Array (SAA) Datasheet', href: '/specs/flexible-inclinometer.pdf' },
       { label: 'RS485 Proprietary Protocol', href: '/specs/ipi-saa-rs485-proprietary-protocol.pdf' },
       { label: 'Modbus Protocol', href: '/specs/ipi-saa-modbus-protocol.pdf' }
+    ],
+    relatedSolutions: [
+      {
+        title: 'Inclinómetro flexible (Shape Array) vs inclinómetro tradicional',
+        href: '/es/solutions/inclinometro-flexible-vs-inclinometro-tradicional',
+        category: 'Comparativa técnica',
+        image: '/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg',
+        summary: 'Compare matrices SAA, cadenas IPI y sondas manuales por geometría, frecuencia y costo de ciclo de vida.'
+      },
+      {
+        title: 'Sistema de monitoreo de túneles: convergencia y macizo rocoso',
+        href: '/es/solutions/sistema-monitoreo-tuneles-convergencia-estabilidad-macizo-rocoso',
+        category: 'Aplicaciones',
+        image: '/images/case/rail-transit/rail-transit-hero.jpg',
+        summary: 'Cómo las matrices flexibles en anillo y los sondeos IPI siguen la deformación de túneles en obra y operación.'
+      },
+      {
+        title: 'Integración de inclinómetros RS485: decodifique una respuesta primero',
+        href: '/es/solutions/integracion-inclinometro-rs485-modbus-mapa-registros',
+        category: 'Integración de sistemas',
+        image: '/images/products/data-acquisition-monitoring-cloud/data-acquisition-gateway.jpg',
+        summary: 'Verifique mapas de registros Modbus RTU, decodificación IEEE-754 y compatibilidad para SCIS-SAA-02.'
+      },
+      {
+        title: 'Costos de monitoreo con inclinómetro: compare cotizaciones con el mismo alcance',
+        href: '/es/solutions/costos-monitoreo-inclinometro-comparar-cotizaciones',
+        category: 'Guía de compras',
+        image: '/images/products/in-place-inclinometer/in-place-inclinometer-bundle.jpg',
+        summary: 'Evalúe hardware, instalación, visitas de campo y reutilización multiproyecto bajo un alcance uniforme.'
+      }
     ],
     related: ['in-place-inclinometer', 'sliding-inclinometer']
   },

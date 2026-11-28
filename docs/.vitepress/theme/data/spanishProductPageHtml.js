@@ -781,12 +781,104 @@ const ipiReviewedReplacements = [
   ['Confirm the selected model, measurement range, units, temperature range, test duration and calibration conditions before using the specifications below for procurement. Storage specifications apply to the paired controller or data logger.', 'Confirme el modelo, rango de medición, unidades, rango de temperatura, duración del ensayo y condiciones de calibración antes de utilizar estas especificaciones para compras. Las especificaciones de almacenamiento corresponden al controlador o registrador asociado.']
 ]
 
+const wave2aSpanishReplacements = [
+  // IPI Wave 2A additions
+  ['Automated in-place inclinometer (IPI) data between manual surveys', 'Datos automatizados de inclinómetro fijo (IPI) entre mediciones manuales'],
+  ['Procurement &amp; integration checklist', 'Lista de verificación de compras e integración'],
+  ['What to Confirm Before Ordering SCIS-IPI-03', 'Qué confirmar antes de pedir SCIS-IPI-03'],
+  [
+    'Prepare these six project inputs to receive an accurate configuration, cable length, logger recommendation, and acceptance plan. Review our <a href="/solutions/ipi-factory-site-acceptance-test-evidence">IPI acceptance testing guide</a> or <a href="/solutions/inclinometer-monitoring-total-cost-ownership-worksheet">monitoring cost comparison worksheet</a> before finalizing your RFQ.',
+    'Prepare estos seis datos del proyecto para recibir una configuración precisa, longitud de cable, recomendación de registrador y plan de aceptación. Consulte nuestra <a href="/es/solutions/pruebas-aceptacion-ipi-fat-sat-antes-envio">guía de pruebas de aceptación IPI</a> o la <a href="/es/solutions/costos-monitoreo-inclinometro-comparar-cotizaciones">hoja de comparación de costos de monitoreo</a> antes de cerrar su solicitud de cotización.'
+  ],
+  ['aria-label="IPI procurement configuration checklist"', 'aria-label="Lista de configuración de compra IPI"'],
+  ['Configuration item', 'Elemento de configuración'],
+  ['Engineering &amp; procurement input', 'Datos de ingeniería y compra'],
+  ['Borehole &amp; casing geometry', 'Geometría del sondeo y tubería'],
+  ['Total borehole depth, grooved casing internal diameter, expected shear zone depth, and target displacement axis.', 'Profundidad total del sondeo, diámetro interior de la tubería ranurada, profundidad esperada de la zona de corte y eje principal de desplazamiento.'],
+  ['Sensor spacing &amp; count', 'Espaciamiento y cantidad de sensores'],
+  ['Required segment gauge length (0.79 m / 1 m rod options), total active nodes per borehole, and stable bottom reference depth.', 'Longitud de referencia por segmento (opciones de varilla de 0.79 m / 1 m), número total de nodos activos por sondeo y profundidad de referencia estable en el fondo.'],
+  ['RS-485 bus &amp; protocol', 'Bus RS-485 y protocolo'],
+  [
+    'Choice of Modbus RTU or SoilCreate RS-485 protocol, cable lead-out length, and third-party logger model (see <a href="/solutions/rs485-modbus-inclinometer-register-map-compatibility">RS-485 integration checklist</a>).',
+    'Elección de protocolo Modbus RTU o RS-485 SoilCreate, longitud del cable de salida y modelo de registrador de terceros (ver <a href="/es/solutions/integracion-inclinometro-rs485-modbus-mapa-registros">lista de integración RS-485</a>).'
+  ],
+  ['Sampling &amp; power budget', 'Muestreo y presupuesto de energía'],
+  ['Target reading interval, upload schedule, and AC or solar-battery supply sizing including logger and cellular modem draw.', 'Intervalo de lectura objetivo, frecuencia de carga y dimensionamiento de alimentación CA o solar con batería, incluyendo registrador y módem celular.'],
+  ['Installation archive', 'Archivo de instalación'],
+  ['Segment-number-to-depth map, fixed-wheel orientation record, baseline date, and alarm escalation thresholds.', 'Mapa de número de segmento a profundidad, registro de orientación de ruedas fijas, fecha de línea base y umbrales de alarma.'],
+  ['Delivery &amp; handover package', 'Paquete de entrega y recepción'],
+  [
+    'Factory calibration records by serial number, protocol manual revision, and required FAT/SAT deliverables (<a href="#quote-form">request a project quotation</a>).',
+    'Registros de calibración de fábrica por número de serie, revisión del manual de protocolo y entregables FAT/SAT acordados (<a href="#quote-form">solicitar cotización del proyecto</a>).'
+  ],
+  ['What details should we share to quote SCIS-IPI-03 for excavation or slope monitoring?', '¿Qué datos debemos enviar para cotizar SCIS-IPI-03 en excavaciones o taludes?'],
+  [
+    'Share borehole depth, grooved casing size, target sensor spacing, monitoring objective, required reading interval, and whether you will use the SoilCreate logger or connect via RS-485 to an existing data logger. For a real deep-excavation example, see the <a href="/solutions/deep-excavation-monitoring-huajiachi-station">Huajiachi Station IPI field note</a>, or <a href="#quote-form">submit your borehole parameters below</a> for a configuration proposal.',
+    'Indique profundidad del sondeo, tamaño de tubería ranurada, espaciamiento objetivo de sensores, objetivo del monitoreo, intervalo de lectura y si usará el registrador SoilCreate o conexión RS-485 a un registrador existente. Para un caso real en excavación profunda, vea la <a href="/es/solutions/deep-excavation-monitoring-huajiachi-station-es">nota de campo IPI de la Estación Huajiachi</a> o <a href="#quote-form">envíe los parámetros de su sondeo abajo</a>.'
+  ],
+  ['When should a project choose an in-place inclinometer (IPI) over a flexible shape array or manual probe?', '¿Cuándo conviene elegir un inclinómetro fijo (IPI) frente a un Shape Array flexible o una sonda manual?'],
+  [
+    'Choose an in-place inclinometer when you need continuous automated monitoring inside a vertical grooved casing with high resolution for small-to-moderate lateral displacements. Choose a <a href="/products/deformation-monitoring/flexible-inclinometer">flexible shape array (SAA)</a> for horizontal settlement lines, tunnel convergence rings, or large curved deformations. For a deeper technical breakdown, read our <a href="/solutions/what-is-an-in-place-inclinometer-ipi-a-practical-guide-for-geotechnical-monitoring">IPI practical guide</a> and <a href="/solutions/inclinometer-selection-guide-deep-excavation-slope-dam-tunnel">inclinometer selection guide</a>.',
+    'Elija un inclinómetro fijo cuando necesite monitoreo automatizado continuo dentro de una tubería vertical ranurada con alta resolución para desplazamientos laterales pequeños a moderados. Elija un <a href="/es/products/deformation-monitoring/flexible-inclinometer">Shape Array flexible (SAA)</a> para líneas de asentamiento horizontal, anillos de convergencia en túneles o grandes deformaciones curvas. Consulte nuestra <a href="/es/solutions/que-es-un-inclinometro-fijo-ipi-guia-practica">guía práctica de IPI</a> y la comparativa <a href="/es/solutions/inclinometro-flexible-vs-inclinometro-tradicional">SAA vs inclinómetro tradicional</a>.'
+  ],
+  ['What factory and site acceptance documents can be agreed before shipment?', '¿Qué documentos de aceptación en fábrica y en sitio pueden acordarse antes del envío?'],
+  [
+    'You can specify serial-number-matched calibration records, applicable RS-485 / Modbus protocol documentation, a bench decoding sample, and the post-installation segment-to-depth handover package. Use our <a href="/solutions/ipi-factory-site-acceptance-test-evidence">IPI acceptance testing guide</a> to align FAT/SAT scope before ordering.',
+    'Puede especificar registros de calibración asociados al número de serie, documentación aplicable del protocolo RS-485 / Modbus, una muestra de decodificación en banco y el archivo postinstalación de segmento a profundidad. Use nuestra <a href="/es/solutions/pruebas-aceptacion-ipi-fat-sat-antes-envio">guía de pruebas de aceptación IPI</a> para acordar el alcance FAT/SAT antes de ordenar.'
+  ],
+  // SAA Wave 2A additions
+  ['3D shape array inclinometer: segmented, recoverable &amp; multi-mode', 'Inclinómetro flexible Shape Array 3D: segmentado, recuperable y multimodo'],
+  ['Procurement configuration', 'Configuración de compra'],
+  ['Project Inputs to Specify SCIS-SAA-02', 'Datos del proyecto para especificar SCIS-SAA-02'],
+  [
+    'Share these six items with our engineering team to size array length, segment spacing, conduit hardware, and logger integration. Comparing options? Read <a href="/solutions/flexible-inclinometer-vs-traditional-inclinometer">Flexible Inclinometer vs Traditional Inclinometer</a> or the <a href="/solutions/inclinometer-selection-guide-deep-excavation-slope-dam-tunnel">inclinometer selection guide</a>.',
+    'Comparta estos seis datos con nuestro equipo de ingeniería para definir la longitud de la matriz, el espaciamiento de segmentos, los conductos y la integración del registrador. ¿Está comparando opciones? Lea <a href="/es/solutions/inclinometro-flexible-vs-inclinometro-tradicional">Inclinómetro flexible vs inclinómetro tradicional</a> o la <a href="/es/solutions/que-es-un-inclinometro-fijo-ipi-guia-practica">guía práctica de IPI</a>.'
+  ],
+  ['aria-label="SAA procurement configuration checklist"', 'aria-label="Lista de configuración de compra SAA"'],
+  ['Selection item', 'Elemento de selección'],
+  ['Confirm before ordering', 'Confirmar antes de pedir'],
+  ['Layout &amp; reference point', 'Trazado y punto de referencia'],
+  ['Vertical borehole, horizontal settlement trench, or tunnel convergence ring; define the stable reference end and survey datum.', 'Sondeo vertical, zanja de asentamiento horizontal o anillo de convergencia de túnel; defina el extremo de referencia estable y el datum topográfico.'],
+  ['Active length &amp; segment spacing', 'Longitud activa y espaciamiento de segmentos'],
+  ['Total monitored length and preferred segment length (0.3 m, 0.5 m, or 1 m) based on spatial resolution and expected bending curve.', 'Longitud total monitoreada y longitud de segmento deseada (0.3 m, 0.5 m o 1 m) según la resolución espacial y la curvatura esperada.'],
+  ['Conduit &amp; installation method', 'Conducto y método de instalación'],
+  ['Casing internal diameter for vertical installs or PVC conduit kit and pulling access for horizontal runs (minimum bend radius ≥ 0.3 m).', 'Diámetro interior del casing para instalación vertical, o kit de conducto PVC y acceso de tracción para trazados horizontales (radio mínimo de curvatura ≥ 0.3 m).'],
+  ['RS-485 &amp; Modbus RTU integration', 'Integración RS-485 y Modbus RTU'],
+  [
+    'SoilCreate controller/cloud or third-party data logger connection, lead-out cable length, and register-map check (see <a href="/solutions/rs485-modbus-inclinometer-register-map-compatibility">RS-485 integration guide</a>).',
+    'Controlador/nube SoilCreate o conexión a registrador de terceros, longitud del cable de salida y revisión del mapa de registros (ver <a href="/es/solutions/integracion-inclinometro-rs485-modbus-mapa-registros">guía de integración RS-485</a>).'
+  ],
+  ['Water-pressure protection', 'Protección contra presión de agua'],
+  ['Standard IP68 / 5 MPa rating or 8 MPa project configuration for deep boreholes and high groundwater head.', 'Protección estándar IP68 / 5 MPa o configuración de proyecto de 8 MPa para sondeos profundos y alta carga hidráulica.'],
+  ['Recovery &amp; redeployment plan', 'Plan de recuperación y reutilización'],
+  [
+    'Confirm casing/conduit accessibility and end-of-project retrieval requirements (<a href="#quote-form">request a tailored SAA quotation</a>).',
+    'Confirme el acceso al casing o conducto y los requisitos de recuperación al final del proyecto (<a href="#quote-form">solicitar cotización personalizada de SAA</a>).'
+  ],
+  ['What information should I send to configure a shape array inclinometer (SCIS-SAA-02)?', '¿Qué información debo enviar para configurar un inclinómetro flexible Shape Array (SCIS-SAA-02)?'],
+  [
+    'Provide the deployment mode (vertical borehole, horizontal settlement line, or tunnel ring), total active length, desired segment spacing (0.3 m, 0.5 m, or 1 m), casing or conduit size, expected water depth/pressure, and whether you need a SoilCreate data logger or RS-485 integration into your own SCADA/logger. <a href="#quote-form">Send these inputs via the inquiry form below</a> for a project bill of materials.',
+    'Indique el modo de despliegue (sondeo vertical, línea de asentamiento horizontal o anillo de túnel), longitud activa total, espaciamiento deseado (0.3 m, 0.5 m o 1 m), diámetro de casing o conducto, presión de agua esperada y si requiere registrador SoilCreate o integración RS-485 en su SCADA/registrador. <a href="#quote-form">Envíe estos datos en el formulario inferior</a> para recibir la lista de materiales del proyecto.'
+  ],
+  ['How does SCIS-SAA-02 connect to third-party data loggers via RS-485 / Modbus RTU?', '¿Cómo se conecta SCIS-SAA-02 a registradores de terceros mediante RS-485 / Modbus RTU?'],
+  [
+    'SCIS-SAA-02 communicates over an RS-485 bus with Modbus RTU or documented SoilCreate protocol support. Download the protocol manuals in the <a href="#downloads">Downloads &amp; Resources</a> section below and review our <a href="/solutions/rs485-modbus-inclinometer-register-map-compatibility">RS-485 inclinometer integration guide</a> to confirm register maps, float decoding, and logger settings before deployment.',
+    'SCIS-SAA-02 se comunica mediante bus RS-485 con soporte Modbus RTU o protocolo documentado de SoilCreate. Descargue los manuales en la sección <a href="#downloads">Descargas y recursos</a> y consulte nuestra <a href="/es/solutions/integracion-inclinometro-rs485-modbus-mapa-registros">guía de integración RS-485</a> para confirmar mapas de registros, decodificación flotante y ajustes antes del despliegue.'
+  ],
+  ['How does a shape array inclinometer compare with a traditional sliding inclinometer?', '¿Cómo se compara un inclinómetro flexible Shape Array con un inclinómetro deslizante tradicional?'],
+  [
+    'A shape array inclinometer remains installed for continuous automated 3D profile reconstruction and works vertically, horizontally, or around curved tunnel rings, whereas a traditional sliding inclinometer requires periodic manual borehole surveys. See our detailed comparison in <a href="/solutions/flexible-inclinometer-vs-traditional-inclinometer">Flexible Inclinometer vs Traditional Inclinometer</a>.',
+    'Un inclinómetro flexible Shape Array permanece instalado para reconstruir perfiles 3D de forma continua y funciona en vertical, horizontal o alrededor de anillos de túnel, mientras que el inclinómetro deslizante tradicional requiere campañas manuales periódicas en sondeo. Vea la comparativa detallada en <a href="/es/solutions/inclinometro-flexible-vs-inclinometro-tradicional">Inclinómetro flexible vs inclinómetro tradicional</a>.'
+  ]
+]
+
 export const spanishProductPageHtml = {
   'sliding-inclinometer': applyReplacements(rasberProductPages['sliding-inclinometer'], [
     ...commonReplacements,
     ...slidingReplacements
   ]),
   'in-place-inclinometer': applyReplacements(rasberProductPages['in-place-inclinometer'], [
+    ...wave2aSpanishReplacements,
     ...ipiReviewedReplacements,
     ...commonReplacements,
     ...ipiExtendedReplacements,
@@ -794,6 +886,7 @@ export const spanishProductPageHtml = {
     ...ipiReplacements
   ]),
   'flexible-inclinometer': applyReplacements(rasberProductPages['flexible-inclinometer'], [
+    ...wave2aSpanishReplacements,
     ...commonReplacements,
     ...flexibleExtendedReplacements,
     ...flexibleResidualReplacements,

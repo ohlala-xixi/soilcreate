@@ -285,6 +285,7 @@ const relatedProducts = computed(() =>
 )
 
 const relatedSolutions = computed(() => {
+  if (isSpanish.value && spanishItem.value?.relatedSolutions?.length) return spanishItem.value.relatedSolutions.slice(0, 4)
   if (item.value?.relatedSolutions?.length) return item.value.relatedSolutions.slice(0, 4)
   if (item.value.category === 'Deformation Monitoring') return defaultRelatedSolutions.deformation
   if (item.value.category === 'Settlement & Tilt Monitoring') return defaultRelatedSolutions.settlement
