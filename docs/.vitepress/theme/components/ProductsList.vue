@@ -30,7 +30,15 @@ const copy = computed(() => isSpanish.value
       viewDetails: 'Ver detalles',
       quote: 'Cotizar',
       emptyTitle: 'No hay productos directos en esta categoría',
-      emptyCopy: 'Seleccione una subcategoría relacionada o vuelva a todos los productos.'
+      emptyCopy: 'Seleccione una subcategoría relacionada o vuelva a todos los productos.',
+      stockBarStockNum: '3,000 m+',
+      stockBarStockLabel: 'En stock (SAA + IPI)',
+      stockBarStockNote: 'Envío desde 3 días',
+      stockBarTechNum: '100%',
+      stockBarTechLabel: 'I+D propia',
+      stockBarTechNote: 'Sin caja negra · Memoria local 16 GB',
+      stockBarCta: 'Consultar stock y envío →',
+      stockBarProduct: 'Consulta de stock y envío rápido (SAA / IPI)'
     }
   : {
       title: 'Products',
@@ -44,7 +52,15 @@ const copy = computed(() => isSpanish.value
       viewDetails: 'View Details',
       quote: 'Quote',
       emptyTitle: 'No direct products in this category',
-      emptyCopy: 'Choose a related subcategory or return to all products.'
+      emptyCopy: 'Choose a related subcategory or return to all products.',
+      stockBarStockNum: '3,000 m+',
+      stockBarStockLabel: 'Ready Stock (SAA + IPI)',
+      stockBarStockNote: 'Dispatch from 3 days',
+      stockBarTechNum: '100%',
+      stockBarTechLabel: 'In-House R&D',
+      stockBarTechNote: 'Zero Black-Box · 16 GB Gap Protection',
+      stockBarCta: 'Check Stock & Dispatch →',
+      stockBarProduct: 'Ready-Stock Dispatch Inquiry (SAA / IPI)'
     })
 
 const productFilterIds = (product) => [
@@ -106,6 +122,15 @@ const toggleCategory = (categoryId) => {
   </div>
 
   <main class="sc-container sc-products-page">
+    <div class="sc-v3-oneline-bar sc-v3-oneline-bar--catalog">
+      <div class="sc-v3-oneline-copy">
+        <span><strong class="sc-v3-accent">{{ copy.stockBarStockNum }}</strong> <strong>{{ copy.stockBarStockLabel }}</strong> · {{ copy.stockBarStockNote }}</span>
+        <span class="sc-v3-oneline-sep" aria-hidden="true">|</span>
+        <span><strong class="sc-v3-accent">{{ copy.stockBarTechNum }}</strong> <strong>{{ copy.stockBarTechLabel }}</strong> · {{ copy.stockBarTechNote }}</span>
+      </div>
+      <button type="button" class="sc-v3-oneline-cta" @click="openInquiry(copy.stockBarProduct)">{{ copy.stockBarCta }}</button>
+    </div>
+
     <div class="sc-catalog-layout">
       <aside class="sc-sidebar" :aria-label="copy.sidebarAria">
         <div class="sc-sidebar-header">{{ copy.sidebar }}</div>

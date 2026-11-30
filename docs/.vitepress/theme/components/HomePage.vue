@@ -51,6 +51,20 @@ const copy = computed(() => isSpanish.value
       hotProducts: 'Productos principales',
       viewDetails: 'Ver detalles ➔',
       exploreMore: 'Explorar mas',
+      checkStockCta: 'Consultar stock y envio →',
+      stockInquiryProduct: 'Consulta de stock y envio rapido (SAA / IPI)',
+      pillars: [
+        {
+          num: '3,000 m+',
+          title: 'En stock · Envío desde 3 días',
+          desc: 'Inventario combinado SAA e IPI listo en almacén: configuraciones estándar calibradas y listas para envío aéreo, sin esperas de 6 a 10 semanas.'
+        },
+        {
+          num: '100%',
+          title: 'I+D propia · Control total de datos',
+          desc: 'Protocolo abierto RS485/Modbus sin caja negra, respaldado por memoria local de 16 GB y reanudación automática contra pérdida de datos.'
+        }
+      ],
       primaryActionLabel: 'Cases',
       primaryActionHref: '/es/cases'
     }
@@ -64,6 +78,20 @@ const copy = computed(() => isSpanish.value
       hotProducts: 'Our Hot Products',
       viewDetails: 'View Details ➔',
       exploreMore: 'Explore More',
+      checkStockCta: 'Check Stock & Dispatch →',
+      stockInquiryProduct: 'Ready-Stock Dispatch Inquiry (SAA / IPI)',
+      pillars: [
+        {
+          num: '3,000 m+',
+          title: 'Ready Stock · Dispatch from 3 Days',
+          desc: 'Combined SAA & IPI factory inventory—standard configs calibrated and air-freight ready without 6–10 week wait times.'
+        },
+        {
+          num: '100%',
+          title: 'In-House R&D · Full Data Control',
+          desc: 'Open RS485/Modbus with zero black-box lock-in, backed by 16 GB local buffering & auto-resume against data gaps.'
+        }
+      ],
       primaryActionLabel: 'Cases',
       primaryActionHref: '/cases'
     })
@@ -154,6 +182,26 @@ const localizedHotProducts = computed(() => {
 
   <CompanyCapabilities class="sc-home-authority-block" :locale="props.locale" :show-profile="false" :show-services="false" />
 
+  <section class="sc-v3-pillars-band" :aria-label="isSpanish ? 'Ventajas clave de inventario e I+D' : 'Core inventory and R&D advantages'">
+    <div class="sc-v3-pillars-inner">
+      <div class="sc-v3-pillar-col">
+        <div class="sc-v3-pillar-top">
+          <span class="sc-v3-pillar-num">{{ copy.pillars[0].num }}</span>
+          <span class="sc-v3-pillar-title">{{ copy.pillars[0].title }}</span>
+        </div>
+        <p class="sc-v3-pillar-desc">{{ copy.pillars[0].desc }}</p>
+      </div>
+      <div class="sc-v3-pillar-div" aria-hidden="true"></div>
+      <div class="sc-v3-pillar-col">
+        <div class="sc-v3-pillar-top">
+          <span class="sc-v3-pillar-num">{{ copy.pillars[1].num }}</span>
+          <span class="sc-v3-pillar-title">{{ copy.pillars[1].title }}</span>
+        </div>
+        <p class="sc-v3-pillar-desc">{{ copy.pillars[1].desc }}</p>
+      </div>
+    </div>
+  </section>
+
   <section class="sc-categories">
     <div class="sc-section-title">
       <h2>{{ copy.hotProducts }}</h2>
@@ -189,8 +237,9 @@ const localizedHotProducts = computed(() => {
       </a>
     </div>
 
-    <div class="sc-explore-wrapper">
+    <div class="sc-explore-wrapper sc-v3-explore-row">
       <a :href="isSpanish ? '/es/products/' : '/products/'" class="sc-btn-primary">{{ copy.exploreMore }}</a>
+      <button type="button" class="sc-v3-btn-ghost sc-js-enquiry" :data-product="copy.stockInquiryProduct">{{ copy.checkStockCta }}</button>
     </div>
   </section>
 

@@ -29,6 +29,7 @@ const form = ref({
   country: '',
   need: ''
 })
+const urgent = ref(false)
 const submitting = ref(false)
 const status = ref('')
 const statusType = ref('success')
@@ -51,6 +52,12 @@ const copy = computed(() => isSpanish.value
       submit: 'Enviar solicitud',
       emailDirectly: 'Enviar correo',
       contact: 'Contacto',
+      urgentLabel: 'Proyecto urgente — priorizar verificación de stock y envío aéreo rápido',
+      trustCards: [
+        { accent: '3,000 m+', title: 'En stock', sub: 'Inventario SAA e IPI en almacén' },
+        { accent: '3 días', title: 'Envío rápido', sub: 'Estándar calibrado' },
+        { accent: 'Sin', title: 'caja negra', sub: 'I+D propia · RS485 abierto' }
+      ],
       success: 'Solicitud enviada. Nuestro equipo respondera por correo.',
       error: 'El envio fallo. Por favor escribanos por email o intente nuevamente.'
     }
@@ -67,6 +74,12 @@ const copy = computed(() => isSpanish.value
       submit: 'Send inquiry',
       emailDirectly: 'Email directly',
       contact: 'Contact',
+      urgentLabel: 'Urgent project schedule — prioritize ready-stock check & fastest air dispatch',
+      trustCards: [
+        { accent: '3,000 m+', title: 'In Stock', sub: 'SAA & IPI factory inventory' },
+        { accent: '3-Day', title: 'Fast Dispatch', sub: 'Standard configs, calibrated' },
+        { accent: 'Zero', title: 'Black-Box', sub: 'In-house R&D · open RS485' }
+      ],
       success: 'Inquiry sent. Our team will respond by email.',
       error: 'Submission failed. Please email us directly or try again later.'
     })
@@ -99,6 +112,7 @@ const submit = async () => {
     product: props.productName,
     recipient: contactEmail,
     ...form.value,
+    urgent_dispatch: urgent.value ? 'yes' : 'no',
     form_name: 'product_inquiry',
     page_path: route.path.split(/[?#]/)[0],
     form_locale: effectiveLocale.value
@@ -126,6 +140,7 @@ const submit = async () => {
       destination_country: submission.country
     })
     form.value = { name: '', company: '', email: '', country: '', need: '' }
+    urgent.value = false
     statusType.value = 'success'
     status.value = copy.value.success
     emit('submitted')
@@ -144,6 +159,13 @@ const submit = async () => {
     <p class="section-copy">
       {{ copy.intro }}
     </p>
+
+    <div class="sc-v3-form-trust">
+      <div v-for="card in copy.trustCards" :key="card.title" class="sc-v3-form-trust-cell">
+        <div class="sc-v3-form-trust-val"><span>{{ card.accent }}</span> {{ card.title }}</div>
+        <div class="sc-v3-form-trust-sub">{{ card.sub }}</div>
+      </div>
+    </div>
 
     <form class="form-grid" @submit.prevent="submit">
       <label>
@@ -174,6 +196,11 @@ const submit = async () => {
           required
           :placeholder="copy.placeholder"
         />
+      </label>
+
+      <label class="full sc-v3-urgent-check">
+        <input v-model="urgent" type="checkbox" />
+        <span>{{ copy.urgentLabel }}</span>
       </label>
 
       <div class="full cta-row">

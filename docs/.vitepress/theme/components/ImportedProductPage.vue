@@ -44,11 +44,19 @@ const measurementTermsFaq = {
   </div>
 </details>`
 }
+const stockAdvantageBarHtml = {
+  en: `<div class="sc-v3-pdp-bar-wrap"><div class="container"><div class="sc-v3-oneline-bar"><div class="sc-v3-oneline-copy"><span><strong class="sc-v3-accent">3,000 m+</strong> <strong>Ready Stock (SAA + IPI)</strong> &middot; Dispatch from 3 days</span><span class="sc-v3-oneline-sep" aria-hidden="true">|</span><span><strong class="sc-v3-accent">100%</strong> <strong>In-House R&amp;D</strong> &middot; Zero Black-Box &middot; 16 GB Gap Protection</span></div><a href="#quote-form" class="sc-v3-oneline-cta">Check Stock &amp; Quote &rarr;</a></div></div></div>\n\n`,
+  es: `<div class="sc-v3-pdp-bar-wrap"><div class="container"><div class="sc-v3-oneline-bar"><div class="sc-v3-oneline-copy"><span><strong class="sc-v3-accent">3,000 m+</strong> <strong>En stock (SAA + IPI)</strong> &middot; Envío desde 3 días</span><span class="sc-v3-oneline-sep" aria-hidden="true">|</span><span><strong class="sc-v3-accent">100%</strong> <strong>I+D propia</strong> &middot; Sin caja negra &middot; Memoria local 16 GB</span></div><a href="#quote-form" class="sc-v3-oneline-cta">Consultar stock y cotizar &rarr;</a></div></div></div>\n\n`
+}
 const rawHtml = computed(() => {
-  const html = (isSpanish.value && spanishProductPageHtml[props.product]) || rasberProductPages[props.product] || ''
-  return props.product === 'flexible-inclinometer'
-    ? html.replace(/(<div class="faq-list reveal">\s*)/, `$1${measurementTermsFaq[isSpanish.value ? 'es' : 'en']}\n      `)
-    : html
+  let html = (isSpanish.value && spanishProductPageHtml[props.product]) || rasberProductPages[props.product] || ''
+  if (props.product === 'flexible-inclinometer') {
+    html = html.replace(/(<div class="faq-list reveal">\s*)/, `$1${measurementTermsFaq[isSpanish.value ? 'es' : 'en']}\n      `)
+  }
+  if (['flexible-inclinometer', 'in-place-inclinometer'].includes(props.product) && html.includes('<!-- ====== OVERVIEW ====== -->')) {
+    html = html.replace('<!-- ====== OVERVIEW ====== -->', `${stockAdvantageBarHtml[isSpanish.value ? 'es' : 'en']}<!-- ====== OVERVIEW ====== -->`)
+  }
+  return html
 })
 const spanishProductByHref = computed(() => Object.fromEntries(spanishProductCards.map((product) => [product.href.replace('/es', ''), product])))
 const localizedHref = (href) => {

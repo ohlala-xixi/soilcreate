@@ -59,7 +59,9 @@ const copy = computed(() => {
           '2016 Fundada',
           '500+ Socios',
           '200+ Patentes y derechos de software',
-          '70,000+ Puntos de monitoreo anuales'
+          '70,000+ Puntos de monitoreo anuales',
+          '3,000 m+ en stock (SAA + IPI) · Envío desde 3 días',
+          'I+D 100% propia · Control total de datos, sin caja negra ni vacíos'
         ],
         note: 'Estos logros se basan en implementacion real de ingenieria y experiencia de monitoreo a largo plazo.',
         credentialsLabel: 'Capacidades de ingenieria',
@@ -83,7 +85,9 @@ const copy = computed(() => {
           '2016 Founded',
           '500+ Partners',
           '200+ Patents & Software Copyrights',
-          '70,000+ Annual Monitoring Points'
+          '70,000+ Annual Monitoring Points',
+          '3,000 m+ Ready Stock (SAA + IPI) · Dispatch from 3 Days',
+          '100% In-House R&D · Full Data Control, Zero Black-Box, Gap-Protected'
         ],
         note: 'These achievements are based on real engineering deployment and long-term monitoring experience around the world.',
         credentialsLabel: 'Engineering capabilities',
