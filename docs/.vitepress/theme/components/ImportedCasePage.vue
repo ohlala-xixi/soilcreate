@@ -207,7 +207,7 @@ const spanishTextMap = {
   'VW + water': 'VW + agua',
   'Line cloud': 'Nube de linea',
   'Slope block': 'Bloque de talud',
-  'SAA profile': 'Perfil SAA',
+  'FI profile': 'Perfil FI',
   'Water + rain': 'Agua + lluvia',
   'Warning rule': 'Regla de alerta',
   'Dam body': 'Cuerpo de presa',

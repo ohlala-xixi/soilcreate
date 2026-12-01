@@ -164,13 +164,13 @@ const articles = [
     summary: 'A buyer-friendly checklist for accuracy, range, temperature stability, communication, installation, and long-term service.'
   },
   {
-    title: 'Flexible Inclinometer (Shape Array) vs Traditional Inclinometer: Engineering & Cost Comparison',
+    title: 'Flexible Inclinometer vs Traditional Inclinometer: Engineering & Cost Comparison',
     href: '/solutions/flexible-inclinometer-vs-traditional-inclinometer',
     categoryId: 'product-guides',
     category: 'Product Guides',
     image: '/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg',
-    imageAlt: 'SoilCreate SCIS-SAA-02 flexible shape array inclinometer compared with traditional borehole probes',
-    summary: 'Compare shape array inclinometers (SAA), IPI sensor chains, and traditional sliding probes by geometry, casing, reading frequency, and lifecycle cost.'
+    imageAlt: 'SoilCreate SCIS-FI-02 flexible inclinometer compared with traditional borehole probes',
+    summary: 'Compare flexible inclinometers, IPI sensor chains, and traditional sliding probes by geometry, casing, reading frequency, and lifecycle cost.'
   },
   {
     title: 'Inclinometer Monitoring Costs: Compare Quotations on the Same Scope',
@@ -233,7 +233,7 @@ const articles = [
     category: 'Monitoring Applications',
     image: '/images/case/slope-landslide/geohazard-pipeline-monitoring.jpg',
     imageAlt: 'Automated slope and landslide monitoring station deployed along a hillside geohazard zone',
-    summary: 'Correlate deep borehole shear profiles (IPI and SAA) with GNSS surface movement, piezometers, and rainfall intensity.'
+    summary: 'Correlate deep borehole shear profiles (IPI and FI) with GNSS surface movement, piezometers, and rainfall intensity.'
   },
   {
     title: 'SoilCreate Inclinometer Selection Guide for Different Geotechnical Projects',
@@ -251,16 +251,16 @@ const articles = [
     category: 'Monitoring Applications',
     image: '/images/case/rail-transit/rail-transit-hero.jpg',
     imageAlt: 'Underground rail transit tunnel monitored for lining convergence, settlement, and surrounding ground stability',
-    summary: 'Coordinate ring-laid shape array convergence, crown settlement, borehole ground profiles, and excavation-stage alarm rules.'
+    summary: 'Coordinate ring-laid flexible array convergence, crown settlement, borehole ground profiles, and excavation-stage alarm rules.'
   },
   {
-    title: 'What Is a 3D Flexible Displacement Array (SAA)? A Practical Guide',
+    title: 'What Is a 3D Flexible Displacement Array? A Practical Guide',
     href: '/solutions/what-is-a-3d-flexible-displacement-array-saa-a-practical-guide',
     categoryId: 'inclinometer-basics',
     category: 'Inclinometer Basics',
-    image: '/images/products/flexible-inclinometer/flexible-inclinometer-shape-array.jpg',
-    imageAlt: '3D flexible displacement array SAA used for automated geotechnical deformation monitoring',
-    summary: 'A plain-English guide to SAA systems, how they measure shape and displacement, and where they fit in geotechnical monitoring.'
+    image: '/images/products/flexible-inclinometer/flexible-inclinometer.jpg',
+    imageAlt: '3D flexible displacement array FI used for automated geotechnical deformation monitoring',
+    summary: 'A plain-English guide to FI systems, how they measure shape and displacement, and where they fit in geotechnical monitoring.'
   },
   {
     title: 'What Is a Geotechnical Inclinometer? Types, Uses, and Monitoring Value',
@@ -284,13 +284,13 @@ const articles = [
 
 const spanishSolutionArticles = [
   {
-    title: 'Inclinómetro Flexible (Shape Array) vs Inclinómetro Tradicional: Comparativa Técnica y de Costos',
+    title: 'Inclinómetro Flexible vs Inclinómetro Tradicional: Comparativa Técnica y de Costos',
     href: '/es/solutions/inclinometro-flexible-vs-inclinometro-tradicional',
     categoryId: 'product-guides',
     category: 'Guías de productos',
     image: '/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg',
-    imageAlt: 'Segmentos del inclinómetro flexible Shape Array SCIS-SAA-02 de SoilCreate',
-    summary: 'Compare matrices Shape Array (SAA), cadenas IPI y sondas deslizantes manuales por geometría, tubería, frecuencia de lectura y costo de ciclo de vida.'
+    imageAlt: 'Segmentos del inclinómetro flexible SCIS-FI-02 de SoilCreate',
+    summary: 'Compare matrices de inclinómetros flexibles, cadenas IPI y sondas deslizantes manuales por geometría, tubería, frecuencia de lectura y costo de ciclo de vida.'
   },
   {
     title: '¿Qué es un Inclinómetro Fijo (IPI)? Principio de Funcionamiento, Espaciamiento y Guía de Campo',
@@ -317,7 +317,7 @@ const spanishSolutionArticles = [
     category: 'Aplicaciones de monitoreo',
     image: '/images/case/bridge-structure/bridge-structure-hero.jpg',
     imageAlt: 'Estructura de puente instrumentada para monitoreo estructural y de cimentación',
-    summary: 'Integre sensores de superestructura con inclinación de pilas, inclinómetros IPI en estribos y matrices SAA en terraplenes de acceso.'
+    summary: 'Integre sensores de superestructura con inclinación de pilas, inclinómetros IPI en estribos y matrices de inclinómetros flexibles en terraplenes de acceso.'
   },
   {
     title: 'Sistema de Monitoreo de Taludes: Desplazamiento Profundo, Lluvia y Agua Subterránea',
@@ -326,7 +326,7 @@ const spanishSolutionArticles = [
     category: 'Aplicaciones de monitoreo',
     image: '/images/case/slope-landslide/geohazard-pipeline-monitoring.jpg',
     imageAlt: 'Estación automatizada de monitoreo de taludes y deslizamientos',
-    summary: 'Correlacione perfiles profundos IPI y SAA con estaciones GNSS, piezómetros de presión de poros y lluvia.'
+    summary: 'Correlacione perfiles profundos IPI y FI con estaciones GNSS, piezómetros de presión de poros y lluvia.'
   },
   {
     title: 'Integración de Inclinómetros RS485: Decodifique Una Respuesta Antes de Conectar el Sistema',

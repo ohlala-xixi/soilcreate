@@ -27,11 +27,11 @@ relatedProducts:
     summary: "128-node RS-485 bus automated borehole inclinometer with downloadable protocol manuals."
     image: "/images/products/in-place-inclinometer/in-place-inclinometer-sensor-chain.jpg"
     imageAlt: "SoilCreate SCIS-IPI-03 in-place inclinometer sensor chain"
-  - title: "Flexible Inclinometer & Shape Array (SCIS-SAA-02)"
+  - title: "Flexible Inclinometer (SCIS-FI-02)"
     href: "/products/deformation-monitoring/flexible-inclinometer"
-    summary: "3D flexible shape array with AutoID addressing and RS-485 / Modbus RTU interface."
+    summary: "3D flexible inclinometer array with AutoID addressing and RS-485 / Modbus RTU interface."
     image: "/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg"
-    imageAlt: "SoilCreate SCIS-SAA-02 flexible shape array inclinometer"
+    imageAlt: "SoilCreate SCIS-FI-02 flexible inclinometer"
   - title: "Data Acquisition & Monitoring Cloud (SCDA-DG-01)"
     href: "/products/data-acquisition/data-acquisition-monitoring-cloud"
     summary: "Field data logger, 16 GB local buffering, and open API integration for monitoring networks."
@@ -53,7 +53,7 @@ relatedArticles:
   - title: "Flexible Inclinometer vs Traditional Inclinometer"
     href: "/solutions/flexible-inclinometer-vs-traditional-inclinometer"
     category: "Product Guides"
-    summary: "Compare automated RS-485 shape arrays and IPI chains against periodic manual borehole surveys."
+    summary: "Compare automated RS-485 flexible arrays and IPI chains against periodic manual borehole surveys."
 faqs:
   - question: "Does RS-485 mean an inclinometer automatically supports Modbus RTU?"
     answer: "No. RS-485 defines the physical electrical interface only. Confirm against the versioned device manual whether the quoted model and firmware use Modbus RTU, a documented proprietary protocol, or selectable modes, along with baud rate, parity, and supported read function codes."
@@ -122,7 +122,7 @@ Keep one read-only request and complete response, the register-map revision, the
 
 This is a decoding check, not a wiring or commissioning procedure. Configuration writes and live-system changes belong in an agreed test plan. The [Modbus serial-line guide, section 2.5.1.2](https://www.modbus.org/file/secure/modbusoverserial.pdf), describes RTU checksum checking; the device manual supplies the manufacturer-specific register meanings.
 
-For a SoilCreate enquiry, name [SCIS-SAA-02](/products/deformation-monitoring/flexible-inclinometer) or [SCIS-IPI-03](/products/deformation-monitoring/in-place-inclinometer), the proposed logger and its firmware. [Send the integration question](/contact) with those details and ask for the matching document plus a read-only decoding example.
+For a SoilCreate enquiry, name [SCIS-FI-02](/products/deformation-monitoring/flexible-inclinometer) or [SCIS-IPI-03](/products/deformation-monitoring/in-place-inclinometer), the proposed logger and its firmware. [Send the integration question](/contact) with those details and ask for the matching document plus a read-only decoding example.
 
 <h2 class="sc-article-orange-heading">FAQ</h2>
 
@@ -140,6 +140,6 @@ Retain one read-only request and full response frame with checksum verification,
 
 ## References
 
-- [SoilCreate: Flexible Inclinometer Modbus RTU Protocol Manual, V1.0, 2026-01-20, sections 3-5](/specs/ipi-saa-modbus-protocol.pdf)
+- [SoilCreate: Flexible Inclinometer Modbus RTU Protocol Manual, V1.0, 2026-01-20, sections 3-5](/specs/ipi-fi-modbus-protocol.pdf)
 - [Modbus Organization: An Introduction to Modbus](https://www.modbus.org/introduction-to-modbus)
 - [Modbus Organization: MODBUS over Serial Line Specification and Implementation Guide V1.02, section 2.5.1.2](https://www.modbus.org/file/secure/modbusoverserial.pdf)

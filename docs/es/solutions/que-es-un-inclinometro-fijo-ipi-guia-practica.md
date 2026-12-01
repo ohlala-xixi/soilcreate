@@ -28,11 +28,11 @@ relatedProducts:
     summary: "Bus RS-485 de hasta 128 nodos, varillas de fibra de carbono de 120 g/m, resolución de 0.005 mm/m y protección IP68 / 5 MPa."
     image: "/images/products/in-place-inclinometer/in-place-inclinometer-sensor-chain.jpg"
     imageAlt: "Inclinómetro fijo SCIS-IPI-03"
-  - title: "Inclinómetro Flexible y Shape Array (SCIS-SAA-02)"
+  - title: "Inclinómetro Flexible (SCIS-FI-02)"
     href: "/es/products/deformation-monitoring/flexible-inclinometer"
     summary: "Matriz flexible 3D para grandes deformaciones, zanjas de asentamiento horizontal y convergencia de túneles."
     image: "/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg"
-    imageAlt: "Inclinómetro flexible SCIS-SAA-02"
+    imageAlt: "Inclinómetro flexible SCIS-FI-02"
   - title: "Inclinómetro Deslizante Portátil (Serie SCIS)"
     href: "/es/products/deformation-monitoring/sliding-inclinometer"
     summary: "Inclinómetro manual Bluetooth para verificación de línea base y campañas periódicas."
@@ -50,7 +50,7 @@ relatedArticles:
   - title: "Inclinómetro flexible vs inclinómetro tradicional"
     href: "/es/solutions/inclinometro-flexible-vs-inclinometro-tradicional"
     category: "Guías de productos"
-    summary: "Compare sondas manuales, cadenas IPI y matrices Shape Array según el riesgo del proyecto."
+    summary: "Compare sondas manuales, cadenas IPI y matrices matriz flexible según el riesgo del proyecto."
   - title: "Monitoreo de excavación profunda con IPI en la Estación Huajiachi"
     href: "/es/solutions/deep-excavation-monitoring-huajiachi-station-es"
     category: "Notas de campo"
@@ -90,7 +90,7 @@ Un **inclinómetro fijo (IPI, por sus siglas en inglés *In-Place Inclinometer*)
 | **Estrato estable / empotramiento en roca** | Extender el segmento inferior dentro de suelo estable | Garantiza una referencia cero defendible; si el fondo se mueve, todo el perfil se desplaza |
 | **Boca de la tubería** | Control topográfico o GNSS periódico | Verificación independiente cuando existe riesgo de movimiento profundo global |
 
-Si se requiere monitoreo horizontal de asentamientos o anillos de convergencia en túneles, compare IPI con el [inclinómetro flexible Shape Array (SCIS-SAA-02)](/es/products/deformation-monitoring/flexible-inclinometer) en [inclinómetro flexible vs inclinómetro tradicional](/es/solutions/inclinometro-flexible-vs-inclinometro-tradicional).
+Si se requiere monitoreo horizontal de asentamientos o anillos de convergencia en túneles, compare IPI con el [inclinómetro flexible (SCIS-FI-02)](/es/products/deformation-monitoring/flexible-inclinometer) en [inclinómetro flexible vs inclinómetro tradicional](/es/solutions/inclinometro-flexible-vs-inclinometro-tradicional).
 
 ## Cuatro puntos críticos de instalación
 

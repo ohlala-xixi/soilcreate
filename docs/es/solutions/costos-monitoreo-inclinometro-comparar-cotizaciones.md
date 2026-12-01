@@ -27,11 +27,11 @@ relatedProducts:
     summary: "Bus RS-485 de 128 nodos y varillas ligeras de fibra de carbono para reducir cableado y mano de obra."
     image: "/images/products/in-place-inclinometer/in-place-inclinometer-sensor-chain.jpg"
     imageAlt: "Inclinómetro fijo SCIS-IPI-03"
-  - title: "Inclinómetro Flexible y Shape Array (SCIS-SAA-02)"
+  - title: "Inclinómetro Flexible (SCIS-FI-02)"
     href: "/es/products/deformation-monitoring/flexible-inclinometer"
     summary: "Matriz 3D segmentada y recuperable para amortización multiproyecto cuando el conducto permite extracción."
     image: "/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg"
-    imageAlt: "Inclinómetro flexible SCIS-SAA-02"
+    imageAlt: "Inclinómetro flexible SCIS-FI-02"
   - title: "Inclinómetro Deslizante Portátil (Serie SCIS)"
     href: "/es/products/deformation-monitoring/sliding-inclinometer"
     summary: "Sonda Bluetooth operada por una persona que agiliza las campañas manuales."
@@ -55,7 +55,7 @@ relatedArticles:
     category: "Guías de productos"
     summary: "Confirme qué flujo de monitoreo cumple el requisito geotécnico antes de comparar precios."
 faqs:
-  - question: "¿Qué costos suelen faltar en una cotización inicial de IPI o SAA?"
+  - question: "¿Qué costos suelen faltar en una cotización inicial de IPI o inclinómetro flexible?"
     answer: "Con frecuencia se omiten la instalación de tubería o conducto, configuración de registrador e integración SCADA, tarifas recurrentes celulares o de nube, gabinetes solares, permisos de acceso, repuestos y desmovilización final."
   - question: "¿Cómo comparar el costo de un inclinómetro manual frente a uno automatizado?"
     answer: "Coloque ambas opciones en una misma hoja multianual con hardware, total de rondas manuales programadas (incluyendo traslados y escoltas), comunicaciones/mantenimiento y horas de revisión. Pruebe la sensibilidad al aumentar de 24 a 36 visitas anuales."
@@ -92,11 +92,11 @@ Solicite a cada oferente marcar cada línea como **incluido**, **excluido**, **o
 | Respuesta en campo y repuestos | ¿Qué visitas, traslados y repuestos están incluidos o se cobran aparte? | Visitas previstas y tarifas por trabajo adicional |
 | Entrega y cierre | ¿Quién asume flete/aduana y qué archivos se entregan al cierre? | Importes de entrega y cierre; alcance retenido |
 
-Una celda vacía nunca equivale a costo cero. Para solicitar una cotización desglosada de [SCIS-IPI-03](/es/products/deformation-monitoring/in-place-inclinometer) o [SCIS-SAA-02](/es/products/deformation-monitoring/flexible-inclinometer), [comparta número de puntos, duración, requisitos de reporte y accesos](/es/contact).
+Una celda vacía nunca equivale a costo cero. Para solicitar una cotización desglosada de [SCIS-IPI-03](/es/products/deformation-monitoring/in-place-inclinometer) o [SCIS-FI-02](/es/products/deformation-monitoring/flexible-inclinometer), [comparta número de puntos, duración, requisitos de reporte y accesos](/es/contact).
 
 <h2 class="sc-article-orange-heading">FAQ</h2>
 
-### 1. ¿Qué costos suelen faltar en una cotización inicial de IPI o SAA?
+### 1. ¿Qué costos suelen faltar en una cotización inicial de IPI o inclinómetro flexible?
 
 Con frecuencia se omiten la instalación de tubería o conducto, configuración de registrador e integración SCADA, tarifas recurrentes celulares o de nube, gabinetes solares, permisos de acceso, repuestos y desmovilización final.
 

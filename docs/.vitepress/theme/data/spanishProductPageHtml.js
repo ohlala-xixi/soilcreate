@@ -424,9 +424,9 @@ const ipiReplacements = [
 ]
 
 const flexibleReplacements = [
-  ['Flexible Inclinometer (Shape Array, SAA)', 'Shape Displacement Array (SAA)'],
+  ['Flexible Inclinometer', 'Inclinómetro flexible'],
   ['Flexible Inclinometer', 'Inclinometro flexible'],
-  ['SCIS-SAA-02 · 3-AXIS · SEGMENTED &amp; RECOVERABLE', 'SCIS-SAA-02 · 3 EJES · SEGMENTADO Y RECUPERABLE'],
+  ['SCIS-FI-02 · 3-AXIS · SEGMENTED &amp; RECOVERABLE', 'SCIS-FI-02 · 3 EJES · SEGMENTADO Y RECUPERABLE'],
   ['3D deformation, segmented &amp; recoverable, multi-mode layout', 'Deformacion 3D, estructura segmentada y recuperable, multiples modos de instalacion'],
   ['3-axis measurement, 0–360° coverage', 'Medicion de 3 ejes, cobertura 0-360 grados'],
   ['±0.002° repeatability', 'Repetibilidad de +/-0.002 grados'],
@@ -442,7 +442,7 @@ const flexibleReplacements = [
   ['Assembly &amp; Structure in Detail', 'Ensamble y estructura en detalle'],
   ['Every Segment Is a Reusable Asset', 'Cada segmento es un activo reutilizable'],
   ['Shaoxing Metro Line 2: validated against the sliding inclinometer', 'Metro de Shaoxing Linea 2: validado frente a inclinometro deslizante'],
-  ['SAA or In-Place Inclinometer — Which to Choose?', 'SAA o IPI: cual elegir'],
+  ['Flexible Inclinometer or In-Place Inclinometer — Which to Choose?', 'Inclinómetro flexible o IPI: cual elegir'],
   ['Four Benchmark Case Studies', 'Cuatro casos de referencia'],
   [
     'Full all-direction sensing with no blind spots — hard to exceed range even in large deformation.',
@@ -504,7 +504,7 @@ const ipiExtendedReplacements = [
 
 const flexibleExtendedReplacements = [
   ['A spine-structure 3D deformation monitoring array for large deformation and complex conditions. Segmented like building blocks, it can be assembled on site, dismantled at project end and redeployed on the next project.', 'Una matriz de monitoreo de deformacion 3D con estructura tipo columna para grandes deformaciones y condiciones complejas. Sus segmentos se ensamblan como bloques, se desmontan al terminar el proyecto y pueden reutilizarse en el siguiente.'],
-  ['The SCIS-SAA-02 measures displacement in X, Y and Z simultaneously through a spine-structure array of rigid sensing segments and flexible hinges. AutoID + RS485 chain up to 128 segments on a single cable — vertical in a borehole, horizontal in a trench, or ring-laid around a tunnel section.', 'El SCIS-SAA-02 mide simultaneamente el desplazamiento en X, Y y Z mediante una matriz de segmentos sensores rigidos y juntas flexibles. AutoID y RS485 conectan hasta 128 segmentos con un solo cable: vertical en un sondeo, horizontal en una zanja o en anillo alrededor de una seccion de tunel.'],
+  ['The SCIS-FI-02 measures displacement in X, Y and Z simultaneously through a spine-structure array of rigid sensing segments and flexible hinges. AutoID + RS485 chain up to 128 segments on a single cable — vertical in a borehole, horizontal in a trench, or ring-laid around a tunnel section.', 'El SCIS-FI-02 mide simultaneamente el desplazamiento en X, Y y Z mediante una matriz de segmentos sensores rigidos y juntas flexibles. AutoID y RS485 conectan hasta 128 segmentos con un solo cable: vertical en un sondeo, horizontal en una zanja o en anillo alrededor de una seccion de tunel.'],
   ['For deep or high-water-pressure sites, 8 MPa protection is available by project configuration.', 'Para emplazamientos profundos o con alta presion de agua, la proteccion de 8 MPa esta disponible segun la configuracion del proyecto.'],
   ['Rigid sensing tubes alternate with flexible joints — the tubes measure, the joints take the deformation. Each rigid segment carries a 3-axis MEMS sensor that measures its own orientation in space across 0–360°; chaining every segment\'s vector end-to-end reconstructs the full 3D deformation shape of the borehole or structure.', 'Los tubos sensores rigidos se alternan con juntas flexibles: los tubos miden y las juntas absorben la deformacion. Cada segmento rigido incorpora un sensor MEMS de 3 ejes que mide su orientacion espacial de 0 a 360 grados; al encadenar los vectores se reconstruye la forma completa de deformacion 3D del sondeo o la estructura.'],
   ['Segment vectors are chained head-to-tail rebuild the shape', 'Los vectores de los segmentos se encadenan para reconstruir la forma'],
@@ -513,7 +513,7 @@ const flexibleExtendedReplacements = [
   ['Flexible joints between segments take the bending, so measurement and deformation are cleanly separated.', 'Las juntas flexibles entre segmentos absorben la flexion, separando claramente la medicion de la deformacion.'],
   ['Segment vectors are chained into the 3D shape curve; torsion correction aligns all segments to one coordinate system, better than 0.5°.', 'Los vectores se encadenan en una curva de forma 3D; la correccion de torsion alinea todos los segmentos en un sistema de coordenadas comun, con precision mejor que 0.5 grados.'],
   ['Every rigid segment is a measurement point, so the array returns a continuous displacement profile with no blind spots — and because acquisition is automated, the deformation trajectory can be replayed in real time as it develops.', 'Cada segmento rigido es un punto de medicion, por lo que la matriz entrega un perfil continuo sin puntos ciegos. Como la adquisicion es automatica, la trayectoria de deformacion puede reproducirse en tiempo real mientras evoluciona.'],
-  ['SCIS-SAA-02 uses field-assembled segments, so system length can follow each project and individual sections can be inspected, replaced or redeployed. This reduces transport, installation and lifecycle constraints common to fixed-length arrays.', 'El SCIS-SAA-02 utiliza segmentos ensamblados en campo, por lo que la longitud se adapta a cada proyecto y las secciones pueden inspeccionarse, sustituirse o reutilizarse. Esto reduce las limitaciones de transporte, instalacion y ciclo de vida de las matrices de longitud fija.'],
+  ['SCIS-FI-02 uses field-assembled segments, so system length can follow each project and individual sections can be inspected, replaced or redeployed. This reduces transport, installation and lifecycle constraints common to fixed-length arrays.', 'El SCIS-FI-02 utiliza segmentos ensamblados en campo, por lo que la longitud se adapta a cada proyecto y las secciones pueden inspeccionarse, sustituirse o reutilizarse. Esto reduce las limitaciones de transporte, instalacion y ciclo de vida de las matrices de longitud fija.'],
   ['Vertical for inclinometry, horizontal for settlement, ring for convergence — the flexible structure adapts wherever rigid probes cannot go.', 'Vertical para inclinometria, horizontal para asentamiento y en anillo para convergencia: la estructura flexible se adapta donde las sondas rigidas no pueden instalarse.'],
   ['Segmented design → flexible on-site assembly → dismantled &amp; recovered at project end → transported to the next project → lower hardware amortization cost.', 'Diseno segmentado → ensamblaje flexible en campo → desmontaje y recuperacion al finalizar → transporte al siguiente proyecto → menor coste de amortizacion del hardware.'],
   ['One cable chains up to 128 segments with automatic addressing — simple wiring, open protocol, ready for any logger or platform.', 'Un cable conecta hasta 128 segmentos con direccionamiento automatico: cableado sencillo, protocolo abierto y preparado para cualquier registrador o plataforma.'],
@@ -521,8 +521,8 @@ const flexibleExtendedReplacements = [
   ['A horizontal run leaves nothing visible at the surface — periodic inspection happens remotely on the cloud platform.', 'Un trazado horizontal no deja elementos visibles en superficie; la inspeccion periodica se realiza de forma remota en la plataforma en la nube.'],
   ['At project end the array is dismantled and recovered segment by segment, inspected, shipped to the next site and re-assembled to the length required by the new project. Modular assembly takes 2 people about 30 minutes, and each qualified reuse reduces lifecycle hardware cost.', 'Al finalizar el proyecto, la matriz se desmonta y recupera segmento a segmento, se inspecciona, se envia al siguiente sitio y se vuelve a ensamblar con la longitud requerida. El montaje modular requiere unas dos personas durante 30 minutos y cada reutilizacion reduce el coste de hardware del ciclo de vida.'],
   ['Same-borehole validation', 'Validacion en el mismo sondeo'],
-  ['At Paojiang Lianghu Station, a flexible and a sliding inclinometer were installed just 20 cm apart in the same borehole. Over six months, A-axis displacement trends matched closely — proving automated SAA monitoring can fully replace manual sliding surveys with equally reliable data.', 'En la estacion Paojiang Lianghu se instalaron un inclinometro flexible y uno deslizante a solo 20 cm de distancia en el mismo sondeo. Durante seis meses, las tendencias de desplazamiento del eje A coincidieron estrechamente, demostrando que el monitoreo SAA automatizado puede sustituir las mediciones manuales con datos igual de fiables.'],
-  ['A simple rule: complex large deformation, settlement or convergence — choose the flexible SAA. Vertical deep boreholes where small displacements matter — choose the in-place inclinometer. Combining the two delivers the best results.', 'Una regla sencilla: para grandes deformaciones, asentamientos o convergencia compleja, elija SAA flexible. Para sondeos verticales profundos donde importan pequeños desplazamientos, elija el inclinometro fijo. Combinar ambos ofrece los mejores resultados.'],
+  ['At Paojiang Lianghu Station, a flexible and a sliding inclinometer were installed just 20 cm apart in the same borehole. Over six months, A-axis displacement trends matched closely — proving automated FI monitoring can fully replace manual sliding surveys with equally reliable data.', 'En la estacion Paojiang Lianghu se instalaron un inclinometro flexible y uno deslizante a solo 20 cm de distancia en el mismo sondeo. Durante seis meses, las tendencias de desplazamiento del eje A coincidieron estrechamente, demostrando que el monitoreo FI automatizado puede sustituir las mediciones manuales con datos igual de fiables.'],
+  ['A simple rule: complex large deformation, settlement or convergence — choose the flexible FI. Vertical deep boreholes where small displacements matter — choose the in-place inclinometer. Combining the two delivers the best results.', 'Una regla sencilla: para grandes deformaciones, asentamientos o convergencia compleja, elija FI flexible. Para sondeos verticales profundos donde importan pequeños desplazamientos, elija el inclinometro fijo. Combinar ambos ofrece los mejores resultados.'],
   ['Horizontal settlement profiles or tunnel convergence rings — flexible array or in-place inclinometer?', 'Perfiles de asentamiento horizontal o anillos de convergencia de tunel: matriz flexible o inclinometro fijo?'],
   ['Does vertical installation need inclinometer casing with guide grooves?', 'La instalacion vertical necesita casing de inclinometro con ranuras guia?'],
   ['What is the minimum bend radius?', 'Cual es el radio minimo de curvatura?'],
@@ -650,9 +650,9 @@ const flexibleResidualReplacements = [
   ['Profile rebuilt segment by segment — continuous, no blind spots', 'Perfil reconstruido segmento por segmento: continuo, sin puntos ciegos'],
   ['Initial survey (baseline)', 'Medicion inicial (linea base)'],
   ['Successive automated readings', 'Lecturas automaticas sucesivas'],
-  ['Representative shape-array output: the displacement profile along a horizontally buried array, rebuilt segment by segment; successive automated readings trace the deformation as it develops. Axes are unitless for illustration.', 'Salida representativa de una matriz de forma: perfil de desplazamiento a lo largo de una matriz enterrada horizontalmente, reconstruido segmento por segmento; las lecturas automaticas sucesivas trazan la deformacion mientras se desarrolla. Los ejes son ilustrativos.'],
+  ['Representative flexible-array output: the displacement profile along a horizontally buried array, rebuilt segment by segment; successive automated readings trace the deformation as it develops. Axes are unitless for illustration.', 'Salida representativa de una matriz de forma: perfil de desplazamiento a lo largo de una matriz enterrada horizontalmente, reconstruido segmento por segmento; las lecturas automaticas sucesivas trazan la deformacion mientras se desarrolla. Los ejes son ilustrativos.'],
   ['Segment lengths of 0.3 m, 0.5 m or 1 m to match your measurement-density requirements, with sampling up to 10 kHz for dynamic events.', 'Longitudes de segmento de 0.3 m, 0.5 m o 1 m para ajustar la densidad de medicion, con muestreo de hasta 10 kHz para eventos dinamicos.'],
-  ['Specification (SCIS-SAA-02)', 'Especificaciones (SCIS-SAA-02)'],
+  ['Specification (SCIS-FI-02)', 'Especificaciones (SCIS-FI-02)'],
   ['Measurement dimensions', 'Dimensiones de medicion'],
   ['Repeatability', 'Repetibilidad'],
   ['Displacement resolution', 'Resolucion de desplazamiento'],
@@ -663,8 +663,8 @@ const flexibleResidualReplacements = [
   ['Up to 128 (AutoID auto-addressing)', 'Hasta 128 (direccionamiento automatico AutoID)'],
   ['RS-485 (Modbus RTU)', 'RS-485 (Modbus RTU)'],
   ['IP68 / 5 MPa; 8 MPa available by project configuration', 'IP68 / 5 MPa; 8 MPa disponibles segun la configuracion del proyecto'],
-  ['SoilCreate SCIS-SAA-02', 'SoilCreate SCIS-SAA-02'],
-  ['Conventional Fixed-Length SAA', 'SAA convencional de longitud fija'],
+  ['SoilCreate SCIS-FI-02', 'SoilCreate SCIS-FI-02'],
+  ['Conventional Fixed-Length FI', 'FI convencional de longitud fija'],
   ['MEMS / high-end electrolytic-solution sensor', 'MEMS / sensor electrolitico de alta gama'],
   ['Segment-based field assembly; length adjusted on site', 'Ensamble por segmentos en campo; longitud ajustable en sitio'],
   ['Factory-defined length; adjustment depends on supplier', 'Longitud definida en fabrica; el ajuste depende del proveedor'],
@@ -782,6 +782,10 @@ const ipiReviewedReplacements = [
 ]
 
 const wave2aSpanishReplacements = [
+  ['Flexible Inclinometer or In-Place Inclinometer — Which to Choose?', 'Inclinómetro flexible o inclinómetro fijo: ¿cuál elegir?'],
+  ['Full Technical Specifications', 'Especificaciones técnicas completas'],
+  ['Installation: Vertical &amp; Horizontal Paths', 'Instalación: trazados verticales y horizontales'],
+  ['Four Benchmark Case Studies', 'Cuatro casos de referencia'],
   // IPI Wave 2A additions
   ['Automated in-place inclinometer (IPI) data between manual surveys', 'Datos automatizados de inclinómetro fijo (IPI) entre mediciones manuales'],
   ['Procurement &amp; integration checklist', 'Lista de verificación de compras e integración'],
@@ -816,25 +820,25 @@ const wave2aSpanishReplacements = [
     'Share borehole depth, grooved casing size, target sensor spacing, monitoring objective, required reading interval, and whether you will use the SoilCreate logger or connect via RS-485 to an existing data logger. For a real deep-excavation example, see the <a href="/solutions/deep-excavation-monitoring-huajiachi-station">Huajiachi Station IPI field note</a>, or <a href="#quote-form">submit your borehole parameters below</a> for a configuration proposal.',
     'Indique profundidad del sondeo, tamaño de tubería ranurada, espaciamiento objetivo de sensores, objetivo del monitoreo, intervalo de lectura y si usará el registrador SoilCreate o conexión RS-485 a un registrador existente. Para un caso real en excavación profunda, vea la <a href="/es/solutions/deep-excavation-monitoring-huajiachi-station-es">nota de campo IPI de la Estación Huajiachi</a> o <a href="#quote-form">envíe los parámetros de su sondeo abajo</a>.'
   ],
-  ['When should a project choose an in-place inclinometer (IPI) over a flexible shape array or manual probe?', '¿Cuándo conviene elegir un inclinómetro fijo (IPI) frente a un Shape Array flexible o una sonda manual?'],
+  ['When should a project choose an in-place inclinometer (IPI) over a flexible inclinometer array or manual probe?', '¿Cuándo conviene elegir un inclinómetro fijo (IPI) frente a un inclinómetro flexible o una sonda manual?'],
   [
-    'Choose an in-place inclinometer when you need continuous automated monitoring inside a vertical grooved casing with high resolution for small-to-moderate lateral displacements. Choose a <a href="/products/deformation-monitoring/flexible-inclinometer">flexible shape array (SAA)</a> for horizontal settlement lines, tunnel convergence rings, or large curved deformations. For a deeper technical breakdown, read our <a href="/solutions/what-is-an-in-place-inclinometer-ipi-a-practical-guide-for-geotechnical-monitoring">IPI practical guide</a> and <a href="/solutions/inclinometer-selection-guide-deep-excavation-slope-dam-tunnel">inclinometer selection guide</a>.',
-    'Elija un inclinómetro fijo cuando necesite monitoreo automatizado continuo dentro de una tubería vertical ranurada con alta resolución para desplazamientos laterales pequeños a moderados. Elija un <a href="/es/products/deformation-monitoring/flexible-inclinometer">Shape Array flexible (SAA)</a> para líneas de asentamiento horizontal, anillos de convergencia en túneles o grandes deformaciones curvas. Consulte nuestra <a href="/es/solutions/que-es-un-inclinometro-fijo-ipi-guia-practica">guía práctica de IPI</a> y la comparativa <a href="/es/solutions/inclinometro-flexible-vs-inclinometro-tradicional">SAA vs inclinómetro tradicional</a>.'
+    'Choose an in-place inclinometer when you need continuous automated monitoring inside a vertical grooved casing with high resolution for small-to-moderate lateral displacements. Choose a <a href="/products/deformation-monitoring/flexible-inclinometer">flexible inclinometer array</a> for horizontal settlement lines, tunnel convergence rings, or large curved deformations. For a deeper technical breakdown, read our <a href="/solutions/what-is-an-in-place-inclinometer-ipi-a-practical-guide-for-geotechnical-monitoring">IPI practical guide</a> and <a href="/solutions/inclinometer-selection-guide-deep-excavation-slope-dam-tunnel">inclinometer selection guide</a>.',
+    'Elija un inclinómetro fijo cuando necesite monitoreo automatizado continuo dentro de una tubería vertical ranurada con alta resolución para desplazamientos laterales pequeños a moderados. Elija un <a href="/es/products/deformation-monitoring/flexible-inclinometer">inclinómetro flexible</a> para líneas de asentamiento horizontal, anillos de convergencia en túneles o grandes deformaciones curvas. Consulte nuestra <a href="/es/solutions/que-es-un-inclinometro-fijo-ipi-guia-practica">guía práctica de IPI</a> y la comparativa <a href="/es/solutions/inclinometro-flexible-vs-inclinometro-tradicional">FI vs inclinómetro tradicional</a>.'
   ],
   ['What factory and site acceptance documents can be agreed before shipment?', '¿Qué documentos de aceptación en fábrica y en sitio pueden acordarse antes del envío?'],
   [
     'You can specify serial-number-matched calibration records, applicable RS-485 / Modbus protocol documentation, a bench decoding sample, and the post-installation segment-to-depth handover package. Use our <a href="/solutions/ipi-factory-site-acceptance-test-evidence">IPI acceptance testing guide</a> to align FAT/SAT scope before ordering.',
     'Puede especificar registros de calibración asociados al número de serie, documentación aplicable del protocolo RS-485 / Modbus, una muestra de decodificación en banco y el archivo postinstalación de segmento a profundidad. Use nuestra <a href="/es/solutions/pruebas-aceptacion-ipi-fat-sat-antes-envio">guía de pruebas de aceptación IPI</a> para acordar el alcance FAT/SAT antes de ordenar.'
   ],
-  // SAA Wave 2A additions
-  ['3D shape array inclinometer: segmented, recoverable &amp; multi-mode', 'Inclinómetro flexible Shape Array 3D: segmentado, recuperable y multimodo'],
+  // FI Wave 2A additions
+  ['3D flexible inclinometer: segmented, recoverable &amp; multi-mode', 'Inclinómetro flexible 3D: segmentado, recuperable y multimodo'],
   ['Procurement configuration', 'Configuración de compra'],
-  ['Project Inputs to Specify SCIS-SAA-02', 'Datos del proyecto para especificar SCIS-SAA-02'],
+  ['Project Inputs to Specify SCIS-FI-02', 'Datos del proyecto para especificar SCIS-FI-02'],
   [
     'Share these six items with our engineering team to size array length, segment spacing, conduit hardware, and logger integration. Comparing options? Read <a href="/solutions/flexible-inclinometer-vs-traditional-inclinometer">Flexible Inclinometer vs Traditional Inclinometer</a> or the <a href="/solutions/inclinometer-selection-guide-deep-excavation-slope-dam-tunnel">inclinometer selection guide</a>.',
     'Comparta estos seis datos con nuestro equipo de ingeniería para definir la longitud de la matriz, el espaciamiento de segmentos, los conductos y la integración del registrador. ¿Está comparando opciones? Lea <a href="/es/solutions/inclinometro-flexible-vs-inclinometro-tradicional">Inclinómetro flexible vs inclinómetro tradicional</a> o la <a href="/es/solutions/que-es-un-inclinometro-fijo-ipi-guia-practica">guía práctica de IPI</a>.'
   ],
-  ['aria-label="SAA procurement configuration checklist"', 'aria-label="Lista de configuración de compra SAA"'],
+  ['aria-label="FI procurement configuration checklist"', 'aria-label="Lista de configuración de compra FI"'],
   ['Selection item', 'Elemento de selección'],
   ['Confirm before ordering', 'Confirmar antes de pedir'],
   ['Layout &amp; reference point', 'Trazado y punto de referencia'],
@@ -852,23 +856,23 @@ const wave2aSpanishReplacements = [
   ['Standard IP68 / 5 MPa rating or 8 MPa project configuration for deep boreholes and high groundwater head.', 'Protección estándar IP68 / 5 MPa o configuración de proyecto de 8 MPa para sondeos profundos y alta carga hidráulica.'],
   ['Recovery &amp; redeployment plan', 'Plan de recuperación y reutilización'],
   [
-    'Confirm casing/conduit accessibility and end-of-project retrieval requirements (<a href="#quote-form">request a tailored SAA quotation</a>).',
-    'Confirme el acceso al casing o conducto y los requisitos de recuperación al final del proyecto (<a href="#quote-form">solicitar cotización personalizada de SAA</a>).'
+    'Confirm casing/conduit accessibility and end-of-project retrieval requirements (<a href="#quote-form">request a tailored FI quotation</a>).',
+    'Confirme el acceso al casing o conducto y los requisitos de recuperación al final del proyecto (<a href="#quote-form">solicitar cotización personalizada de FI</a>).'
   ],
-  ['What information should I send to configure a shape array inclinometer (SCIS-SAA-02)?', '¿Qué información debo enviar para configurar un inclinómetro flexible Shape Array (SCIS-SAA-02)?'],
+  ['What information should I send to configure a flexible inclinometer (SCIS-FI-02)?', '¿Qué información debo enviar para configurar un inclinómetro flexible (SCIS-FI-02)?'],
   [
     'Provide the deployment mode (vertical borehole, horizontal settlement line, or tunnel ring), total active length, desired segment spacing (0.3 m, 0.5 m, or 1 m), casing or conduit size, expected water depth/pressure, and whether you need a SoilCreate data logger or RS-485 integration into your own SCADA/logger. <a href="#quote-form">Send these inputs via the inquiry form below</a> for a project bill of materials.',
     'Indique el modo de despliegue (sondeo vertical, línea de asentamiento horizontal o anillo de túnel), longitud activa total, espaciamiento deseado (0.3 m, 0.5 m o 1 m), diámetro de casing o conducto, presión de agua esperada y si requiere registrador SoilCreate o integración RS-485 en su SCADA/registrador. <a href="#quote-form">Envíe estos datos en el formulario inferior</a> para recibir la lista de materiales del proyecto.'
   ],
-  ['How does SCIS-SAA-02 connect to third-party data loggers via RS-485 / Modbus RTU?', '¿Cómo se conecta SCIS-SAA-02 a registradores de terceros mediante RS-485 / Modbus RTU?'],
+  ['How does SCIS-FI-02 connect to third-party data loggers via RS-485 / Modbus RTU?', '¿Cómo se conecta SCIS-FI-02 a registradores de terceros mediante RS-485 / Modbus RTU?'],
   [
-    'SCIS-SAA-02 communicates over an RS-485 bus with Modbus RTU or documented SoilCreate protocol support. Download the protocol manuals in the <a href="#downloads">Downloads &amp; Resources</a> section below and review our <a href="/solutions/rs485-modbus-inclinometer-register-map-compatibility">RS-485 inclinometer integration guide</a> to confirm register maps, float decoding, and logger settings before deployment.',
-    'SCIS-SAA-02 se comunica mediante bus RS-485 con soporte Modbus RTU o protocolo documentado de SoilCreate. Descargue los manuales en la sección <a href="#downloads">Descargas y recursos</a> y consulte nuestra <a href="/es/solutions/integracion-inclinometro-rs485-modbus-mapa-registros">guía de integración RS-485</a> para confirmar mapas de registros, decodificación flotante y ajustes antes del despliegue.'
+    'SCIS-FI-02 communicates over an RS-485 bus with Modbus RTU or documented SoilCreate protocol support. Download the protocol manuals in the <a href="#downloads">Downloads &amp; Resources</a> section below and review our <a href="/solutions/rs485-modbus-inclinometer-register-map-compatibility">RS-485 inclinometer integration guide</a> to confirm register maps, float decoding, and logger settings before deployment.',
+    'SCIS-FI-02 se comunica mediante bus RS-485 con soporte Modbus RTU o protocolo documentado de SoilCreate. Descargue los manuales en la sección <a href="#downloads">Descargas y recursos</a> y consulte nuestra <a href="/es/solutions/integracion-inclinometro-rs485-modbus-mapa-registros">guía de integración RS-485</a> para confirmar mapas de registros, decodificación flotante y ajustes antes del despliegue.'
   ],
-  ['How does a shape array inclinometer compare with a traditional sliding inclinometer?', '¿Cómo se compara un inclinómetro flexible Shape Array con un inclinómetro deslizante tradicional?'],
+  ['How does a flexible inclinometer compare with a traditional sliding inclinometer?', '¿Cómo se compara un inclinómetro flexible con un inclinómetro deslizante tradicional?'],
   [
-    'A shape array inclinometer remains installed for continuous automated 3D profile reconstruction and works vertically, horizontally, or around curved tunnel rings, whereas a traditional sliding inclinometer requires periodic manual borehole surveys. See our detailed comparison in <a href="/solutions/flexible-inclinometer-vs-traditional-inclinometer">Flexible Inclinometer vs Traditional Inclinometer</a>.',
-    'Un inclinómetro flexible Shape Array permanece instalado para reconstruir perfiles 3D de forma continua y funciona en vertical, horizontal o alrededor de anillos de túnel, mientras que el inclinómetro deslizante tradicional requiere campañas manuales periódicas en sondeo. Vea la comparativa detallada en <a href="/es/solutions/inclinometro-flexible-vs-inclinometro-tradicional">Inclinómetro flexible vs inclinómetro tradicional</a>.'
+    'A flexible inclinometer remains installed for continuous automated 3D profile reconstruction and works vertically, horizontally, or around curved tunnel rings, whereas a traditional sliding inclinometer requires periodic manual borehole surveys. See our detailed comparison in <a href="/solutions/flexible-inclinometer-vs-traditional-inclinometer">Flexible Inclinometer vs Traditional Inclinometer</a>.',
+    'Un inclinómetro flexible permanece instalado para reconstruir perfiles 3D de forma continua y funciona en vertical, horizontal o alrededor de anillos de túnel, mientras que el inclinómetro deslizante tradicional requiere campañas manuales periódicas en sondeo. Vea la comparativa detallada en <a href="/es/solutions/inclinometro-flexible-vs-inclinometro-tradicional">Inclinómetro flexible vs inclinómetro tradicional</a>.'
   ]
 ]
 

@@ -19,7 +19,7 @@ head:
 takeaways:
   - "Muchos problemas de servicio en puentes nacen en los terraplenes de acceso, estribos o socavación de pilas, no solo en el tablero."
   - "Los ciclos térmicos diarios y estacionales suelen superar la respuesta por tráfico; registre siempre temperatura sincronizada."
-  - "Sondeos con IPI (SCIS-IPI-03) en estribos y matrices horizontales SAA (SCIS-SAA-02) en terraplenes de acceso detectan empuje lateral y asentamiento diferencial."
+  - "Sondeos con IPI (SCIS-IPI-03) en estribos y matrices horizontales de inclinómetros flexibles (SCIS-FI-02) en terraplenes de acceso detectan empuje lateral y asentamiento diferencial."
   - "Los protocolos abiertos RS-485 / Modbus RTU permiten integrar canales geotécnicos y estructurales en la plataforma del propietario."
 relatedProducts:
   - title: "Inclinómetro Fijo (SCIS-IPI-03)"
@@ -27,11 +27,11 @@ relatedProducts:
     summary: "Cadenas automatizadas en sondeos para estribos de puentes, ataguías y riberas."
     image: "/images/products/in-place-inclinometer/in-place-inclinometer-ipi-product.jpg"
     imageAlt: "SCIS-IPI-03 para estribos de puente"
-  - title: "Inclinómetro Flexible y Shape Array (SCIS-SAA-02)"
+  - title: "Inclinómetro Flexible (SCIS-FI-02)"
     href: "/es/products/deformation-monitoring/flexible-inclinometer"
     summary: "Perfiles horizontales de asentamiento en terraplenes de acceso y deformación 3D en cimentaciones."
     image: "/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg"
-    imageAlt: "SCIS-SAA-02 para accesos de puente"
+    imageAlt: "SCIS-FI-02 para accesos de puente"
   - title: "Inclinómetro Deslizante Portátil (Serie SCIS)"
     href: "/es/products/deformation-monitoring/sliding-inclinometer"
     summary: "Inspecciones periódicas de cimentaciones y verificación manual A0/A180."
@@ -74,11 +74,11 @@ Muchos planes de instrumentación de puentes se concentran únicamente en el tab
 | **Tablero y vigas** | Fatiga por carga viva, dilatación térmica, pérdida de pretensado | Deformación unitaria, flecha, vibración modal, temperatura | Galgas de cuerda vibrante, sensores inalámbricos de inclinación/vibración, GNSS |
 | **Pilas, torres y apoyos** | Socavación, asentamiento diferencial, giro | Inclinación biaxial, asentamiento vertical | Clinómetros RS-485/LoRa, niveles hidrostáticos |
 | **Estribos y cimentaciones profundas** | Empuje lateral de tierras, inestabilidad de margen fluvial | Desplazamiento lateral del suelo por profundidad | [Inclinómetro fijo (SCIS-IPI-03)](/es/products/deformation-monitoring/in-place-inclinometer) en sondeo ranurado |
-| **Terraplenes de acceso** | Consolidación en suelo blando, escalón en acceso | Perfil horizontal de asentamiento y desplazamiento de pie | [Shape Array flexible horizontal (SCIS-SAA-02)](/es/products/deformation-monitoring/flexible-inclinometer) + piezómetros |
+| **Terraplenes de acceso** | Consolidación en suelo blando, escalón en acceso | Perfil horizontal de asentamiento y desplazamiento de pie | [inclinómetro flexible horizontal (SCIS-FI-02)](/es/products/deformation-monitoring/flexible-inclinometer) + piezómetros |
 
 ## Etapa de construcción frente a operación en servicio
 
-- **Construcción y pruebas de carga**: Durante ataguías, hinca de pilotes y carga progresiva de terraplenes de acceso, las cadenas [SCIS-IPI-03](/es/products/deformation-monitoring/in-place-inclinometer) y matrices horizontales [SCIS-SAA-02](/es/products/deformation-monitoring/flexible-inclinometer) permiten verificar la estabilidad sin interrumpir el paso de maquinaria.
+- **Construcción y pruebas de carga**: Durante ataguías, hinca de pilotes y carga progresiva de terraplenes de acceso, las cadenas [SCIS-IPI-03](/es/products/deformation-monitoring/in-place-inclinometer) y matrices horizontales [SCIS-FI-02](/es/products/deformation-monitoring/flexible-inclinometer) permiten verificar la estabilidad sin interrumpir el paso de maquinaria.
 - **Operación y crecidas fluviales**: Durante avenidas no es posible inspeccionar bajo el agua; el monitoreo continuo de inclinación de pilas y desplazamiento en estribos alerta en tiempo real ante socavación o movimientos anómalos.
 
 ## Claves de integración y compra

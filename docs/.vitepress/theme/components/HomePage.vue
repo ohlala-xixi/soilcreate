@@ -52,12 +52,12 @@ const copy = computed(() => isSpanish.value
       viewDetails: 'Ver detalles ➔',
       exploreMore: 'Explorar mas',
       checkStockCta: 'Consultar stock y envio →',
-      stockInquiryProduct: 'Consulta de stock y envio rapido (SAA / IPI)',
+      stockInquiryProduct: 'Consulta de stock y envio rapido (FI / IPI)',
       pillars: [
         {
           num: '3,000 m+',
           title: 'En stock · Envío desde 3 días',
-          desc: 'Inventario combinado SAA e IPI listo en almacén: configuraciones estándar calibradas y listas para envío aéreo, sin esperas de 6 a 10 semanas.'
+          desc: 'Inventario combinado FI e IPI listo en almacén: configuraciones estándar calibradas y listas para envío aéreo, sin esperas de 6 a 10 semanas.'
         },
         {
           num: '100%',
@@ -79,12 +79,12 @@ const copy = computed(() => isSpanish.value
       viewDetails: 'View Details ➔',
       exploreMore: 'Explore More',
       checkStockCta: 'Check Stock & Dispatch →',
-      stockInquiryProduct: 'Ready-Stock Dispatch Inquiry (SAA / IPI)',
+      stockInquiryProduct: 'Ready-Stock Dispatch Inquiry (FI / IPI)',
       pillars: [
         {
           num: '3,000 m+',
           title: 'Ready Stock · Dispatch from 3 Days',
-          desc: 'Combined SAA & IPI factory inventory—standard configs calibrated and air-freight ready without 6–10 week wait times.'
+          desc: 'Combined FI & IPI factory inventory—standard configs calibrated and air-freight ready without 6–10 week wait times.'
         },
         {
           num: '100%',

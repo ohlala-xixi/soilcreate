@@ -6,7 +6,7 @@ SoilCreate provides geotechnical monitoring instruments, deformation monitoring 
 
 - Sliding Inclinometer: https://soilcreate.com/products/deformation-monitoring/sliding-inclinometer
 - In-Place Inclinometer: https://soilcreate.com/products/deformation-monitoring/in-place-inclinometer
-- Flexible Inclinometer / Shape Array: https://soilcreate.com/products/deformation-monitoring/flexible-inclinometer
+- Flexible Inclinometer: https://soilcreate.com/products/deformation-monitoring/flexible-inclinometer
 - GNSS Monitoring System: https://soilcreate.com/products/deformation-monitoring/gnss-monitoring-system
 - Hydrostatic Level Gauge: https://soilcreate.com/products/settlement-tilt-monitoring/hydrostatic-level-gauge
 - Tiltmeter Series: https://soilcreate.com/products/settlement-tilt-monitoring/tiltmeter-series

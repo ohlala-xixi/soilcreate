@@ -13,19 +13,19 @@ imageAlt: "Underground rail transit tunnel monitored for lining convergence, set
 head:
   - - meta
     - name: keywords
-      content: "tunnel monitoring system, tunnel excavation monitoring system, monitoring instruments for tunnels, tunnel convergence monitoring, crown settlement, shape array tunnel monitoring, in-place inclinometer tunnel"
+      content: "tunnel monitoring system, tunnel excavation monitoring system, monitoring instruments for tunnels, tunnel convergence monitoring, crown settlement, flexible array tunnel monitoring, in-place inclinometer tunnel"
 takeaways:
   - "Tunnel deformation changes rapidly within 1–3 tunnel diameters of the advancing face and requires tighter reading intervals during excavation than during operation."
-  - "Lining convergence and crown settlement measure inner-ring movement, while borehole inclinometers or shape arrays reveal surrounding rock and ground displacement."
-  - "Ring-laid flexible shape arrays (SCIS-SAA-02) track continuous tunnel cross-section convergence even where optical prism line-of-sight is blocked by traffic or equipment."
+  - "Lining convergence and crown settlement measure inner-ring movement, while borehole inclinometers or flexible arrays reveal surrounding rock and ground displacement."
+  - "Ring-laid flexible inclinometer arrays (SCIS-FI-02) track continuous tunnel cross-section convergence even where optical prism line-of-sight is blocked by traffic or equipment."
   - "Pair displacement trends with face distance, shotcrete/lining installation dates, groundwater pressure, and vibration records before triggering action levels."
   - "Confirm data-logger storage, RS-485 bus routing, and third-party SCADA compatibility early when instrumenting operating rail or highway tunnels."
 relatedProducts:
-  - title: "Flexible Inclinometer & Shape Array (SCIS-SAA-02)"
+  - title: "Flexible Inclinometer (SCIS-FI-02)"
     href: "/products/deformation-monitoring/flexible-inclinometer"
     summary: "Ring-laid tunnel convergence monitoring and vertical/horizontal borehole 3D deformation arrays."
     image: "/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg"
-    imageAlt: "SoilCreate SCIS-SAA-02 flexible shape array for tunnel convergence"
+    imageAlt: "SoilCreate SCIS-FI-02 flexible inclinometer array for tunnel convergence"
   - title: "In-Place Inclinometer (SCIS-IPI-03)"
     href: "/products/deformation-monitoring/in-place-inclinometer"
     summary: "Automated borehole inclinometer chains for tunnel portals, shafts, and overlying ground movement."
@@ -44,7 +44,7 @@ relatedArticles:
   - title: "Flexible Inclinometer vs Traditional Inclinometer"
     href: "/solutions/flexible-inclinometer-vs-traditional-inclinometer"
     category: "Product Guides"
-    summary: "Why ring-laid shape arrays complement or outperform rigid probes in curved tunnel environments."
+    summary: "Why ring-laid flexible arrays complement or outperform rigid probes in curved tunnel environments."
   - title: "RS485 Inclinometer Integration: Decode One Response First"
     href: "/solutions/rs485-modbus-inclinometer-register-map-compatibility"
     category: "System Integration"
@@ -57,7 +57,7 @@ faqs:
   - question: "What are the most important parameters to monitor during tunnel excavation?"
     answer: "Core tunnel excavation parameters include tunnel wall convergence, crown settlement, surrounding ground or rock-mass displacement (via boreholes from the surface or portal), primary support stress/strain, groundwater pore pressure, and surface settlement above shallow urban tunnels."
   - question: "How can tunnel convergence be monitored when optical total stations lose line of sight?"
-    answer: "When TBM backup gantries, ventilation ducts, haulage traffic, or tight clearances block optical prism lines of sight, a ring-laid flexible shape array inclinometer (such as SoilCreate SCIS-SAA-02) mounted circumferentially along the tunnel lining or segments provides continuous automated convergence profiles."
+    answer: "When TBM backup gantries, ventilation ducts, haulage traffic, or tight clearances block optical prism lines of sight, a ring-laid flexible inclinometer (such as SoilCreate SCIS-FI-02) mounted circumferentially along the tunnel lining or segments provides continuous automated convergence profiles."
   - question: "When should borehole inclinometers be installed from the ground surface above a tunnel?"
     answer: "Surface boreholes with in-place inclinometers (IPI) or flexible arrays are typically placed near shallow urban tunnels, portals, cross-passages, adjacent building foundations, and soft-ground TBM zones to measure lateral ground relaxation before surface cracking appears."
   - question: "How often should tunnel monitoring instruments record data?"
@@ -76,21 +76,21 @@ An effective **tunnel monitoring system** ties four measurement layers to the **
 
 | Tunnel Zone / Risk | Physical Quantity | Typical Instrument Choice | Engineering Question Answered |
 | --- | --- | --- | --- |
-| **Inner tunnel profile** | Cross-section convergence &amp; ovalization | Ring-laid [Flexible Shape Array (SCIS-SAA-02)](/products/deformation-monitoring/flexible-inclinometer), robotic total station + prisms | Is the lining converging symmetrically, and is the rate slowing after ring closure? |
+| **Inner tunnel profile** | Cross-section convergence &amp; ovalization | Ring-laid [Flexible Inclinometer Array (SCIS-FI-02)](/products/deformation-monitoring/flexible-inclinometer), robotic total station + prisms | Is the lining converging symmetrically, and is the rate slowing after ring closure? |
 | **Tunnel crown &amp; track bed** | Longitudinal &amp; differential settlement | [Hydrostatic level gauge](/products/settlement-tilt-monitoring/hydrostatic-level-gauge), optical leveling, [tiltmeter](/products/settlement-tilt-monitoring/tiltmeter-series) | Is differential settlement exceeding track-geometry or lining-joint limits? |
-| **Surrounding ground, portals &amp; shafts** | Subsurface lateral displacement | [In-Place Inclinometer (SCIS-IPI-03)](/products/deformation-monitoring/in-place-inclinometer) or vertical [SCIS-SAA-02](/products/deformation-monitoring/flexible-inclinometer) | How deep does ground relaxation extend toward adjacent structures or portal slopes? |
+| **Surrounding ground, portals &amp; shafts** | Subsurface lateral displacement | [In-Place Inclinometer (SCIS-IPI-03)](/products/deformation-monitoring/in-place-inclinometer) or vertical [SCIS-FI-02](/products/deformation-monitoring/flexible-inclinometer) | How deep does ground relaxation extend toward adjacent structures or portal slopes? |
 | **Lining &amp; rock support** | Shotcrete/segment strain, bolt load, pore pressure | [Vibrating-wire strain gauges, load cells &amp; piezometers](/products/stress-environment-monitoring/vibrating-wire-sensors) | Are primary supports carrying load within design capacity, or is water pressure building behind the lining? |
 | **Dynamic construction impact** | Blast / TBM vibration &amp; structural tilt | [Wireless tilt &amp; vibration sensor](/products/settlement-tilt-monitoring/wireless-tilt-vibration) | Are blasting or TBM excavation vibrations staying within nearby structural safety limits? |
 
-![Ring-laid flexible shape array installed around a tunnel section for convergence monitoring](/images/products/flexible-inclinometer/saa-convergence-monitoring.svg)
+![Ring-laid flexible inclinometer array installed around a tunnel section for convergence monitoring](/images/products/flexible-inclinometer/flexible-inclinometer-convergence-monitoring.svg)
 
-*Ring installation of a flexible shape array around a tunnel cross-section tracks continuous lining convergence without requiring unobstructed optical sightlines.*
+*Ring installation of a flexible inclinometer array around a tunnel cross-section tracks continuous lining convergence without requiring unobstructed optical sightlines.*
 
 ## Excavation Stage vs Operation Stage: Two Different Monitoring Regimes
 
 ### Construction & Excavation Phase (NATM, Drill-and-Blast, or TBM)
-- **Within 1–3 tunnel diameters of the face**: Ground relaxation accelerates fastest as the face passes. Automated logging (e.g., 5–30 minute intervals via [IPI chains](/products/deformation-monitoring/in-place-inclinometer) or [SAA arrays](/products/deformation-monitoring/flexible-inclinometer)) captures short-term spikes caused by face advance, bench excavation, or delayed strut/lining closure.
-- **Line-of-sight constraints**: Inside active headings, jumbos, mucking trucks, and ventilation ducts routinely block total-station prisms. Mounting a ring-laid [SCIS-SAA-02 flexible array](/products/deformation-monitoring/flexible-inclinometer) directly along the lining perimeter preserves uninterrupted convergence curves.
+- **Within 1–3 tunnel diameters of the face**: Ground relaxation accelerates fastest as the face passes. Automated logging (e.g., 5–30 minute intervals via [IPI chains](/products/deformation-monitoring/in-place-inclinometer) or [flexible inclinometer arrays](/products/deformation-monitoring/flexible-inclinometer)) captures short-term spikes caused by face advance, bench excavation, or delayed strut/lining closure.
+- **Line-of-sight constraints**: Inside active headings, jumbos, mucking trucks, and ventilation ducts routinely block total-station prisms. Mounting a ring-laid [SCIS-FI-02 flexible array](/products/deformation-monitoring/flexible-inclinometer) directly along the lining perimeter preserves uninterrupted convergence curves.
 - **Portal slopes and access shafts**: Portals combine slope stability with excavation unloading. Pairing vertical borehole inclinometers with rainfall and piezometer data detects deep slip surfaces early.
 
 ### Long-Term Operation Phase (Operating Rail & Highway Tunnels)
@@ -101,8 +101,8 @@ An effective **tunnel monitoring system** ties four measurement layers to the **
 
 Different parts of the same tunnel contract often call for different displacement instruments:
 
-1. **Tunnel cross-section convergence (curved geometry)**: Choose a [flexible shape array (SCIS-SAA-02)](/products/deformation-monitoring/flexible-inclinometer), whose flexible joints follow curved tunnel rings and reconstruct the full 3D section without guide grooves.
-2. **Vertical boreholes next to shafts, portals, or nearby buildings**: Choose an [in-place inclinometer (SCIS-IPI-03)](/products/deformation-monitoring/in-place-inclinometer) inside four-groove casing for fine lateral resolution (0.005 mm/m at 1 m gauge), or [SCIS-SAA-02](/products/deformation-monitoring/flexible-inclinometer) where large shear deformation could pinch a rigid probe.
+1. **Tunnel cross-section convergence (curved geometry)**: Choose a [flexible inclinometer array (SCIS-FI-02)](/products/deformation-monitoring/flexible-inclinometer), whose flexible joints follow curved tunnel rings and reconstruct the full 3D section without guide grooves.
+2. **Vertical boreholes next to shafts, portals, or nearby buildings**: Choose an [in-place inclinometer (SCIS-IPI-03)](/products/deformation-monitoring/in-place-inclinometer) inside four-groove casing for fine lateral resolution (0.005 mm/m at 1 m gauge), or [SCIS-FI-02](/products/deformation-monitoring/flexible-inclinometer) where large shear deformation could pinch a rigid probe.
 3. **Background perimeter boreholes**: Use a [portable sliding inclinometer](/products/deformation-monitoring/sliding-inclinometer) for periodic A0/A180 verification profiles.
 
 Need a structured decision matrix across excavation, slope, dam, and tunnel applications? Read our [inclinometer selection guide](/solutions/inclinometer-selection-guide-deep-excavation-slope-dam-tunnel) and [flexible vs traditional inclinometer comparison](/solutions/flexible-inclinometer-vs-traditional-inclinometer).
@@ -116,7 +116,7 @@ Underground environments punish poorly planned cabling and telemetry:
 - **Third-party SCADA / logger decoding**: Before ordering sensors for an owner's existing tunnel SCADA, confirm the exact Modbus RTU register map and decode one sample response using our [RS-485 inclinometer integration guide](/solutions/rs485-modbus-inclinometer-register-map-compatibility).
 - **Traceable baselines & face-position logs**: Always plot deformation against **chainage and distance to the tunnel face**—not just calendar date—so engineers can separate expected excavation response from abnormal squeezing or support distress.
 
-Planning a tunnel convergence, portal, or adjacent-ground monitoring package? [Share your tunnel diameter, overburden, and integration requirements](/quote) to receive a tailored SCIS-SAA-02 / SCIS-IPI-03 configuration proposal.
+Planning a tunnel convergence, portal, or adjacent-ground monitoring package? [Share your tunnel diameter, overburden, and integration requirements](/quote) to receive a tailored SCIS-FI-02 / SCIS-IPI-03 configuration proposal.
 
 <h2 class="sc-article-orange-heading">FAQ</h2>
 
@@ -126,7 +126,7 @@ Core tunnel excavation parameters include tunnel wall convergence, crown settlem
 
 ### 2. How can tunnel convergence be monitored when optical total stations lose line of sight?
 
-When TBM backup gantries, ventilation ducts, haulage traffic, or tight clearances block optical prism lines of sight, a ring-laid flexible shape array inclinometer (such as SoilCreate SCIS-SAA-02) mounted circumferentially along the tunnel lining or segments provides continuous automated convergence profiles.
+When TBM backup gantries, ventilation ducts, haulage traffic, or tight clearances block optical prism lines of sight, a ring-laid flexible inclinometer (such as SoilCreate SCIS-FI-02) mounted circumferentially along the tunnel lining or segments provides continuous automated convergence profiles.
 
 ### 3. When should borehole inclinometers be installed from the ground surface above a tunnel?
 

@@ -120,7 +120,7 @@ const relatedProducts = computed(() =>
           <a class="sc-es-info-card" href="/es/solutions/">
             <span>Solution</span>
             <h3>Guias tecnicas</h3>
-            <p>Seleccion de instrumentos, datos, alarmas, instalacion y comparacion entre IPI, SAA y Portable Sliding Inclinometer.</p>
+            <p>Seleccion de instrumentos, datos, alarmas, instalacion y comparacion entre IPI, FI y Portable Sliding Inclinometer.</p>
           </a>
         </div>
       </div>

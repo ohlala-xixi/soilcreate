@@ -27,11 +27,11 @@ relatedProducts:
     summary: "Cadena automatizada RS-485 con varillas ligeras de fibra de carbono y protección IP68 / 5 MPa."
     image: "/images/products/in-place-inclinometer/in-place-inclinometer-sensor-chain.jpg"
     imageAlt: "Inclinómetro fijo SCIS-IPI-03"
-  - title: "Inclinómetro Flexible y Shape Array (SCIS-SAA-02)"
+  - title: "Inclinómetro Flexible (SCIS-FI-02)"
     href: "/es/products/deformation-monitoring/flexible-inclinometer"
     summary: "Matriz flexible 3D segmentada para sondeos, asentamiento horizontal y túneles."
     image: "/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg"
-    imageAlt: "Inclinómetro flexible SCIS-SAA-02"
+    imageAlt: "Inclinómetro flexible SCIS-FI-02"
 relatedArticles:
   - title: "Integración de inclinómetros RS485: decodifique una respuesta primero"
     href: "/es/solutions/integracion-inclinometro-rs485-modbus-mapa-registros"

@@ -17,7 +17,7 @@ head:
 takeaways:
   - "Bridge structural health monitoring requires both superstructure measurements (strain, deflection, vibration) and geotechnical substructure monitoring (abutment displacement, pier tilt, approach settlement)."
   - "Daily and seasonal temperature cycles often exceed live-load deflections—always record synchronized temperature alongside tilt, strain, and displacement."
-  - "Abutment boreholes instrumented with IPI chains (SCIS-IPI-03) or flexible shape arrays (SCIS-SAA-02) detect lateral foundation creep and embankment squeeze before visible deck distress."
+  - "Abutment boreholes instrumented with IPI chains (SCIS-IPI-03) or flexible inclinometer arrays (SCIS-FI-02) detect lateral foundation creep and embankment squeeze before visible deck distress."
   - "Construction-stage monitoring focuses on balanced cantilever loads, scour/cofferdam stability, and pre-stressing; operation-stage monitoring tracks long-term drift, scour, and extreme events."
   - "Standardize RS-485 / LoRa / 4G data acquisition and export schemas so bridge owners can review structural and geotechnical channels on one timeline."
 relatedProducts:
@@ -31,16 +31,16 @@ relatedProducts:
     summary: "Automated borehole inclinometer chains for bridge abutment foundations, approach slopes, and cofferdams."
     image: "/images/products/in-place-inclinometer/in-place-inclinometer-ipi-product.jpg"
     imageAlt: "SoilCreate SCIS-IPI-03 in-place inclinometer for bridge abutments"
-  - title: "Flexible Inclinometer & Shape Array (SCIS-SAA-02)"
+  - title: "Flexible Inclinometer (SCIS-FI-02)"
     href: "/products/deformation-monitoring/flexible-inclinometer"
     summary: "Horizontal settlement arrays for bridge approach embankments and 3D vertical borehole deformation."
     image: "/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg"
-    imageAlt: "SoilCreate SCIS-SAA-02 flexible shape array for bridge approaches"
+    imageAlt: "SoilCreate SCIS-FI-02 flexible inclinometer array for bridge approaches"
 relatedArticles:
   - title: "Inclinometer Selection Guide: Excavation, Slope, Dam & Tunnel"
     href: "/solutions/inclinometer-selection-guide-deep-excavation-slope-dam-tunnel"
     category: "Product Guides"
-    summary: "Select between IPI strings, flexible shape arrays, and manual probes for abutment and approach boreholes."
+    summary: "Select between IPI strings, flexible inclinometer arrays, and manual probes for abutment and approach boreholes."
   - title: "Tunnel Monitoring System: Convergence & Rock Mass Stability"
     href: "/solutions/tunnel-monitoring-system-how-to-track-convergence-and-rock-mass-stability-over-time"
     category: "Monitoring Applications"
@@ -57,11 +57,11 @@ faqs:
   - question: "What should an automated bridge health monitoring system measure?"
     answer: "A comprehensive bridge monitoring system tracks superstructure behavior (deck deflection, girder strain, vibration, bearing displacement, and temperature) alongside substructure and geotechnical behavior (pier tilt, foundation settlement, abutment lateral soil movement, and approach embankment deformation)."
   - question: "Why do bridge monitoring programs include geotechnical inclinometers at abutments and approaches?"
-    answer: "Many bridge serviceability problems originate in soft approach fills, riverbanks, or scoured foundations rather than the steel or concrete deck itself. Installing an in-place inclinometer (IPI) or horizontal flexible shape array (SAA) near abutments detects lateral soil squeeze and approach settlement before expansion joints jam or piers rotate."
+    answer: "Many bridge serviceability problems originate in soft approach fills, riverbanks, or scoured foundations rather than the steel or concrete deck itself. Installing an in-place inclinometer (IPI) or horizontal flexible inclinometer array near abutments detects lateral soil squeeze and approach settlement before expansion joints jam or piers rotate."
   - question: "How do engineers separate temperature effects from real structural or foundation movement?"
     answer: "Thermal expansion creates predictable daily and seasonal cycles in girder deflection, strain, and pier tilt. Recording synchronized structural and ambient temperature alongside deformation—and establishing a multi-season baseline—allows engineers to isolate irreversible drift from reversible thermal movement."
   - question: "Which SoilCreate instruments fit long-term bridge foundation and pier monitoring?"
-    answer: "SoilCreate supplies tiltmeters (wired RS-485 and wireless LoRa/NB-IoT) for piers and towers, wireless tilt-and-vibration sensors for dynamic response, hydrostatic level gauges for continuous settlement, vibrating-wire strain gauges for concrete/steel members, and SCIS-IPI-03 / SCIS-SAA-02 systems for abutment and approach ground movement."
+    answer: "SoilCreate supplies tiltmeters (wired RS-485 and wireless LoRa/NB-IoT) for piers and towers, wireless tilt-and-vibration sensors for dynamic response, hydrostatic level gauges for continuous settlement, vibrating-wire strain gauges for concrete/steel members, and SCIS-IPI-03 / SCIS-FI-02 systems for abutment and approach ground movement."
   - question: "Can SoilCreate bridge sensors feed an owner's existing structural health monitoring platform?"
     answer: "Yes. Wired RS-485 sensors support documented Modbus RTU or SoilCreate protocols, and the SCDA-DG-01 gateway supports structured reporting and API integration for DOT, municipal, or third-party SHM platforms."
 ---
@@ -79,7 +79,7 @@ An **automated bridge health monitoring system** delivers the clearest engineeri
 | **Main span &amp; girders** | Live-load fatigue, thermal bow, prestress loss | Strain, mid-span deflection, modal vibration, temperature | [Vibrating-wire strain gauges](/products/stress-environment-monitoring/vibrating-wire-sensors), [wireless tilt &amp; vibration sensors](/products/settlement-tilt-monitoring/wireless-tilt-vibration), [GNSS](/products/deformation-monitoring/gnss-monitoring-system) |
 | **Piers, pylons &amp; bearings** | Scour, differential foundation settlement, rotational creep | Biaxial pier tilt, vertical settlement, bearing drift | [Tiltmeter series (SCST-T01)](/products/settlement-tilt-monitoring/tiltmeter-series), [hydrostatic level gauges](/products/settlement-tilt-monitoring/hydrostatic-level-gauge) |
 | **Abutments &amp; deep foundations** | Lateral earth pressure, riverbank instability, adjacent excavation | Subsurface lateral displacement vs depth | [In-Place Inclinometer (SCIS-IPI-03)](/products/deformation-monitoring/in-place-inclinometer) inside grooved borehole casing |
-| **Approach embankments** | Soft-soil consolidation, differential bump at bridge end | Horizontal settlement profile &amp; lateral toe squeeze | Horizontal [Flexible Shape Array (SCIS-SAA-02)](/products/deformation-monitoring/flexible-inclinometer) + piezometers |
+| **Approach embankments** | Soft-soil consolidation, differential bump at bridge end | Horizontal settlement profile &amp; lateral toe squeeze | Horizontal [Flexible Inclinometer Array (SCIS-FI-02)](/products/deformation-monitoring/flexible-inclinometer) + piezometers |
 | **Telemetry &amp; alarms** | Data gaps, unverified alerts across multi-vendor sensors | Synchronized logging, local buffering, tiered alarms | [Data acquisition gateway &amp; monitoring cloud](/products/data-acquisition/data-acquisition-monitoring-cloud) |
 
 ## Construction Stage vs In-Service Operation
@@ -87,7 +87,7 @@ An **automated bridge health monitoring system** delivers the clearest engineeri
 ### 1. Construction & Commissioning Stage
 During piling, cofferdam excavation, balanced cantilever erection, and load testing, loads change dramatically week by week:
 - **Cofferdam and abutment excavation**: Automated [SCIS-IPI-03 in-place inclinometers](/products/deformation-monitoring/in-place-inclinometer) verify retaining-wall lateral deflection near waterways or adjacent highway piers.
-- **Approach fill staged loading**: Horizontal [SCIS-SAA-02 flexible arrays](/products/deformation-monitoring/flexible-inclinometer) buried beneath approach embankments track consolidation settlement profiles continuously without interrupting earthwork haulage.
+- **Approach fill staged loading**: Horizontal [SCIS-FI-02 flexible arrays](/products/deformation-monitoring/flexible-inclinometer) buried beneath approach embankments track consolidation settlement profiles continuously without interrupting earthwork haulage.
 - **Load-test baseline**: Capture synchronized strain, tilt, and deflection during commissioning load tests so future operational reviews have a verified reference signature.
 
 ### 2. Long-Term Operation & Extreme Events
@@ -99,8 +99,8 @@ Once open to traffic, bridge owners face slow multi-year drift punctuated by sto
 
 When a bridge owner or consultant adds subsurface deformation monitoring to an existing SHM contract, two decisions set the scope cleanly:
 
-- **Vertical abutment or riverbank boreholes**: Specify [SCIS-IPI-03](/products/deformation-monitoring/in-place-inclinometer) when you need high-resolution continuous detection of small lateral foundation shifts inside straight grooved casing, or [SCIS-SAA-02](/products/deformation-monitoring/flexible-inclinometer) where larger riverbank movement or curved conduit layouts are expected. Use our [inclinometer selection guide](/solutions/inclinometer-selection-guide-deep-excavation-slope-dam-tunnel) to compare depth, casing, and frequency requirements.
-- **Horizontal approach embankment settlement**: Specify a horizontal [SCIS-SAA-02 flexible array](/products/deformation-monitoring/flexible-inclinometer) pulled into a sealed PVC conduit across the embankment footprint to map differential settlement from abutment wall to natural ground.
+- **Vertical abutment or riverbank boreholes**: Specify [SCIS-IPI-03](/products/deformation-monitoring/in-place-inclinometer) when you need high-resolution continuous detection of small lateral foundation shifts inside straight grooved casing, or [SCIS-FI-02](/products/deformation-monitoring/flexible-inclinometer) where larger riverbank movement or curved conduit layouts are expected. Use our [inclinometer selection guide](/solutions/inclinometer-selection-guide-deep-excavation-slope-dam-tunnel) to compare depth, casing, and frequency requirements.
+- **Horizontal approach embankment settlement**: Specify a horizontal [SCIS-FI-02 flexible array](/products/deformation-monitoring/flexible-inclinometer) pulled into a sealed PVC conduit across the embankment footprint to map differential settlement from abutment wall to natural ground.
 
 ## System Integration & Procurement Notes for Bridge Owners and Integrators
 
@@ -110,7 +110,7 @@ Bridge SHM projects frequently combine sensors from multiple manufacturers under
 2. **Plan power and wireless backhaul per pier**: Mid-river piers rarely have grid power; pair ultra-low-power sensors (≤0.05 W/segment on SCIS-IPI-03; 2–5 year wireless battery options on SCST-T01 tiltmeters) with solar-charged gateways and local store-and-forward storage.
 3. **Define acceptance deliverables**: Require serial-number calibration records, as-installed sensor coordinates/orientation, and one end-to-end exported data check before closing commissioning (see our [IPI acceptance testing guide](/solutions/ipi-factory-site-acceptance-test-evidence)).
 
-Need help specifying pier tilt, abutment IPI, or approach-settlement SAA instrumentation for a bridge project? Explore our [bridge structure monitoring cases](/cases/bridge-structure) or [contact SoilCreate for a system configuration review](/contact).
+Need help specifying pier tilt, abutment IPI, or approach-settlement flexible inclinometer instrumentation for a bridge project? Explore our [bridge structure monitoring cases](/cases/bridge-structure) or [contact SoilCreate for a system configuration review](/contact).
 
 <h2 class="sc-article-orange-heading">FAQ</h2>
 
@@ -120,7 +120,7 @@ A comprehensive bridge monitoring system tracks superstructure behavior (deck de
 
 ### 2. Why do bridge monitoring programs include geotechnical inclinometers at abutments and approaches?
 
-Many bridge serviceability problems originate in soft approach fills, riverbanks, or scoured foundations rather than the steel or concrete deck itself. Installing an in-place inclinometer (IPI) or horizontal flexible shape array (SAA) near abutments detects lateral soil squeeze and approach settlement before expansion joints jam or piers rotate.
+Many bridge serviceability problems originate in soft approach fills, riverbanks, or scoured foundations rather than the steel or concrete deck itself. Installing an in-place inclinometer (IPI) or horizontal flexible inclinometer array near abutments detects lateral soil squeeze and approach settlement before expansion joints jam or piers rotate.
 
 ### 3. How do engineers separate temperature effects from real structural or foundation movement?
 
@@ -128,7 +128,7 @@ Thermal expansion creates predictable daily and seasonal cycles in girder deflec
 
 ### 4. Which SoilCreate instruments fit long-term bridge foundation and pier monitoring?
 
-SoilCreate supplies tiltmeters (wired RS-485 and wireless LoRa/NB-IoT) for piers and towers, wireless tilt-and-vibration sensors for dynamic response, hydrostatic level gauges for continuous settlement, vibrating-wire strain gauges for concrete/steel members, and SCIS-IPI-03 / SCIS-SAA-02 systems for abutment and approach ground movement.
+SoilCreate supplies tiltmeters (wired RS-485 and wireless LoRa/NB-IoT) for piers and towers, wireless tilt-and-vibration sensors for dynamic response, hydrostatic level gauges for continuous settlement, vibrating-wire strain gauges for concrete/steel members, and SCIS-IPI-03 / SCIS-FI-02 systems for abutment and approach ground movement.
 
 ### 5. Can SoilCreate bridge sensors feed an owner's existing structural health monitoring platform?
 

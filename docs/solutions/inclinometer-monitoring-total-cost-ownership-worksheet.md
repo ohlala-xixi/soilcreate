@@ -27,11 +27,11 @@ relatedProducts:
     summary: "128-node RS-485 bus and lightweight carbon-fiber rods designed to reduce cabling and installation effort."
     image: "/images/products/in-place-inclinometer/in-place-inclinometer-sensor-chain.jpg"
     imageAlt: "SoilCreate SCIS-IPI-03 in-place inclinometer sensor chain"
-  - title: "Flexible Inclinometer & Shape Array (SCIS-SAA-02)"
+  - title: "Flexible Inclinometer (SCIS-FI-02)"
     href: "/products/deformation-monitoring/flexible-inclinometer"
-    summary: "Modular, recoverable 3D shape array designed for multi-project redeployment where retrieval is feasible."
+    summary: "Modular, recoverable 3D flexible array designed for multi-project redeployment where retrieval is feasible."
     image: "/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg"
-    imageAlt: "SoilCreate SCIS-SAA-02 flexible shape array inclinometer"
+    imageAlt: "SoilCreate SCIS-FI-02 flexible inclinometer"
   - title: "Portable Sliding Inclinometer (SCIS Series)"
     href: "/products/deformation-monitoring/sliding-inclinometer"
     summary: "Single-operator Bluetooth sliding inclinometer that cuts routine manual survey crew time."
@@ -55,7 +55,7 @@ relatedArticles:
     category: "Product Guides"
     summary: "Confirm which instrument workflow meets the engineering risk before comparing prices."
 faqs:
-  - question: "What costs are most commonly missing from an initial IPI or SAA quotation?"
+  - question: "What costs are most commonly missing from an initial IPI or flexible inclinometer quotation?"
     answer: "Initial hardware quotes often omit borehole casing or conduit installation, logger configuration and third-party SCADA integration trials, cellular/cloud recurring fees, solar power enclosures, field mobilization or escort costs, spares, and end-of-project decommissioning."
   - question: "How do I compare manual sliding inclinometer costs against automated monitoring?"
     answer: "Put both options into an identical multi-year worksheet covering hardware, total scheduled survey rounds (including travel and access permits), communications and maintenance, and engineering review hours. Test sensitivity to visit frequency—moving from biweekly to weekly visits often flips the total cost ranking."
@@ -134,11 +134,11 @@ Retain the quotation date, currency, observation period and scope revision. If a
 
 If the project needs observations between manual visits, state that requirement directly. Do not manufacture a financial return by assigning an unsupported value to a prevented failure. Equally, an automated monitoring budget still needs someone to review the observations and act through the project's agreed process.
 
-For an [SCIS-IPI-03](/products/deformation-monitoring/in-place-inclinometer) or [SCIS-SAA-02](/products/deformation-monitoring/flexible-inclinometer) quotation, [send the location count, period, reporting requirement and access conditions](/quote). Ask for itemized inclusions and exclusions. Those details make a total cost of ownership comparison possible without pretending that the sensor price is the whole job.
+For an [SCIS-IPI-03](/products/deformation-monitoring/in-place-inclinometer) or [SCIS-FI-02](/products/deformation-monitoring/flexible-inclinometer) quotation, [send the location count, period, reporting requirement and access conditions](/quote). Ask for itemized inclusions and exclusions. Those details make a total cost of ownership comparison possible without pretending that the sensor price is the whole job.
 
 <h2 class="sc-article-orange-heading">FAQ</h2>
 
-### 1. What costs are most commonly missing from an initial IPI or SAA quotation?
+### 1. What costs are most commonly missing from an initial IPI or flexible inclinometer quotation?
 
 Initial hardware quotes often omit borehole casing or conduit installation, logger configuration and third-party SCADA integration trials, cellular/cloud recurring fees, solar power enclosures, field mobilization or escort costs, spares, and end-of-project decommissioning.
 

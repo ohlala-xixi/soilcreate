@@ -1,8 +1,8 @@
 ---
 layout: seo-article
-title: "What Is a 3D Flexible Displacement Array (SAA)? A Practical Guide"
-description: "Practical definition of a 3D flexible displacement array or SAA, including how sensing segments reconstruct deformation shape in geotechnical monitoring."
-answerFirst: "A 3D flexible displacement array, often called an SAA, is a chain of connected sensing segments that reconstructs deformation shape in three dimensions. It is used for slopes, embankments, retaining walls, tunnels, dams, and boreholes that need segmented displacement profiles."
+title: "What Is a 3D Flexible Displacement Array? A Practical Guide"
+description: "Practical definition of a 3D flexible displacement array or flexible inclinometer, including how sensing segments reconstruct deformation shape in geotechnical monitoring."
+answerFirst: "A 3D flexible displacement array, often called a flexible inclinometer, is a chain of connected sensing segments that reconstructs deformation shape in three dimensions. It is used for slopes, embankments, retaining walls, tunnels, dams, and boreholes that need segmented displacement profiles."
 category: "Inclinometer Basics"
 categoryId: "inclinometer-basics"
 primaryKeyword: "3D flexible displacement array"
@@ -19,18 +19,18 @@ takeaways:
   - "It is useful when a project needs a segmented profile reconstructed from installed measurements instead of sparse reading points."
   - "Applications can include slopes, embankments, retaining walls, tunnels, dams, and boreholes."
   - "Installation layout, protection, and data interpretation strongly affect project value."
-  - "SoilCreate shape displacement arrays can support segmented deformation-profile monitoring where the profile shape matters."
+  - "SoilCreate flexible inclinometer arrays can support segmented deformation-profile monitoring where the profile shape matters."
 relatedProducts:
   - title: "In-Place Inclinometer (IPI)"
     href: "/products/deformation-monitoring/in-place-inclinometer"
     summary: "Automated borehole deformation monitoring for slopes, excavations, retaining walls, tunnels, and dams."
     image: "/images/products/in-place-inclinometer/in-place-inclinometer-ipi-product.jpg"
     imageAlt: "SoilCreate in-place inclinometer IPI sensor chain"
-  - title: "Shape Displacement Array"
+  - title: "Flexible Inclinometer Array"
     href: "/products/deformation-monitoring/flexible-inclinometer"
     summary: "Modular 3D deformation monitoring for boreholes, embankments, slopes, and retaining structures."
     image: "/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg"
-    imageAlt: "SoilCreate shape displacement array flexible inclinometer"
+    imageAlt: "SoilCreate flexible inclinometer array"
   - title: "Portable Inclinometer"
     href: "/products/deformation-monitoring/sliding-inclinometer"
     summary: "Bluetooth sliding inclinometer system for manual borehole deformation surveys."
@@ -42,7 +42,7 @@ relatedArticles:
     category: "All Solutions"
     summary: "Explore SoilCreate field notes, product guides, monitoring applications, and procurement insights."
 faqs:
-  - question: "What is a 3D flexible displacement array or SAA?"
+  - question: "What is a 3D flexible displacement array or flexible inclinometer?"
     answer: "It is a segmented sensor chain that reconstructs a 3D deformation profile from installed measurement points, helping teams see how movement shape develops along the monitored path."
   - question: "Can automated monitoring replace field inspection?"
     answer: "No. Automated monitoring helps reduce blind spots and improves trend visibility, but field inspection and engineering judgment are still required."
@@ -55,7 +55,7 @@ faqs:
 ---
 ## Definition
 
-A **3D flexible displacement array**, often called an SAA, is a connected chain of sensing segments that reconstructs a three-dimensional deformation profile from installed measurement points. It is used where the shape of movement matters along a borehole, slope, embankment, retaining structure, tunnel, or settlement line.
+A **3D flexible displacement array**, often called a flexible inclinometer, is a connected chain of sensing segments that reconstructs a three-dimensional deformation profile from installed measurement points. It is used where the shape of movement matters along a borehole, slope, embankment, retaining structure, tunnel, or settlement line.
 
 ## Why This Topic Matters on Site
 
@@ -160,7 +160,7 @@ The value of monitoring is not the chart itself. The value is the better decisio
 
 <h2 class="sc-article-orange-heading">FAQ</h2>
 
-### 1. What is a 3D flexible displacement array or SAA?
+### 1. What is a 3D flexible displacement array or flexible inclinometer?
 
 It is a segmented sensor chain that reconstructs a 3D deformation profile from installed measurement points, helping teams see how movement shape develops along the monitored path.
 
@@ -193,4 +193,4 @@ Share those details with SoilCreate to compare manual, in-place, flexible, and a
 
 A 3D flexible displacement array is useful when sparse readings are not enough and the project needs to understand deformation shape. Layout, segment protection, installation route, recovery needs, and data interpretation determine how useful the profile will be.
 
-SoilCreate shape displacement arrays can support segmented deformation-profile monitoring where the movement shape matters.
+SoilCreate flexible inclinometer arrays can support segmented deformation-profile monitoring where the movement shape matters.

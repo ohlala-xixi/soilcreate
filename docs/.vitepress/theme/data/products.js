@@ -14,7 +14,7 @@ export const products = [
   {
     slug: '/products/geotechnical-monitoring/flexible-inclinometer',
     category: 'Inclinometers',
-    name: 'Shape Displacement Array',
+    name: 'Flexible Inclinometer Array',
     summary:
       'Modular flexible inclinometer array for long-term 3D deformation monitoring in boreholes and retaining structures.',
     destinations: ['Global monitoring contractors', 'Civil engineering projects', 'Mining and slope sites'],

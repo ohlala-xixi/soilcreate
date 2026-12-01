@@ -32,13 +32,13 @@ const copy = computed(() => isSpanish.value
       emptyTitle: 'No hay productos directos en esta categoría',
       emptyCopy: 'Seleccione una subcategoría relacionada o vuelva a todos los productos.',
       stockBarStockNum: '3,000 m+',
-      stockBarStockLabel: 'En stock (SAA + IPI)',
+      stockBarStockLabel: 'En stock (FI + IPI)',
       stockBarStockNote: 'Envío desde 3 días',
       stockBarTechNum: '100%',
       stockBarTechLabel: 'I+D propia',
       stockBarTechNote: 'Sin caja negra · Memoria local 16 GB',
       stockBarCta: 'Consultar stock y envío →',
-      stockBarProduct: 'Consulta de stock y envío rápido (SAA / IPI)'
+      stockBarProduct: 'Consulta de stock y envío rápido (FI / IPI)'
     }
   : {
       title: 'Products',
@@ -54,13 +54,13 @@ const copy = computed(() => isSpanish.value
       emptyTitle: 'No direct products in this category',
       emptyCopy: 'Choose a related subcategory or return to all products.',
       stockBarStockNum: '3,000 m+',
-      stockBarStockLabel: 'Ready Stock (SAA + IPI)',
+      stockBarStockLabel: 'Ready Stock (FI + IPI)',
       stockBarStockNote: 'Dispatch from 3 days',
       stockBarTechNum: '100%',
       stockBarTechLabel: 'In-House R&D',
       stockBarTechNote: 'Zero Black-Box · 16 GB Gap Protection',
       stockBarCta: 'Check Stock & Dispatch →',
-      stockBarProduct: 'Ready-Stock Dispatch Inquiry (SAA / IPI)'
+      stockBarProduct: 'Ready-Stock Dispatch Inquiry (FI / IPI)'
     })
 
 const productFilterIds = (product) => [

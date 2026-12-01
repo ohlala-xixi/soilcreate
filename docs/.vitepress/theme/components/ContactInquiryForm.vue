@@ -45,7 +45,7 @@ const copy = computed(() => isSpanish.value
       submit: 'Enviar mensaje',
       urgentLabel: 'Proyecto urgente — priorizar verificación de stock y envío aéreo rápido',
       trustCards: [
-        { accent: '3,000 m+', title: 'En stock', sub: 'Inventario SAA e IPI en almacén' },
+        { accent: '3,000 m+', title: 'En stock', sub: 'Inventario FI e IPI en almacén' },
         { accent: '3 días', title: 'Envío rápido', sub: 'Estándar calibrado' },
         { accent: 'Sin', title: 'caja negra', sub: 'I+D propia · RS485 abierto' }
       ],
@@ -64,7 +64,7 @@ const copy = computed(() => isSpanish.value
       submit: 'Send Message',
       urgentLabel: 'Urgent project schedule — prioritize ready-stock check & fastest air dispatch',
       trustCards: [
-        { accent: '3,000 m+', title: 'In Stock', sub: 'SAA & IPI factory inventory' },
+        { accent: '3,000 m+', title: 'In Stock', sub: 'FI & IPI factory inventory' },
         { accent: '3-Day', title: 'Fast Dispatch', sub: 'Standard configs, calibrated' },
         { accent: 'Zero', title: 'Black-Box', sub: 'In-house R&D · open RS485' }
       ],

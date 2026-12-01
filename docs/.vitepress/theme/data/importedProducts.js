@@ -86,14 +86,14 @@ export const importedProducts = {
     ],
     downloads: [
       {
-        name: 'IPI / SAA RS485 Proprietary Protocol',
+        name: 'IPI / FI RS485 Proprietary Protocol',
         meta: 'PDF | RS485 communication protocol',
-        link: '/specs/ipi-saa-rs485-proprietary-protocol.pdf'
+        link: '/specs/ipi-fi-rs485-proprietary-protocol.pdf'
       },
       {
-        name: 'IPI / SAA Modbus Protocol',
+        name: 'IPI / FI Modbus Protocol',
         meta: 'PDF | Modbus communication protocol',
-        link: '/specs/ipi-saa-modbus-protocol.pdf'
+        link: '/specs/ipi-fi-modbus-protocol.pdf'
       }
     ],
     lead: '7x24 automated deep-displacement monitoring for boreholes where manual surveys cannot provide enough time resolution.',
@@ -136,27 +136,27 @@ export const importedProducts = {
     ]
   },
   'flexible-inclinometer': {
-    title: 'Flexible Inclinometer (Shape Array, SAA)',
-    seoTitle: 'Flexible Inclinometer & Shape Array (SAA) | SCIS-SAA-02 | SoilCreate',
-    description: 'SCIS-SAA-02 flexible inclinometer shape array for 3D deformation monitoring. Segmented, recoverable, reusable hardware with +/-0.002 degree repeatability, 0.01 mm/m displacement resolution at a 1 m gauge length, and IP68 / 5 MPa protection.',
+    title: 'Flexible Inclinometer',
+    seoTitle: 'Flexible Inclinometer | SCIS-FI-02 | SoilCreate',
+    description: 'SCIS-FI-02 flexible inclinometer flexible array for 3D deformation monitoring. Segmented, recoverable, reusable hardware with +/-0.002 degree repeatability, 0.01 mm/m displacement resolution at a 1 m gauge length, and IP68 / 5 MPa protection.',
     category: 'Deformation Monitoring',
-    subcategory: 'Flexible Inclinometer / SAA',
-    model: 'SCIS-SAA-02 · 3-Axis · Segmented & Recoverable',
-    image: '/images/products/flexible-inclinometer/flexible-inclinometer-shape-array.jpg',
-    imageAlt: 'Flexible inclinometer shape array with rigid sensing segments and flexible joints',
+    subcategory: 'Flexible Inclinometer',
+    model: 'SCIS-FI-02 · 3-Axis · Segmented & Recoverable',
+    image: '/images/products/flexible-inclinometer/flexible-inclinometer.jpg',
+    imageAlt: 'Flexible inclinometer flexible array with rigid sensing segments and flexible joints',
     relatedSolutions: [
       {
         title: 'Flexible Inclinometer vs Traditional Inclinometer',
         href: '/solutions/flexible-inclinometer-vs-traditional-inclinometer',
         category: 'Product Comparison',
         image: '/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg',
-        summary: 'Compare shape array inclinometers (SAA), IPI strings, and manual probes by geometry, frequency, and lifecycle cost.'
+        summary: 'Compare flexible inclinometers, IPI strings, and manual probes by geometry, frequency, and lifecycle cost.'
       },
       {
         title: 'Inclinometer Selection Guide: Excavation, Slope, Dam & Tunnel',
         href: '/solutions/inclinometer-selection-guide-deep-excavation-slope-dam-tunnel',
         category: 'Selection Guide',
-        image: '/images/products/flexible-inclinometer/saa-convergence-monitoring.svg',
+        image: '/images/products/flexible-inclinometer/flexible-inclinometer-convergence-monitoring.svg',
         summary: 'Match instrument type to deformation risk, borehole depth, site access, and reporting requirements.'
       },
       {
@@ -164,7 +164,7 @@ export const importedProducts = {
         href: '/solutions/rs485-modbus-inclinometer-register-map-compatibility',
         category: 'System Integration',
         image: '/images/products/data-acquisition-monitoring-cloud/data-acquisition-gateway.jpg',
-        summary: 'Check register maps, IEEE-754 float decoding, and logger compatibility for SCIS-SAA-02 Modbus RTU integration.'
+        summary: 'Check register maps, IEEE-754 float decoding, and logger compatibility for SCIS-FI-02 Modbus RTU integration.'
       },
       {
         title: 'Inclinometer Monitoring Costs: Compare Quotations on the Same Scope',
@@ -176,19 +176,19 @@ export const importedProducts = {
     ],
     downloads: [
       {
-        name: 'Flexible Inclinometer / Shape Array SAA Product Information',
+        name: 'Flexible Inclinometer Product Information',
         meta: 'PDF | Product brochure',
         link: '/specs/flexible-inclinometer.pdf'
       },
       {
-        name: 'IPI / SAA RS485 Proprietary Protocol',
+        name: 'IPI / FI RS485 Proprietary Protocol',
         meta: 'PDF | RS485 communication protocol',
-        link: '/specs/ipi-saa-rs485-proprietary-protocol.pdf'
+        link: '/specs/ipi-fi-rs485-proprietary-protocol.pdf'
       },
       {
-        name: 'IPI / SAA Modbus Protocol',
+        name: 'IPI / FI Modbus Protocol',
         meta: 'PDF | Modbus communication protocol',
-        link: '/specs/ipi-saa-modbus-protocol.pdf'
+        link: '/specs/ipi-fi-modbus-protocol.pdf'
       }
     ],
     lead: 'A spine-structure 3D deformation monitoring array for large deformation and complex installation conditions.',

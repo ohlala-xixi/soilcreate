@@ -43,7 +43,7 @@ import EngineeringCapability from './EngineeringCapability.vue'
           <article class="sc-es-info-card">
             <span>01</span>
             <h3>Inclinometer R&D y fabricacion personalizada</h3>
-            <p>Desarrollo propietario de sistemas IPI, SAA y Portable Sliding Inclinometer con opciones OEM/ODM.</p>
+            <p>Desarrollo propietario de sistemas IPI, FI y Portable Sliding Inclinometer con opciones OEM/ODM.</p>
           </article>
           <article class="sc-es-info-card">
             <span>02</span>

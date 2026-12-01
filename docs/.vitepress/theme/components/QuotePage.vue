@@ -37,7 +37,7 @@ import ContactInquiryForm from './ContactInquiryForm.vue'
         </a>
         <a href="/products/deformation-monitoring/flexible-inclinometer">
           <span>Distributed deformation</span>
-          <strong>Flexible Inclinometer / SAA</strong>
+          <strong>Flexible Inclinometer</strong>
           <small>For continuous shape and deformation profiles along an installation.</small>
         </a>
       </div>

@@ -15,7 +15,7 @@ imageAlt: "Gateway de adquisición RS485 de SoilCreate e integración de sensore
 head:
   - - meta
     - name: keywords
-      content: "integración inclinómetro RS485, compatibilidad registrador inclinómetro, mapa de registros Modbus RTU, decodificación punto flotante IEEE-754, SCIS-SAA-02, SCIS-IPI-03"
+      content: "integración inclinómetro RS485, compatibilidad registrador inclinómetro, mapa de registros Modbus RTU, decodificación punto flotante IEEE-754, SCIS-FI-02, SCIS-IPI-03"
 takeaways:
   - "RS-485 define solo la capa eléctrica del bus, no el protocolo, mapa de registros, orden de palabras ni unidades."
   - "Decodifique un ejemplo documentado positivo y negativo IEEE-754 antes de conectar sensores a un registrador de terceros."
@@ -28,11 +28,11 @@ relatedProducts:
     summary: "Cadena automatizada de hasta 128 nodos en bus RS-485 con manuales de protocolo descargables."
     image: "/images/products/in-place-inclinometer/in-place-inclinometer-sensor-chain.jpg"
     imageAlt: "Inclinómetro fijo SCIS-IPI-03"
-  - title: "Inclinómetro Flexible y Shape Array (SCIS-SAA-02)"
+  - title: "Inclinómetro Flexible (SCIS-FI-02)"
     href: "/es/products/deformation-monitoring/flexible-inclinometer"
     summary: "Matriz flexible 3D con AutoID e interfaz RS-485 / Modbus RTU."
     image: "/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg"
-    imageAlt: "Inclinómetro flexible SCIS-SAA-02"
+    imageAlt: "Inclinómetro flexible SCIS-FI-02"
 relatedArticles:
   - title: "Pruebas de aceptación IPI (FAT/SAT): qué acordar antes del envío"
     href: "/es/solutions/pruebas-aceptacion-ipi-fat-sat-antes-envio"
@@ -63,7 +63,7 @@ Inicie la integración de un inclinómetro RS485 con un mapa de registros versio
 
 ## Ejemplo real de manual: dos registros forman un valor
 
-El sitio web de SoilCreate enlaza el *Flexible Inclinometer Modbus RTU Protocol Manual* (V1.0, 20 de enero de 2026). Es un ejemplo de documentación —no una captura de campo ni garantía para cualquier versión de firmware—, muy útil para verificar el decodificador.
+El sitio web de SoilCreate enlaza el *Inclinómetro flexible Modbus RTU Protocol Manual* (V1.0, 20 de enero de 2026). Es un ejemplo de documentación —no una captura de campo ni garantía para cualquier versión de firmware—, muy útil para verificar el decodificador.
 
 La sección 3 especifica flotantes IEEE-754 de dos registros (palabra alta y byte alto primero). La sección 4 indica el Eje A en la dirección PLC `40001`, desplazamiento transmitido `0x0000`, en milímetros. La sección 5.1 devuelve cuatro valores en ocho registros:
 
@@ -94,7 +94,7 @@ La respuesta impresa en la sección 5.1 termina con marcadores `[CRC_L] [CRC_H]`
 | Lectura fallida | Estado documentado y comportamiento ante excepciones | Evidencia de distinción entre dato válido y faltante/inválido |
 | Alcance de prueba | Combinación suministrada para la demostración | Combinación probada, pendientes y responsable de cierre |
 
-Marque cada fila como **confirmado con evidencia**, **fallido con discrepancia registrada**, **no probado** o **no aplicable con motivo**. Para consultas de integración de [SCIS-SAA-02](/es/products/deformation-monitoring/flexible-inclinometer) o [SCIS-IPI-03](/es/products/deformation-monitoring/in-place-inclinometer), [envíe el modelo de registrador y firmware](/es/contact) solicitando el manual correspondiente y un ejemplo de decodificación de solo lectura.
+Marque cada fila como **confirmado con evidencia**, **fallido con discrepancia registrada**, **no probado** o **no aplicable con motivo**. Para consultas de integración de [SCIS-FI-02](/es/products/deformation-monitoring/flexible-inclinometer) o [SCIS-IPI-03](/es/products/deformation-monitoring/in-place-inclinometer), [envíe el modelo de registrador y firmware](/es/contact) solicitando el manual correspondiente y un ejemplo de decodificación de solo lectura.
 
 <h2 class="sc-article-orange-heading">FAQ</h2>
 
@@ -112,5 +112,5 @@ Una solicitud de solo lectura y trama completa de respuesta con verificación CR
 
 ## Referencias
 
-- [SoilCreate: Flexible Inclinometer Modbus RTU Protocol Manual, V1.0, 2026-01-20, secciones 3-5](/specs/ipi-saa-modbus-protocol.pdf)
+- [SoilCreate: Inclinómetro flexible Modbus RTU Protocol Manual, V1.0, 2026-01-20, secciones 3-5](/specs/ipi-fi-modbus-protocol.pdf)
 - [Modbus Organization: MODBUS over Serial Line Specification V1.02, sección 2.5.1.2](https://www.modbus.org/file/secure/modbusoverserial.pdf)

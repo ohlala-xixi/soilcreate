@@ -26,11 +26,11 @@ relatedProducts:
     summary: "Automated borehole deformation monitoring for slopes, excavations, retaining walls, tunnels, and dams."
     image: "/images/products/in-place-inclinometer/in-place-inclinometer-ipi-product.jpg"
     imageAlt: "SoilCreate in-place inclinometer IPI sensor chain"
-  - title: "Shape Displacement Array"
+  - title: "Flexible Inclinometer Array"
     href: "/products/deformation-monitoring/flexible-inclinometer"
     summary: "Modular 3D deformation monitoring for boreholes, embankments, slopes, and retaining structures."
     image: "/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg"
-    imageAlt: "SoilCreate shape displacement array flexible inclinometer"
+    imageAlt: "SoilCreate flexible inclinometer array"
   - title: "Portable Inclinometer"
     href: "/products/deformation-monitoring/sliding-inclinometer"
     summary: "Bluetooth sliding inclinometer system for manual borehole deformation surveys."
@@ -93,7 +93,7 @@ Choose a SoilCreate portable sliding inclinometer when the project needs repeata
 
 Choose a SoilCreate in-place inclinometer when the project needs frequent automated readings from an installed sensor chain or sensor group. It is usually more suitable for critical boreholes where the movement zone is known, access is restricted, or alarm response time matters.
 
-Choose a SoilCreate shape displacement array when the project needs a segmented shape profile reconstructed from installed array measurements rather than sparse reading points. It can support borehole deformation monitoring, settlement monitoring, tunnel convergence-related layouts, and recoverable temporary monitoring where the installation plan is prepared carefully.
+Choose a SoilCreate flexible inclinometer array when the project needs a segmented shape profile reconstructed from installed array measurements rather than sparse reading points. It can support borehole deformation monitoring, settlement monitoring, tunnel convergence-related layouts, and recoverable temporary monitoring where the installation plan is prepared carefully.
 
 ## Distributor and Monitoring Service Notes
 
@@ -127,7 +127,7 @@ Some buyers need raw data for their own reports. Others need cloud charts, alarm
 
 ## Where SoilCreate Fits
 
-SoilCreate can help translate a project brief into a practical inclinometer package across portable sliding inclinometer, in-place inclinometer, and shape displacement array options. The recommendation should stay tied to monitoring objective, depth, frequency, access, data output, and support scope.
+SoilCreate can help translate a project brief into a practical inclinometer package across portable sliding inclinometer, in-place inclinometer, and flexible inclinometer array options. The recommendation should stay tied to monitoring objective, depth, frequency, access, data output, and support scope.
 
 SoilCreate does not replace the project designer or site engineer. Its role is to help the buyer configure equipment and workflow clearly enough that installation, data collection, and after-sales support are easier to manage.
 

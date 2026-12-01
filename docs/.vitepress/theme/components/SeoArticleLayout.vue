@@ -67,11 +67,11 @@ const fallbackProducts = [
     imageAlt: 'SoilCreate in-place inclinometer IPI sensor chain'
   },
   {
-    title: 'Shape Displacement Array',
+    title: 'Flexible Inclinometer Array',
     href: '/products/deformation-monitoring/flexible-inclinometer',
     summary: 'Modular 3D deformation monitoring for boreholes, embankments, slopes, and retaining structures.',
     image: '/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg',
-    imageAlt: 'SoilCreate shape displacement array flexible inclinometer'
+    imageAlt: 'SoilCreate flexible inclinometer array'
   },
   {
     title: 'Portable Inclinometer',
@@ -182,6 +182,7 @@ onUnmounted(() => window.removeEventListener('message', focusPreviewModule))
       <img
         :src="frontmatter.image"
         :alt="frontmatter.imageAlt || frontmatter.title"
+        :class="{ 'sc-article-cover__contain': frontmatter.coverFit === 'contain' }"
         width="1600"
         height="700"
         loading="lazy"

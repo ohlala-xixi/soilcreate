@@ -1,17 +1,17 @@
 ---
 layout: page
 schemaType: product
-title: "Flexible Inclinometer & Shape Array (SAA) | SCIS-SAA-02"
-description: "SCIS-SAA-02 flexible inclinometer and shape array inclinometer (SAA) for 3D borehole displacement, horizontal settlement, and tunnel convergence monitoring. Review specs, RS-485 Modbus integration, and procurement inputs."
-primaryKeyword: "shape array inclinometer"
+title: "Flexible Inclinometer | SCIS-FI-02"
+description: "SCIS-FI-02 flexible inclinometer for 3D borehole displacement, horizontal settlement, and tunnel convergence monitoring. Review specifications, RS-485 integration, and project configuration."
+primaryKeyword: "flexible inclinometer"
 category: "Deformation Monitoring"
-subcategory: "Shape Displacement Array / SAA"
-model: "SCIS-SAA-02"
-image: "/images/products/flexible-inclinometer/flexible-inclinometer-shape-array.jpg"
-imageAlt: "Shape displacement array SAA flexible inclinometer for 3D deformation monitoring"
+subcategory: "Flexible Inclinometer"
+model: "SCIS-FI-02"
+image: "/images/products/flexible-inclinometer/flexible-inclinometer.jpg"
+imageAlt: "SCIS-FI-02 flexible inclinometer with rigid sensing segments and flexible joints"
 specs:
   - label: "Product type"
-    value: "Flexible inclinometer shape displacement array"
+    value: "Flexible inclinometer flexible inclinometer array"
   - label: "Measurement"
     value: "3D deformation monitoring"
   - label: "Deployment"
@@ -19,7 +19,7 @@ specs:
 head:
   - - meta
     - name: keywords
-      content: "shape array inclinometer, flexible inclinometer, shape arrays, shape displacement array, SAA inclinometer, 3D flexible inclinometer array, shape displacement array for tunnel convergence, recoverable shape array monitoring, flexible inclinometer for settlement monitoring"
+      content: "flexible inclinometer, modular inclinometer array, borehole displacement monitoring, flexible inclinometer for settlement monitoring, tunnel convergence monitoring, RS485 inclinometer"
 ---
 
 <ImportedProductPage product="flexible-inclinometer" />

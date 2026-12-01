@@ -2,8 +2,8 @@
 layout: seo-article
 lang: es-ES
 title: "Sistema de Monitoreo de Taludes: Desplazamiento Profundo, Lluvia y Agua Subterránea para Alerta de Deslizamientos"
-description: "Guía geotécnica de sistemas de monitoreo de taludes: cómo integrar inclinómetros en sondeo (IPI y SAA), estaciones GNSS superficiales, piezómetros y pluviómetros para detectar superficies de corte."
-answerFirst: "Un sistema eficaz de monitoreo de taludes correlaciona el desplazamiento profundo en la zona de corte (IPI o Shape Array flexible) con el movimiento superficial GNSS, la presión de poros y la intensidad de lluvia para distinguir fluencia estacional de una inestabilidad acelerada."
+description: "Guía geotécnica de sistemas de monitoreo de taludes: cómo integrar inclinómetros en sondeo (IPI y inclinómetro flexible), estaciones GNSS superficiales, piezómetros y pluviómetros para detectar superficies de corte."
+answerFirst: "Un sistema eficaz de monitoreo de taludes correlaciona el desplazamiento profundo en la zona de corte (IPI o inclinómetro flexible) con el movimiento superficial GNSS, la presión de poros y la intensidad de lluvia para distinguir fluencia estacional de una inestabilidad acelerada."
 category: "Aplicaciones de monitoreo"
 categoryId: "monitoring-applications"
 primaryKeyword: "sistema de monitoreo de taludes"
@@ -15,18 +15,18 @@ imageAlt: "Estación automatizada de monitoreo de taludes y deslizamientos insta
 head:
   - - meta
     - name: keywords
-      content: "sistema de monitoreo de taludes, monitoreo de deslizamientos, desplazamiento profundo talud, inclinómetro fijo talud, shape array deslizamiento, presión de poros"
+      content: "sistema de monitoreo de taludes, monitoreo de deslizamientos, desplazamiento profundo talud, inclinómetro fijo talud, flexible array deslizamiento, presión de poros"
 takeaways:
   - "El GNSS y las grietas superficiales muestran dónde se mueve la superficie; el inclinómetro en sondeo identifica la profundidad exacta del plano de corte."
   - "Correlacionar velocidad de desplazamiento con lluvia y presión de poros reduce falsas alarmas."
-  - "Use SCIS-IPI-03 para seguimiento de alta resolución en tubería recta y SCIS-SAA-02 cuando se esperan grandes desplazamientos que pueden doblar el casing."
+  - "Use SCIS-IPI-03 para seguimiento de alta resolución en tubería recta y SCIS-FI-02 cuando se esperan grandes desplazamientos que pueden doblar el casing."
   - "En laderas sin red eléctrica, dimensione la energía solar para todo el conjunto: sensores, registrador, módem y reintentos de transmisión."
 relatedProducts:
-  - title: "Inclinómetro Flexible y Shape Array (SCIS-SAA-02)"
+  - title: "Inclinómetro Flexible (SCIS-FI-02)"
     href: "/es/products/deformation-monitoring/flexible-inclinometer"
     summary: "Matriz flexible 3D diseñada para tolerar grandes deformaciones de corte en deslizamientos."
     image: "/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg"
-    imageAlt: "SCIS-SAA-02 para monitoreo de taludes"
+    imageAlt: "SCIS-FI-02 para monitoreo de taludes"
   - title: "Inclinómetro Fijo (SCIS-IPI-03)"
     href: "/es/products/deformation-monitoring/in-place-inclinometer"
     summary: "Cadena de bajo consumo (≤0.05 W/segmento) adecuada para estaciones solares en laderas."
@@ -41,7 +41,7 @@ relatedArticles:
   - title: "Inclinómetro flexible vs inclinómetro tradicional"
     href: "/es/solutions/inclinometro-flexible-vs-inclinometro-tradicional"
     category: "Guías de productos"
-    summary: "Por qué el Shape Array sigue midiendo en tuberías deformadas donde las sondas manuales se atascan."
+    summary: "Por qué el matriz flexible sigue midiendo en tuberías deformadas donde las sondas manuales se atascan."
   - title: "¿Qué es un inclinómetro fijo (IPI)? Guía práctica"
     href: "/es/solutions/que-es-un-inclinometro-fijo-ipi-guia-practica"
     category: "Guías de productos"
@@ -53,12 +53,12 @@ relatedArticles:
   - title: "Integración de inclinómetros RS485: decodifique una respuesta primero"
     href: "/es/solutions/integracion-inclinometro-rs485-modbus-mapa-registros"
     category: "Automatización"
-    summary: "Conecte cadenas IPI o SAA a estaciones remotas de terceros con protocolo documentado."
+    summary: "Conecte cadenas IPI o inclinómetro flexible a estaciones remotas de terceros con protocolo documentado."
 faqs:
   - question: "¿Por qué no basta el GNSS superficial o la inspección visual en un talud?"
     answer: "El GNSS y las grietas solo muestran movimiento en superficie y no indican la profundidad del plano de deslizamiento. Los inclinómetros en sondeo determinan la cota exacta de corte necesaria para diseñar anclajes, pilotes o drenajes."
-  - question: "¿Cuándo usar IPI y cuándo usar Shape Array (SAA) en un deslizamiento?"
-    answer: "Use SCIS-IPI-03 cuando se conoce aproximadamente la zona de corte dentro de una tubería ranurada recta y se busca alta resolución para movimiento incipiente. Use SCIS-SAA-02 cuando la profundidad de corte es incierta o se esperan grandes desplazamientos."
+  - question: "¿Cuándo usar IPI y cuándo usar Inclinómetro flexible en un deslizamiento?"
+    answer: "Use SCIS-IPI-03 cuando se conoce aproximadamente la zona de corte dentro de una tubería ranurada recta y se busca alta resolución para movimiento incipiente. Use SCIS-FI-02 cuando la profundidad de corte es incierta o se esperan grandes desplazamientos."
   - question: "¿Cómo mejoran la alerta temprana la lluvia y los piezómetros?"
     answer: "La infiltración eleva la presión de poros y reduce la resistencia efectiva al corte. Relacionar picos piezométricos y lluvia acumulada con la velocidad de desplazamiento separa respuestas estacionales de una aceleración crítica."
   - question: "¿Qué profundidad debe tener un sondeo inclinómétrico en talud?"
@@ -71,15 +71,15 @@ Una grieta en superficie muestra que el movimiento ya llegó arriba; un pluvióm
 
 | Capa de monitoreo | Qué mide | Instrumentos típicos | Decisión técnica |
 | --- | --- | --- | --- |
-| **Corte profundo en subsuelo** | Profundidad del plano de corte, espesor y velocidad de desplazamiento | [SCIS-IPI-03](/es/products/deformation-monitoring/in-place-inclinometer) o [SCIS-SAA-02](/es/products/deformation-monitoring/flexible-inclinometer) | Localiza la superficie de falla y dimensiona estabilización |
+| **Corte profundo en subsuelo** | Profundidad del plano de corte, espesor y velocidad de desplazamiento | [SCIS-IPI-03](/es/products/deformation-monitoring/in-place-inclinometer) o [SCIS-FI-02](/es/products/deformation-monitoring/flexible-inclinometer) | Localiza la superficie de falla y dimensiona estabilización |
 | **Movimiento superficial amplio** | Desplazamiento 3D de corona y cuerpo del talud | Estaciones GNSS, prismas, fisurómetros | Delimita extensión del bloque móvil y verifica la boca del sondeo |
 | **Detonante hidrogeológico** | Nivel freático, presión de poros e intensidad de lluvia | Piezómetros de cuerda vibrante, pluviómetros | Vincula aceleraciones con tormentas o fallos de drenaje |
 | **Telemetría y alerta escalonada** | Adquisición continua, buffer local y alarmas por velocidad y acumulado | Gateway solar y plataforma de monitoreo | Alertas durante tormentas sin exponer personal en ladera |
 
-## Elección del sensor en sondeo: IPI vs SAA vs sonda manual
+## Elección del sensor en sondeo: IPI vs inclinómetro flexible vs sonda manual
 
 - **[Inclinómetro fijo SCIS-IPI-03](/es/products/deformation-monitoring/in-place-inclinometer)**: Ideal con zona de corte acotada en tubería ranurada recta, alta resolución (0.005 mm/m en 1 m) y bajo consumo (≤0.05 W/segmento) para operación solar.
-- **[Shape Array flexible SCIS-SAA-02](/es/products/deformation-monitoring/flexible-inclinometer)**: Ideal cuando la profundidad de corte es incierta o las grandes deformaciones pueden doblar la tubería y atascar sondas rígidas.
+- **[inclinómetro flexible SCIS-FI-02](/es/products/deformation-monitoring/flexible-inclinometer)**: Ideal cuando la profundidad de corte es incierta o las grandes deformaciones pueden doblar la tubería y atascar sondas rígidas.
 - **[Inclinómetro deslizante Serie SCIS](/es/products/deformation-monitoring/sliding-inclinometer)**: Adecuado para verificación periódica en sondeos perimetrales.
 
 Consulte también nuestros [casos de taludes y deslizamientos](/es/cases/slope-landslide) y la [comparativa de costos](/es/solutions/costos-monitoreo-inclinometro-comparar-cotizaciones), o [envíe profundidad de sondeo y condiciones de energía](/es/contact) para una configuración personalizada.
@@ -90,9 +90,9 @@ Consulte también nuestros [casos de taludes y deslizamientos](/es/cases/slope-l
 
 El GNSS y las grietas solo muestran movimiento en superficie y no indican la profundidad del plano de deslizamiento. Los inclinómetros en sondeo determinan la cota exacta de corte necesaria para diseñar anclajes, pilotes o drenajes.
 
-### 2. ¿Cuándo usar IPI y cuándo usar Shape Array (SAA) en un deslizamiento?
+### 2. ¿Cuándo usar IPI y cuándo usar Inclinómetro flexible en un deslizamiento?
 
-Use SCIS-IPI-03 cuando se conoce aproximadamente la zona de corte dentro de una tubería ranurada recta y se busca alta resolución para movimiento incipiente. Use SCIS-SAA-02 cuando la profundidad de corte es incierta o se esperan grandes desplazamientos.
+Use SCIS-IPI-03 cuando se conoce aproximadamente la zona de corte dentro de una tubería ranurada recta y se busca alta resolución para movimiento incipiente. Use SCIS-FI-02 cuando la profundidad de corte es incierta o se esperan grandes desplazamientos.
 
 ### 3. ¿Cómo mejoran la alerta temprana la lluvia y los piezómetros?
 

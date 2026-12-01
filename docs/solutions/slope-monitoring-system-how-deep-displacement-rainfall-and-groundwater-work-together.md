@@ -1,8 +1,8 @@
 ---
 layout: seo-article
 title: "Slope Monitoring System: Linking Deep Displacement, Rainfall & Groundwater for Landslide Warning"
-description: "Geotechnical guide to slope monitoring systems: how deep borehole inclinometers (IPI and SAA), GNSS surface stations, piezometers, and rain gauges work together to detect landslide slip zones."
-answerFirst: "An effective slope monitoring system correlates subsurface shear-zone displacement (in-place inclinometers or flexible shape arrays) with surface GNSS movement, pore-water pressure, and rainfall intensity. Tracking displacement rate alongside groundwater rise separates seasonal creep from accelerating landslide instability."
+description: "Geotechnical guide to slope monitoring systems: how deep borehole inclinometers (IPI and flexible inclinometer), GNSS surface stations, piezometers, and rain gauges work together to detect landslide slip zones."
+answerFirst: "An effective slope monitoring system correlates subsurface shear-zone displacement (in-place inclinometers or flexible inclinometer arrays) with surface GNSS movement, pore-water pressure, and rainfall intensity. Tracking displacement rate alongside groundwater rise separates seasonal creep from accelerating landslide instability."
 category: "Monitoring Applications"
 categoryId: "monitoring-applications"
 primaryKeyword: "slope monitoring system"
@@ -13,19 +13,19 @@ imageAlt: "Automated slope and landslide monitoring station deployed along a hil
 head:
   - - meta
     - name: keywords
-      content: "slope monitoring system, slope monitoring, landslide monitoring system, deep displacement slope monitoring, in-place inclinometer slope monitoring, shape array landslide monitoring, groundwater pore pressure"
+      content: "slope monitoring system, slope monitoring, landslide monitoring system, deep displacement slope monitoring, in-place inclinometer slope monitoring, flexible array landslide monitoring, groundwater pore pressure"
 takeaways:
   - "Surface cracks and GNSS stations show where a slope is moving on top, while borehole inclinometers locate the exact depth and thickness of the slip plane."
   - "Pairing deep displacement with rainfall and piezometer pore-water pressure explains why movement accelerates and reduces false alarms."
-  - "Use SCIS-IPI-03 for high-resolution vertical slip-zone tracking in straight casing, or SCIS-SAA-02 where large shear deformations could pinch a rigid probe."
+  - "Use SCIS-IPI-03 for high-resolution vertical slip-zone tracking in straight casing, or SCIS-FI-02 where large shear deformations could pinch a rigid probe."
   - "Off-grid hillside sites require end-to-end solar power budgeting—counting logger, cellular retry, and sensor chain draw together."
   - "Review cumulative displacement, velocity trends, and field inspection notes on a single timeline before issuing evacuation or stabilization alerts."
 relatedProducts:
-  - title: "Flexible Inclinometer & Shape Array (SCIS-SAA-02)"
+  - title: "Flexible Inclinometer (SCIS-FI-02)"
     href: "/products/deformation-monitoring/flexible-inclinometer"
-    summary: "3D flexible shape array built to survive large slope shear deformations and reconstruct full slip profiles."
+    summary: "3D flexible inclinometer array built to survive large slope shear deformations and reconstruct full slip profiles."
     image: "/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg"
-    imageAlt: "SoilCreate SCIS-SAA-02 flexible shape array for slope monitoring"
+    imageAlt: "SoilCreate SCIS-FI-02 flexible inclinometer array for slope monitoring"
   - title: "In-Place Inclinometer (SCIS-IPI-03)"
     href: "/products/deformation-monitoring/in-place-inclinometer"
     summary: "Low-power (≤0.05 W/segment) automated borehole inclinometer string ideal for solar-powered hillside monitoring."
@@ -40,7 +40,7 @@ relatedArticles:
   - title: "Inclinometer Selection Guide: Deep Excavation, Slope, Dam & Tunnel"
     href: "/solutions/inclinometer-selection-guide-deep-excavation-slope-dam-tunnel"
     category: "Product Guides"
-    summary: "Decide between manual probes, IPI chains, and flexible shape arrays based on slip depth and deformation rate."
+    summary: "Decide between manual probes, IPI chains, and flexible inclinometer arrays based on slip depth and deformation rate."
   - title: "Flexible Inclinometer vs Traditional Inclinometer"
     href: "/solutions/flexible-inclinometer-vs-traditional-inclinometer"
     category: "Product Guides"
@@ -56,8 +56,8 @@ relatedArticles:
 faqs:
   - question: "Why isn't surface GNSS or visual inspection alone enough for slope monitoring?"
     answer: "Surface GNSS and crack gauges detect movement only after deformation reaches the ground surface and cannot reveal the depth of the failure surface. Borehole inclinometers pinpoint the exact shear-plane depth needed to design anchors, piles, drainage, or unloading remedies."
-  - question: "Should I use an in-place inclinometer (IPI) or a flexible shape array (SAA) for a landslide?"
-    answer: "Use an in-place inclinometer (SCIS-IPI-03) when you know the approximate slip-zone depth inside a straight grooved casing and want high-resolution automated tracking of early movement. Use a flexible shape array (SCIS-SAA-02) when the slip surface depth is uncertain, multiple shear zones exist, or large ground movement may bend the casing."
+  - question: "Should I use an in-place inclinometer (IPI) or a flexible inclinometer array for a landslide?"
+    answer: "Use an in-place inclinometer (SCIS-IPI-03) when you know the approximate slip-zone depth inside a straight grooved casing and want high-resolution automated tracking of early movement. Use a flexible inclinometer array (SCIS-FI-02) when the slip surface depth is uncertain, multiple shear zones exist, or large ground movement may bend the casing."
   - question: "How do rainfall and groundwater measurements improve landslide early warning?"
     answer: "Intense or prolonged rainfall raises pore-water pressure inside a slope, lowering effective shear strength. Correlating piezometer water-level spikes and rainfall accumulation with subsurface displacement rate shows whether movement is a repeatable seasonal response or an accelerating failure trend."
   - question: "Can automated slope monitoring systems run on solar power in remote areas?"
@@ -76,17 +76,17 @@ A reliable **slope monitoring system** places these four measurements on one syn
 
 | Monitoring Layer | What It Captures | Typical Instruments | Engineering Decision Supported |
 | --- | --- | --- | --- |
-| **Deep subsurface shear** | Slip-plane depth, shear-zone thickness, cumulative &amp; rate of lateral movement | [In-Place Inclinometer (SCIS-IPI-03)](/products/deformation-monitoring/in-place-inclinometer) or [Flexible Shape Array (SCIS-SAA-02)](/products/deformation-monitoring/flexible-inclinometer) | Locates active failure surface; sizes stabilization piles, tiebacks, or buttresses |
+| **Deep subsurface shear** | Slip-plane depth, shear-zone thickness, cumulative &amp; rate of lateral movement | [In-Place Inclinometer (SCIS-IPI-03)](/products/deformation-monitoring/in-place-inclinometer) or [Flexible Inclinometer Array (SCIS-FI-02)](/products/deformation-monitoring/flexible-inclinometer) | Locates active failure surface; sizes stabilization piles, tiebacks, or buttresses |
 | **Wide-area surface movement** | 3D crest/body displacement across large hillsides | [GNSS monitoring stations (SCIS-GNSS-100)](/products/deformation-monitoring/gnss-monitoring-system), prisms, surface crack meters | Maps spatial extent of moving block; checks whether borehole collar is translating |
 | **Hydrogeological trigger** | Groundwater table rise &amp; pore-water pressure spikes | [Vibrating-wire piezometers](/products/stress-environment-monitoring/vibrating-wire-sensors), water-level transducers, tipping-bucket rain gauges | Links displacement bursts to storm infiltration, snowmelt, or blocked drains |
 | **Telemetry &amp; tiered warning** | Automated ingestion, outage buffering, multi-level rate &amp; cumulative alerts | [Solar-powered data acquisition gateway &amp; monitoring cloud](/products/data-acquisition/data-acquisition-monitoring-cloud) | Delivers timely storm-event alerts when field crews cannot safely reach the slope |
 
-## Choosing the Right Subsurface Instrument: IPI vs SAA vs Manual Probe
+## Choosing the Right Subsurface Instrument: IPI vs flexible inclinometer vs Manual Probe
 
 Selecting the right borehole instrument depends on **uncertainty in slip depth**, **expected displacement magnitude**, and **site access**:
 
 - **In-Place Inclinometer ([SCIS-IPI-03](/products/deformation-monitoring/in-place-inclinometer))**: Best when geotechnical investigation has already narrowed the suspected slip zone inside a vertical grooved casing and you want 0.005 mm/m resolution (1 m gauge) with ultra-low sensor power (≤0.05 W/segment) for long-term solar operation. See our [IPI practical guide](/solutions/what-is-an-in-place-inclinometer-ipi-a-practical-guide-for-geotechnical-monitoring) for sensor-spacing strategies across shear bands.
-- **Flexible Shape Array ([SCIS-SAA-02](/products/deformation-monitoring/flexible-inclinometer))**: Best when the slip plane depth is uncertain, multiple weak horizons exist, or large cumulative movement is likely to kink a grooved casing and jam rigid probes. Every segment acts as a continuous 3D measurement node without needing guide grooves. Compare workflows in [Flexible Inclinometer vs Traditional Inclinometer](/solutions/flexible-inclinometer-vs-traditional-inclinometer).
+- **Flexible Inclinometer Array ([SCIS-FI-02](/products/deformation-monitoring/flexible-inclinometer))**: Best when the slip plane depth is uncertain, multiple weak horizons exist, or large cumulative movement is likely to kink a grooved casing and jam rigid probes. Every segment acts as a continuous 3D measurement node without needing guide grooves. Compare workflows in [Flexible Inclinometer vs Traditional Inclinometer](/solutions/flexible-inclinometer-vs-traditional-inclinometer).
 - **Portable Sliding Inclinometer ([SCIS Series](/products/deformation-monitoring/sliding-inclinometer))**: Best for periodic baseline checks across secondary perimeter boreholes or confirming whether a broader hillside beyond the automated boreholes is moving.
 
 For a side-by-side matrix across slopes, embankments, dams, excavations, and tunnels, review the [inclinometer selection guide](/solutions/inclinometer-selection-guide-deep-excavation-slope-dam-tunnel) and our [slope and landslide monitoring case studies](/cases/slope-landslide).
@@ -116,9 +116,9 @@ Planning a highway cut, natural hillside, riverbank, or mine-slope monitoring pr
 
 Surface GNSS and crack gauges detect movement only after deformation reaches the ground surface and cannot reveal the depth of the failure surface. Borehole inclinometers pinpoint the exact shear-plane depth needed to design anchors, piles, drainage, or unloading remedies.
 
-### 2. Should I use an in-place inclinometer (IPI) or a flexible shape array (SAA) for a landslide?
+### 2. Should I use an in-place inclinometer (IPI) or a flexible inclinometer array for a landslide?
 
-Use an in-place inclinometer (SCIS-IPI-03) when you know the approximate slip-zone depth inside a straight grooved casing and want high-resolution automated tracking of early movement. Use a flexible shape array (SCIS-SAA-02) when the slip surface depth is uncertain, multiple shear zones exist, or large ground movement may bend the casing.
+Use an in-place inclinometer (SCIS-IPI-03) when you know the approximate slip-zone depth inside a straight grooved casing and want high-resolution automated tracking of early movement. Use a flexible inclinometer array (SCIS-FI-02) when the slip surface depth is uncertain, multiple shear zones exist, or large ground movement may bend the casing.
 
 ### 3. How do rainfall and groundwater measurements improve landslide early warning?
 

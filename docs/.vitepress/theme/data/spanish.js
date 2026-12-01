@@ -11,8 +11,8 @@ const spanishSummaries = {
     'Sistema Portable Sliding Inclinometer con Bluetooth para mediciones manuales en sondeos, perfiles de desplazamiento horizontal profundo y datos listos para la nube.',
   'SCIS-IPI-03':
     'Cadena automatizada In-Place Inclinometer (IPI) para monitoreo 24/7 de desplazamiento profundo con RS485, varillas ligeras y alarmas en la nube.',
-  'SCIS-SAA-02':
-    'Shape Displacement Array (SAA) recuperable para monitoreo 3D de deformación en sondeos, tuneles, taludes, terraplenes y proyectos reutilizables.',
+  'SCIS-FI-02':
+    'Inclinómetro flexible recuperable para monitoreo 3D de deformación en sondeos, tuneles, taludes, terraplenes y proyectos reutilizables.',
   'SCIS-GNSS-100':
     'Sistema GNSS integrado para monitoreo 3D milimetrico en taludes, presas, minas, puentes y zonas de movimiento lento.',
   'SCST Series':
@@ -34,7 +34,7 @@ export const spanishCategories = [
     children: [
       { id: 'sliding-inclinometer', label: 'Portable Sliding Inclinometer' },
       { id: 'in-place-inclinometer', label: 'In-Place Inclinometer (IPI)' },
-      { id: 'shape-array', label: 'Shape Displacement Array (SAA)' },
+      { id: 'shape-array', label: 'Inclinómetro flexible' },
       { id: 'gnss-monitoring', label: 'GNSS Monitoring' }
     ]
   },
@@ -80,7 +80,7 @@ export const spanishProductCards = catalog.products.map((product) => ({
 }))
 
 export const spanishFeaturedProducts = spanishProductCards.filter((product) =>
-  ['SCIS Series', 'SCIS-IPI-03', 'SCIS-SAA-02'].includes(product.sku)
+  ['SCIS Series', 'SCIS-IPI-03', 'SCIS-FI-02'].includes(product.sku)
 )
 
 export const spanishProductPages = {
@@ -110,8 +110,8 @@ export const spanishProductPages = {
     ],
     applications: ['Excavaciones profundas', 'Muros de contencion', 'Taludes', 'Tuneles', 'Presas'],
     downloads: [
-      { label: 'RS485 Proprietary Protocol', href: '/specs/ipi-saa-rs485-proprietary-protocol.pdf' },
-      { label: 'Modbus Protocol', href: '/specs/ipi-saa-modbus-protocol.pdf' }
+      { label: 'RS485 Proprietary Protocol', href: '/specs/ipi-fi-rs485-proprietary-protocol.pdf' },
+      { label: 'Modbus Protocol', href: '/specs/ipi-fi-modbus-protocol.pdf' }
     ],
     relatedSolutions: [
       {
@@ -146,17 +146,17 @@ export const spanishProductPages = {
     related: ['flexible-inclinometer', 'sliding-inclinometer']
   },
   'flexible-inclinometer': {
-    title: 'Shape Displacement Array (SAA)',
-    h1: 'Shape Displacement Array (SAA) para monitoreo 3D de deformacion',
-    model: 'SCIS-SAA-02',
+    title: 'Inclinómetro flexible',
+    h1: 'Inclinómetro flexible para monitoreo 3D de deformacion',
+    model: 'SCIS-FI-02',
     category: 'Monitoreo de deformacion',
-    image: '/images/products/flexible-inclinometer/flexible-inclinometer-shape-array.jpg',
-    imageAlt: 'Shape Displacement Array SAA flexible para monitoreo 3D de deformacion',
+    image: '/images/products/flexible-inclinometer/flexible-inclinometer.jpg',
+    imageAlt: 'matriz de inclinómetros flexibles FI flexible para monitoreo 3D de deformacion',
     description:
-      'Sistema SAA recuperable para perfiles 3D de deformacion en sondeos, tuneles, asentamientos, taludes y estructuras de contencion.',
+      'Sistema FI recuperable para perfiles 3D de deformacion en sondeos, tuneles, asentamientos, taludes y estructuras de contencion.',
     bestFor: 'Ideal para monitoreo profundo de deformacion 3D',
     overview:
-      'Shape Displacement Array (SAA) combina segmentos rigidos y juntas flexibles para medir perfiles de deformacion 3D. Es una opcion fuerte cuando el sitio requiere recuperacion, reutilizacion y monitoreo continuo de geometria compleja.',
+      'Inclinómetro flexible combina segmentos rigidos y juntas flexibles para medir perfiles de deformacion 3D. Es una opcion fuerte cuando el sitio requiere recuperacion, reutilizacion y monitoreo continuo de geometria compleja.',
     features: [
       'Medicion 3D continua a lo largo de la linea instrumentada',
       'Estructura segmentada y recuperable para despliegues reutilizables',
@@ -171,17 +171,17 @@ export const spanishProductPages = {
     ],
     applications: ['Convergencia de tuneles', 'Taludes', 'Lineas de asentamiento', 'Terraplenes', 'Presas'],
     downloads: [
-      { label: 'Shape Displacement Array (SAA) Datasheet', href: '/specs/flexible-inclinometer.pdf' },
-      { label: 'RS485 Proprietary Protocol', href: '/specs/ipi-saa-rs485-proprietary-protocol.pdf' },
-      { label: 'Modbus Protocol', href: '/specs/ipi-saa-modbus-protocol.pdf' }
+      { label: 'Inclinómetro flexible Datasheet', href: '/specs/flexible-inclinometer.pdf' },
+      { label: 'RS485 Proprietary Protocol', href: '/specs/ipi-fi-rs485-proprietary-protocol.pdf' },
+      { label: 'Modbus Protocol', href: '/specs/ipi-fi-modbus-protocol.pdf' }
     ],
     relatedSolutions: [
       {
-        title: 'Inclinómetro flexible (Shape Array) vs inclinómetro tradicional',
+        title: 'Inclinómetro flexible vs inclinómetro tradicional',
         href: '/es/solutions/inclinometro-flexible-vs-inclinometro-tradicional',
         category: 'Comparativa técnica',
         image: '/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg',
-        summary: 'Compare matrices SAA, cadenas IPI y sondas manuales por geometría, frecuencia y costo de ciclo de vida.'
+        summary: 'Compare matrices de inclinómetros flexibles, cadenas IPI y sondas manuales por geometría, frecuencia y costo de ciclo de vida.'
       },
       {
         title: 'Sistema de monitoreo de túneles: convergencia y macizo rocoso',
@@ -195,7 +195,7 @@ export const spanishProductPages = {
         href: '/es/solutions/integracion-inclinometro-rs485-modbus-mapa-registros',
         category: 'Integración de sistemas',
         image: '/images/products/data-acquisition-monitoring-cloud/data-acquisition-gateway.jpg',
-        summary: 'Verifique mapas de registros Modbus RTU, decodificación IEEE-754 y compatibilidad para SCIS-SAA-02.'
+        summary: 'Verifique mapas de registros Modbus RTU, decodificación IEEE-754 y compatibilidad para SCIS-FI-02.'
       },
       {
         title: 'Costos de monitoreo con inclinómetro: compare cotizaciones con el mismo alcance',
@@ -250,7 +250,7 @@ export const spanishCaseCards = [
     title: 'Tránsito ferroviario',
     href: '/cases/rail-transit',
     image: '/images/case/rail-transit/rail-transit-hero.jpg',
-    summary: 'Monitoreo de túneles, portales y excavaciones de metro con sensores IPI, SAA y nivel de agua.'
+    summary: 'Monitoreo de túneles, portales y excavaciones de metro con sensores IPI, FI y nivel de agua.'
   },
   {
     title: 'Taludes y deslizamientos',
@@ -282,7 +282,7 @@ export const spanishSolutionCards = [
   {
     title: 'Guia de seleccion de inclinometros para excavaciones, taludes, presas y tuneles',
     href: '/solutions/inclinometer-selection-guide-deep-excavation-slope-dam-tunnel',
-    summary: 'Como elegir entre Portable Sliding Inclinometer, In-Place Inclinometer (IPI) y Shape Displacement Array (SAA).'
+    summary: 'Como elegir entre Portable Sliding Inclinometer, In-Place Inclinometer (IPI) y Inclinómetro flexible.'
   },
   {
     title: 'Que es un In-Place Inclinometer (IPI)',
@@ -295,7 +295,7 @@ export const spanishSolutionCards = [
     summary: 'Del sensor al data logger, nube, alarmas y reportes de ingenieria.'
   },
   {
-    title: 'Que es un Shape Displacement Array (SAA)',
+    title: 'Que es un Inclinómetro flexible',
     href: '/solutions/what-is-a-3d-flexible-displacement-array-saa-a-practical-guide',
     summary: 'Uso de arrays flexibles para perfiles 3D de deformacion y convergencia.'
   },

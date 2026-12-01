@@ -14,7 +14,7 @@
         },
         {
           "id": "shape-array",
-          "label": "Flexible Inclinometer / SAA"
+          "label": "Flexible Inclinometer"
         },
         {
           "id": "gnss-monitoring",
@@ -121,19 +121,19 @@
       "updatedAt": "2026-07-17"
     },
     {
-      "sku": "SCIS-SAA-02",
-      "name": "Flexible Inclinometer / Shape Array SAA",
+      "sku": "SCIS-FI-02",
+      "name": "Flexible Inclinometer",
       "categoryId": "deformation-monitoring",
       "subcategoryId": "shape-array",
       "category": "Deformation Monitoring",
-      "subcategory": "Flexible Inclinometer / SAA",
-      "image": "/images/products/flexible-inclinometer/flexible-inclinometer-shape-array.jpg",
-      "imageAlt": "Flexible inclinometer shape array with rigid sensing segments and flexible joints",
+      "subcategory": "Flexible Inclinometer",
+      "image": "/images/products/flexible-inclinometer/flexible-inclinometer.jpg",
+      "imageAlt": "Flexible inclinometer flexible array with rigid sensing segments and flexible joints",
       "href": "/products/deformation-monitoring/flexible-inclinometer",
       "summary": "Segmented, recoverable 3D deformation monitoring array for boreholes, settlement lines, tunnels, slopes, and reusable project deployments.",
       "keywords": [
         "flexible inclinometer",
-        "shape array SAA",
+        "flexible array FI",
         "3D deformation monitoring"
       ],
       "updatedAt": "2026-07-17"

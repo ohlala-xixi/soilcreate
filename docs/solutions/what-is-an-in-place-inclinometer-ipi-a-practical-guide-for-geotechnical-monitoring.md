@@ -26,11 +26,11 @@ relatedProducts:
     summary: "128-node RS-485 bus, 120 g/m carbon-fiber rods, 0.005 mm/m resolution, and IP68 / 5 MPa protection."
     image: "/images/products/in-place-inclinometer/in-place-inclinometer-sensor-chain.jpg"
     imageAlt: "SoilCreate SCIS-IPI-03 in-place inclinometer sensor chain"
-  - title: "Flexible Inclinometer & Shape Array (SCIS-SAA-02)"
+  - title: "Flexible Inclinometer (SCIS-FI-02)"
     href: "/products/deformation-monitoring/flexible-inclinometer"
     summary: "3D flexible array for large deformations, horizontal settlement trenches, and curved tunnel convergence."
     image: "/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg"
-    imageAlt: "SoilCreate SCIS-SAA-02 flexible inclinometer shape array"
+    imageAlt: "SoilCreate SCIS-FI-02 flexible inclinometer flexible array"
   - title: "Portable Sliding Inclinometer (SCIS Series)"
     href: "/products/deformation-monitoring/sliding-inclinometer"
     summary: "Manual Bluetooth borehole inclinometer for baseline verification and multi-borehole periodic surveys."
@@ -48,7 +48,7 @@ relatedArticles:
   - title: "Inclinometer Selection Guide: Excavation, Slope, Dam & Tunnel"
     href: "/solutions/inclinometer-selection-guide-deep-excavation-slope-dam-tunnel"
     category: "Product Guides"
-    summary: "Compare manual sliding probes, IPI chains, and flexible shape arrays by project risk."
+    summary: "Compare manual sliding probes, IPI chains, and flexible inclinometer arrays by project risk."
   - title: "Huajiachi Station Deep Excavation Monitoring with IPI"
     href: "/solutions/deep-excavation-monitoring-huajiachi-station"
     category: "Field Notes"
@@ -92,7 +92,7 @@ One of the most common engineering questions when planning an IPI borehole is **
 | **Stable toe / bedrock socket** | Extend lowest segment into stable stratum | Establishes a defensible zero-displacement reference; if the bottom moves, the entire profile shifts |
 | **Casing collar** | Survey collar top periodically (optical/GNSS) | Provides an independent check when deep ground movement may affect the bottom datum |
 
-If the shear depth is completely unknown across a long curved alignment, or if you need horizontal settlement or tunnel ring convergence rather than vertical borehole monitoring, compare IPI against a [flexible shape array inclinometer (SCIS-SAA-02)](/products/deformation-monitoring/flexible-inclinometer) in our [inclinometer selection guide](/solutions/inclinometer-selection-guide-deep-excavation-slope-dam-tunnel).
+If the shear depth is completely unknown across a long curved alignment, or if you need horizontal settlement or tunnel ring convergence rather than vertical borehole monitoring, compare IPI against a [flexible inclinometer (SCIS-FI-02)](/products/deformation-monitoring/flexible-inclinometer) in our [inclinometer selection guide](/solutions/inclinometer-selection-guide-deep-excavation-slope-dam-tunnel).
 
 ## Four Installation Checkpoints That Protect Data Quality
 
