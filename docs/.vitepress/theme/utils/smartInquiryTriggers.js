@@ -1,5 +1,6 @@
 import { openInquiry } from './inquiry.js'
 import { trackEvent } from './tracking.js'
+import { selectorRoute } from '../data/inclinometerSelection.js'
 
 const SESSION_DISMISSED_KEY = 'soilcreate_auto_inquiry_dismissed'
 const LEAD_SUBMITTED_KEY = 'soilcreate_inquiry_submitted'
@@ -36,9 +37,13 @@ const criticalSelectors = [
 
 const getPath = () => window.location.pathname + window.location.search + window.location.hash
 
-const isSmartInquiryPage = () =>
-  window.location.pathname.startsWith('/products/') ||
-  window.location.pathname.startsWith('/solutions/')
+const isSmartInquiryPage = () => {
+  const path = window.location.pathname
+  const normalized = path.replace(/(?:\.html|\/)$/, '')
+  return normalized !== selectorRoute('en') && (
+    path.startsWith('/products/') || path.startsWith('/solutions/')
+  )
+}
 
 const storageGet = (storage, key) => {
   try {
@@ -86,7 +91,7 @@ export const initSmartInquiryTriggers = () => {
   }
 
   const triggerAutoInquiry = (reason, productName = 'Engineering Consultation') => {
-    if (disposed || autoOpened || hasAutoInquiryBlocked()) return false
+    if (disposed || autoOpened || !isSmartInquiryPage() || hasAutoInquiryBlocked()) return false
 
     autoOpened = true
     resetDeadClicks()

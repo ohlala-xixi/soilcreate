@@ -4,6 +4,8 @@ import CompanyCapabilities from './CompanyCapabilities.vue'
 import HomeDataSections from './HomeDataSections.vue'
 import catalog from '../data/products.json'
 import { spanishFeaturedProducts } from '../data/spanish.js'
+import { selectorRoute } from '../data/inclinometerSelection.js'
+import { selectionCopy } from '../data/inclinometerSelectionCopy.js'
 
 const props = defineProps({
   locale: {
@@ -237,9 +239,10 @@ const localizedHotProducts = computed(() => {
       </a>
     </div>
 
-    <div class="sc-explore-wrapper sc-v3-explore-row">
-      <a :href="isSpanish ? '/es/products/' : '/products/'" class="sc-btn-primary">{{ copy.exploreMore }}</a>
-      <button type="button" class="sc-v3-btn-ghost sc-js-enquiry" :data-product="copy.stockInquiryProduct">{{ copy.checkStockCta }}</button>
+    <div id="home-product-actions" class="sc-explore-wrapper sc-v3-explore-row sc-home-product-actions">
+      <a :href="selectorRoute(locale)" class="sc-v3-btn-ghost sc-home-product-action sc-home-product-action--selection">{{ selectionCopy[isSpanish ? 'es' : 'en'].title }}</a>
+      <a :href="isSpanish ? '/es/products/' : '/products/'" class="sc-v3-btn-ghost sc-home-product-action sc-home-product-action--explore">{{ copy.exploreMore }}</a>
+      <button type="button" class="sc-v3-btn-ghost sc-home-product-action sc-home-product-action--stock sc-js-enquiry" :data-product="copy.stockInquiryProduct">{{ copy.checkStockCta }}</button>
     </div>
   </section>
 
@@ -258,3 +261,51 @@ const localizedHotProducts = computed(() => {
 
   <HomeDataSections :locale="props.locale" />
 </template>
+
+<style scoped>
+.sc-home-product-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  max-width: 790px;
+  margin-inline: auto;
+  scroll-margin-top: 11rem;
+}
+.sc-home-product-action {
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 11px 12px;
+  border-color: var(--action-border);
+  background: var(--action-fill);
+  color: var(--action-ink);
+  text-align: center;
+  line-height: 1.35;
+}
+.sc-home-product-action:hover {
+  border-color: var(--action-ink);
+  background: var(--action-hover);
+  color: var(--action-ink);
+}
+.sc-home-product-action:focus-visible { outline: 2px solid var(--action-ink); outline-offset: 3px; }
+.sc-home-product-action--selection {
+  --action-ink: #883f25;
+  --action-fill: #fff1e9;
+  --action-border: #d9a48a;
+  --action-hover: #fce2d4;
+}
+.sc-home-product-action--explore {
+  --action-ink: #365375;
+  --action-fill: #eef4fb;
+  --action-border: #a5b8d2;
+  --action-hover: #dfeaf8;
+}
+.sc-home-product-action--stock {
+  --action-ink: #2b5d52;
+  --action-fill: #ebf5f0;
+  --action-border: #9ebfb3;
+  --action-hover: #daede4;
+}
+@media (max-width: 600px) {
+  .sc-home-product-actions { grid-template-columns: minmax(0, 1fr); max-width: 22rem; gap: .6rem; }
+}
+</style>

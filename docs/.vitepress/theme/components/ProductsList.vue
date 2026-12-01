@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import catalog from '../data/products.json'
 import { spanishCategories, spanishProductCards } from '../data/spanish.js'
+import { selectorRoute } from '../data/inclinometerSelection.js'
 import { openInquiry } from '../utils/inquiry.js'
 
 const props = defineProps({
@@ -26,6 +27,7 @@ const copy = computed(() => isSpanish.value
       all: 'Todos los productos',
       collapse: 'Contraer categoria',
       expand: 'Expandir categoria',
+      selector: 'Selección rápida de inclinómetro',
       manual: 'Descargar manual de seleccion',
       viewDetails: 'Ver detalles',
       quote: 'Cotizar',
@@ -48,6 +50,7 @@ const copy = computed(() => isSpanish.value
       all: 'All Products',
       collapse: 'Collapse category',
       expand: 'Expand category',
+      selector: 'Quick Inclinometer Selector',
       manual: 'Download Selection Manual',
       viewDetails: 'View Details',
       quote: 'Quote',
@@ -112,12 +115,15 @@ const toggleCategory = (categoryId) => {
       <h1>{{ copy.title }}</h1>
       <div class="sc-heading-line"></div>
       <p>{{ copy.intro }}</p>
-      <a
-        href="/specs/monitoring-product-selection-manual.pdf"
-        class="sc-products-manual-download"
-        download
-        type="application/pdf"
-      >{{ copy.manual }}</a>
+      <div class="sc-product-hero-actions">
+        <a :href="selectorRoute(locale)" class="sc-products-manual-download sc-product-selector-entry">{{ copy.selector }} <span aria-hidden="true">→</span></a>
+        <a
+          href="/specs/monitoring-product-selection-manual.pdf"
+          class="sc-products-manual-download"
+          download
+          type="application/pdf"
+        >{{ copy.manual }}</a>
+      </div>
     </div>
   </div>
 
@@ -217,3 +223,25 @@ const toggleCategory = (categoryId) => {
     </div>
   </main>
 </template>
+
+
+<style scoped>
+.sc-product-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: 1.3rem;
+}
+.sc-product-hero-actions .sc-products-manual-download { margin-top: 0; }
+.sc-product-selector-entry {
+  background: #fff;
+  color: #28383e;
+  border: 1px solid #fff;
+}
+.sc-product-selector-entry:hover,
+.sc-product-selector-entry:focus-visible {
+  background: #eaf0ee;
+  color: #24383c;
+}
+</style>

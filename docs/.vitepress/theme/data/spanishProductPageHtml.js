@@ -1,4 +1,4 @@
-import { rasberProductPages } from './rasberProductPages.js'
+import { productPageHtml } from './productPageHtml.js'
 
 const applyReplacements = (html, replacements) =>
   replacements.reduce((next, [from, to]) => next.split(from).join(to), html || '')
@@ -141,8 +141,8 @@ const slidingReplacements = [
   ],
   ['Power on &amp; pair', 'Encender y emparejar'],
   [
-    'Switch on the reel (green power indicator), launch the app on the Android terminal and connect to the Bluetooth device whose RTI-prefixed name matches your instrument — a steady blue light means connected.',
-    'Encienda el carrete (indicador verde), abra la app en el terminal Android y conecte el dispositivo Bluetooth cuyo nombre con prefijo RTI coincide con su instrumento; una luz azul fija indica conexion.'
+    'Switch on the reel (green power indicator), launch the app on the Android terminal and select your reel from the list of Bluetooth devices — a steady blue light means connected.',
+    'Encienda el carrete (indicador verde), abra la app en el terminal Android y seleccione su carrete en la lista de dispositivos Bluetooth; una luz azul fija indica conexion.'
   ],
   ['Open the project, enter the A0 groove', 'Abra el proyecto e introduzca la ranura A0'],
   [
@@ -225,6 +225,8 @@ const slidingReplacements = [
     'Stainless-steel probe bodies with positioning wheels',
     'Cuerpos de sonda de acero inoxidable con ruedas de posicionamiento'
   ],
+  ['Class A High-Precision (SCIS Series)', 'Clase A de alta precisión (serie SCIS)'],
+  ['Class B Standard', 'Clase B estándar'],
   ['Class A serves high-accuracy rail-transit and major energy projects; Class B provides a high-value configuration for routine foundation-pit and slope monitoring.',
     'La Clase A se orienta a proyectos ferroviarios y energeticos de alta precision; la Clase B ofrece una configuracion de alto valor para excavaciones y taludes de rutina.'],
   ['MEMS-sensor probe handles data acquisition in a stainless-steel body.', 'La sonda MEMS realiza la adquisicion de datos dentro de un cuerpo de acero inoxidable.'],
@@ -366,8 +368,8 @@ const slidingReplacements = [
     'Cuanto dura la bateria y que hago si Bluetooth no se conecta?'
   ],
   [
-    "The Bluetooth reel's built-in lithium battery supports 80 hours of continuous operation; charge it through the charging port on the reel panel, and charge whenever the red battery indicator lights. If Bluetooth won't connect: confirm you selected the device with the RTI name prefix matching your instrument, shorten the distance, check the reel's battery, and re-pair — a steady blue indicator means connected.",
-    'La bateria de litio integrada en el carrete Bluetooth permite hasta 80 horas de operacion continua. Carguela desde el puerto del panel del carrete y recargue cuando se encienda el indicador rojo de bateria. Si Bluetooth no se conecta, confirme que selecciono el dispositivo con el prefijo RTI correspondiente a su instrumento, reduzca la distancia, revise la bateria del carrete y vuelva a emparejar; un indicador azul fijo significa conexion activa.'
+    "The Bluetooth reel's built-in lithium battery supports 80 hours of continuous operation; charge it through the charging port on the reel panel, and charge whenever the red battery indicator lights. If Bluetooth won't connect: confirm you selected the Bluetooth device for your reel, move closer, check the reel's battery, and re-pair — a steady blue indicator means connected.",
+    'La bateria de litio integrada en el carrete Bluetooth permite hasta 80 horas de operacion continua. Carguela desde el puerto del panel del carrete y recargue cuando se encienda el indicador rojo de bateria. Si Bluetooth no se conecta, confirme que seleccionó el dispositivo Bluetooth de su carrete, acérquese al carrete, revise la bateria del carrete y vuelva a emparejar; un indicador azul fijo significa conexion activa.'
   ],
   [
     'How should the probe and cable be maintained — and when must the probe go back for recalibration?',
@@ -877,11 +879,11 @@ const wave2aSpanishReplacements = [
 ]
 
 export const spanishProductPageHtml = {
-  'sliding-inclinometer': applyReplacements(rasberProductPages['sliding-inclinometer'], [
+  'sliding-inclinometer': applyReplacements(productPageHtml['sliding-inclinometer'], [
     ...commonReplacements,
     ...slidingReplacements
   ]),
-  'in-place-inclinometer': applyReplacements(rasberProductPages['in-place-inclinometer'], [
+  'in-place-inclinometer': applyReplacements(productPageHtml['in-place-inclinometer'], [
     ...wave2aSpanishReplacements,
     ...ipiReviewedReplacements,
     ...commonReplacements,
@@ -889,7 +891,7 @@ export const spanishProductPageHtml = {
     ...ipiResidualReplacements,
     ...ipiReplacements
   ]),
-  'flexible-inclinometer': applyReplacements(rasberProductPages['flexible-inclinometer'], [
+  'flexible-inclinometer': applyReplacements(productPageHtml['flexible-inclinometer'], [
     ...wave2aSpanishReplacements,
     ...commonReplacements,
     ...flexibleExtendedReplacements,

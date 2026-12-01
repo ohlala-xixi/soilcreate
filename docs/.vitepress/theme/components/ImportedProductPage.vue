@@ -4,7 +4,7 @@ import InquiryForm from './InquiryForm.vue'
 import TechnologyStack from './TechnologyStack.vue'
 import catalog from '../data/products.json'
 import { importedProducts } from '../data/importedProducts.js'
-import { rasberProductPages } from '../data/rasberProductPages.js'
+import { productPageHtml } from '../data/productPageHtml.js'
 import { spanishCaseCards, spanishProductCards, spanishProductPages } from '../data/spanish.js'
 import { getSpanishRoute } from '../data/languageRoutes.js'
 import { spanishProductPageHtml } from '../data/spanishProductPageHtml.js'
@@ -49,7 +49,7 @@ const stockAdvantageBarHtml = {
   es: `<div class="sc-v3-pdp-bar-wrap"><div class="container"><div class="sc-v3-oneline-bar"><div class="sc-v3-oneline-copy"><span><strong class="sc-v3-accent">3,000 m+</strong> <strong>En stock (FI + IPI)</strong> &middot; Envío desde 3 días</span><span class="sc-v3-oneline-sep" aria-hidden="true">|</span><span><strong class="sc-v3-accent">100%</strong> <strong>I+D propia</strong> &middot; Sin caja negra &middot; Memoria local 16 GB</span></div><a href="#quote-form" class="sc-v3-oneline-cta">Consultar stock y cotizar &rarr;</a></div></div></div>\n\n`
 }
 const rawHtml = computed(() => {
-  let html = (isSpanish.value && spanishProductPageHtml[props.product]) || rasberProductPages[props.product] || ''
+  let html = (isSpanish.value && spanishProductPageHtml[props.product]) || productPageHtml[props.product] || ''
   if (props.product === 'flexible-inclinometer') {
     html = html.replace(/(<div class="faq-list reveal">\s*)/, `$1${measurementTermsFaq[isSpanish.value ? 'es' : 'en']}\n      `)
   }
@@ -329,10 +329,10 @@ const localizedRelatedSolutions = computed(() =>
 </script>
 
 <template>
-  <main v-if="item" class="sc-rasber-product-page">
-    <div class="sc-rasber-shell">
+  <main v-if="item" class="sc-product-detail">
+    <div class="sc-product-detail-content">
       <div v-html="rawHtmlBeforeTechnologyStack"></div>
-      <section v-if="usesSharedTechnologyStack" class="sc-rasber-tech-section">
+      <section v-if="usesSharedTechnologyStack" class="sc-product-detail-technology">
         <div class="container">
           <TechnologyStack />
         </div>
@@ -340,7 +340,7 @@ const localizedRelatedSolutions = computed(() =>
       <div v-if="usesSharedTechnologyStack" v-html="rawHtmlAfterTechnologyStack"></div>
     </div>
 
-    <div class="sc-container sc-pdp-page sc-rasber-soilcreate-tail">
+    <div class="sc-container sc-pdp-page sc-product-detail-resources">
       <section v-if="downloads.length" class="sc-section" id="downloads">
         <h2 class="sc-section-title">{{ copy.downloads }}</h2>
         <div class="sc-downloads-row">

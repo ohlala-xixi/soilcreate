@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import config from '../docs/.vitepress/config.mjs'
 import { englishToSpanishRoutes } from '../docs/.vitepress/theme/data/languageRoutes.js'
-import { rasberProductPages } from '../docs/.vitepress/theme/data/rasberProductPages.js'
+import { productPageHtml } from '../docs/.vitepress/theme/data/productPageHtml.js'
 import { spanishProductPageHtml } from '../docs/.vitepress/theme/data/spanishProductPageHtml.js'
 
 const builtHtml = (route) => readFileSync(new URL(`../docs/.vitepress/dist${route.endsWith('/') ? `${route}index` : route}.html`, import.meta.url), 'utf8')
@@ -21,20 +21,35 @@ test('all translated pages build with Spanish language and reciprocal hreflang',
 })
 
 test('all imported product breadcrumbs return to their language catalog', () => {
-  assert.equal(Object.keys(rasberProductPages).length, 9)
-  for (const html of Object.values(rasberProductPages)) assert.ok(html.includes('<a href="/products/">Products</a>'))
+  assert.equal(Object.keys(productPageHtml).length, 9)
+  for (const html of Object.values(productPageHtml)) assert.ok(html.includes('<a href="/products/">Products</a>'))
   for (const html of Object.values(spanishProductPageHtml)) assert.ok(html.includes('<a href="/es/products/">Productos</a>'))
 })
 
+test('the three inclinometer pages ship without legacy product names or class names', () => {
+  for (const prefix of ['', '/es']) {
+    const base = `${prefix}/products/deformation-monitoring`
+    for (const product of ['sliding-inclinometer', 'in-place-inclinometer', 'flexible-inclinometer']) {
+      const route = `${base}/${product}`
+      const html = builtHtml(route)
+      assert.match(html, /class="sc-product-detail"/, route)
+      assert.doesNotMatch(html, /rasber|\bRCIS\b|\bRTI\b/i, route)
+    }
+    const sliding = builtHtml(`${base}/sliding-inclinometer`)
+    assert.ok(sliding.includes(prefix ? 'Clase B estándar' : 'Class B Standard'))
+    assert.ok(sliding.includes(prefix ? 'seleccione su carrete en la lista de dispositivos Bluetooth' : 'select your reel from the list of Bluetooth devices'))
+  }
+})
+
 test('IPI copy has conditional specifications, paired storage and translated comparison labels', () => {
-  for (const html of [rasberProductPages['in-place-inclinometer'], spanishProductPageHtml['in-place-inclinometer']]) {
+  for (const html of [productPageHtml['in-place-inclinometer'], spanishProductPageHtml['in-place-inclinometer']]) {
     assert.doesNotMatch(html, /1×10⁻⁸|1×10⁻⁵|instantaneous|cambios instantaneos|sub-one-year|three years or longer|each string buffers|over a year of history/)
   }
   const spanish = spanishProductPageHtml['in-place-inclinometer']
   for (const label of ['Cableado', 'Señal y direccionamiento', 'Peso de la varilla', 'Funcionamiento sin conexión']) assert.ok(spanish.includes(label))
   for (const label of ['Wiring', 'Signal &amp; addressing', 'Signal & addressing', 'Rod weight', 'Offline resilience']) assert.ok(!spanish.includes(label))
   assert.ok(spanish.includes('controlador o registrador asociado'))
-  assert.ok(rasberProductPages['in-place-inclinometer'].includes('test duration and calibration conditions'))
+  assert.ok(productPageHtml['in-place-inclinometer'].includes('test duration and calibration conditions'))
 })
 
 test('an update date never becomes an inferred publication date', () => {

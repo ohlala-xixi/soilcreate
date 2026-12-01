@@ -6,6 +6,7 @@ import ProductLayout from './components/ProductLayout.vue'
 import CaseStudyLayout from './components/CaseStudyLayout.vue'
 import SeoArticleLayout from './components/SeoArticleLayout.vue'
 import InquiryModal from './components/InquiryModal.vue'
+import FloatingInclinometerSelector from './components/FloatingInclinometerSelector.vue'
 import { onMounted, onUnmounted } from 'vue'
 import { openInquiry } from './utils/inquiry.js'
 import { initSmartInquiryTriggers } from './utils/smartInquiryTriggers.js'
@@ -43,5 +44,6 @@ onUnmounted(() => {
     <Content v-else />
   </main>
   <Footer />
+  <FloatingInclinometerSelector />
   <InquiryModal />
 </template>

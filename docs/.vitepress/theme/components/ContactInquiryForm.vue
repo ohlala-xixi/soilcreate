@@ -9,6 +9,10 @@ const props = defineProps({
     type: String,
     default: 'Contact SoilCreate'
   },
+  projectBrief: {
+    type: Object,
+    default: null
+  },
   locale: {
     type: String,
     default: 'en'
@@ -39,8 +43,10 @@ const copy = computed(() => isSpanish.value
       email: 'Email *',
       phone: 'WhatsApp / Telefono',
       details: 'Detalles del proyecto / consulta *',
+      optionalDetails: 'Detalles del proyecto / consulta (opcional)',
       phonePlaceholder: 'ej. +34 600 000 000',
       detailsPlaceholder: 'Comparta el tipo de proyecto, instrumento requerido, pais y requisitos tecnicos.',
+      optionalDetailsPlaceholder: 'Añada la cantidad, el destino o cualquier otro detalle de obra.',
       sending: 'Enviando...',
       submit: 'Enviar mensaje',
       urgentLabel: 'Proyecto urgente — priorizar verificación de stock y envío aéreo rápido',
@@ -58,8 +64,10 @@ const copy = computed(() => isSpanish.value
       email: 'Your Email *',
       phone: 'WhatsApp / Phone',
       details: 'Project Details / Enquiry *',
+      optionalDetails: 'Project Details / Enquiry (optional)',
       phonePlaceholder: 'e.g. +1 234 567 8900',
       detailsPlaceholder: 'Please provide details about the products you are interested in...',
+      optionalDetailsPlaceholder: 'Add quantity, destination, or other site details.',
       sending: 'Sending...',
       submit: 'Send Message',
       urgentLabel: 'Urgent project schedule — prioritize ready-stock check & fastest air dispatch',
@@ -84,6 +92,7 @@ const submit = async () => {
     product: props.productName,
     recipient: contactEmail,
     ...form.value,
+    message: [form.value.message, props.projectBrief?.message].filter(Boolean).join('\n\n'),
     urgent_dispatch: urgent.value ? 'yes' : 'no',
     form_name: 'contact_form',
     page_path: route.path.split(/[?#]/)[0],
@@ -152,14 +161,33 @@ const submit = async () => {
       </div>
     </div>
 
-    <label :for="fieldId('message')">{{ copy.details }}</label>
+    <section v-if="projectBrief" class="sc-selection-brief" :aria-labelledby="fieldId('brief')">
+      <h3 :id="fieldId('brief')">{{ projectBrief.title }}</h3>
+      <div v-if="projectBrief.products.length" class="sc-selection-products">
+        <strong>{{ projectBrief.productLabel }}</strong>
+        <ul>
+          <li v-for="item in projectBrief.products" :key="item.id">
+            <a :href="item.href">{{ item.name }} <span>· {{ item.code }}</span></a>
+          </li>
+        </ul>
+      </div>
+      <p v-else>{{ projectBrief.reviewNeeded }}</p>
+      <dl>
+        <div v-for="[label, value] in projectBrief.fields" :key="label">
+          <dt>{{ label }}</dt>
+          <dd>{{ value }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <label :for="fieldId('message')">{{ projectBrief ? copy.optionalDetails : copy.details }}</label>
     <textarea
       :id="fieldId('message')"
       v-model="form.message"
       name="message"
       rows="6"
-      :placeholder="copy.detailsPlaceholder"
-      required
+      :placeholder="projectBrief ? copy.optionalDetailsPlaceholder : copy.detailsPlaceholder"
+      :required="!projectBrief"
     />
 
     <label class="sc-v3-urgent-check sc-v3-urgent-check--contact">
@@ -174,3 +202,27 @@ const submit = async () => {
     <p v-if="status" class="status" :class="statusType" role="status" aria-live="polite">{{ status }}</p>
   </form>
 </template>
+
+<style scoped>
+.sc-selection-brief {
+  margin: 0 0 1.15rem;
+  padding: .95rem 1rem;
+  border: 1px solid #d9e3e1;
+  border-radius: 9px;
+  background: #f3f7f6;
+  color: #22383e;
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+.sc-selection-brief h3 { margin: 0; color: inherit; font-size: 1rem; }
+.sc-selection-brief p { margin: .45rem 0 0; }
+.sc-selection-products { margin-top: .5rem; }
+.sc-selection-products ul { display: flex; flex-wrap: wrap; gap: .2rem 1rem; list-style: none; margin: .15rem 0 0; padding: 0; }
+.sc-selection-products a { color: #265e5a; text-decoration: underline; text-underline-offset: .15em; }
+.sc-selection-products a span { white-space: nowrap; }
+.sc-selection-brief dl { margin: .65rem 0 0; border-top: 1px solid #d9e3e1; padding-top: .55rem; }
+.sc-selection-brief dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .25rem .65rem; }
+.sc-selection-brief dl div + div { margin-top: .2rem; }
+.sc-selection-brief dt { color: #4d626b; }
+.sc-selection-brief dd { margin: 0; }
+</style>

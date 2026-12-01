@@ -1,6 +1,7 @@
 <script setup>
 import { contactEmail, whatsappLink, whatsappNumber } from '../data/site.js'
 import { trackEvent } from '../utils/tracking.js'
+import { selectorRoute } from '../data/inclinometerSelection.js'
 import ContactInquiryForm from './ContactInquiryForm.vue'
 </script>
 
@@ -22,6 +23,7 @@ import ContactInquiryForm from './ContactInquiryForm.vue'
         <p class="sc-eyebrow">Choose a starting point</p>
         <h2 id="quote-product-heading">Which measurement approach fits your project?</h2>
         <p>You do not need a finished specification. Start with the closest operating method and we will confirm the configuration.</p>
+        <a :href="selectorRoute('en')">Use the quick inclinometer selector →</a>
       </div>
 
       <div class="sc-quote-product-grid">
