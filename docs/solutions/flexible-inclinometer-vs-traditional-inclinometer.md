@@ -31,7 +31,7 @@ relatedProducts:
     summary: "Automated borehole sensor chain with lightweight carbon-fiber rods for continuous deep-displacement monitoring."
     image: "/images/products/in-place-inclinometer/in-place-inclinometer-ipi-product.jpg"
     imageAlt: "SoilCreate SCIS-IPI-03 in-place inclinometer sensor chain"
-  - title: "Portable Sliding Inclinometer (SCIS Series)"
+  - title: "Portable Sliding Inclinometer (SCIS-SI-01-A / SCIS-SI-01-B)"
     href: "/products/deformation-monitoring/sliding-inclinometer"
     summary: "Single-operator Bluetooth sliding inclinometer for periodic manual borehole surveys and baseline checks."
     image: "/images/products/sliding-inclinometer/high-precision-sliding-inclinometer-product.jpg"
@@ -100,7 +100,7 @@ Manual surveys work well when weekly or biweekly snapshots are enough and techni
 In soft clays, active landslides, or mine waste dumps, casing shear can quickly pinch a 70 mm grooved pipe until a rigid manual probe can no longer pass. Because a flexible array uses short rigid sensing segments separated by flexible joints and measures across 0–360° in three axes, it tracks curved and large-deformation paths long after a rigid probe would be obstructed.
 
 ### 4. Resolution vs Spatial Continuity
-If a deep excavation retaining wall needs very fine detection of small initial deflections inside straight vertical casing, an [in-place inclinometer (SCIS-IPI-03)](/products/deformation-monitoring/in-place-inclinometer) offers 0.005 mm/m displacement resolution at a 1 m gauge length and ±0.001° repeatability. When the shear surface depth is uncertain or distributed over a wide zone—or when 3D shape reconstruction matters more than sparse discrete sensors—[SCIS-FI-02](/products/deformation-monitoring/flexible-inclinometer) provides 0.01 mm/m resolution (1 m gauge) and ±0.002° repeatability across every segment along the instrumented line.
+If a deep excavation retaining wall needs very fine detection of small initial deflections inside straight vertical casing, an [in-place inclinometer (SCIS-IPI-03)](/products/deformation-monitoring/in-place-inclinometer) offers 0.01 mm/m standard displacement resolution, a 0.005 mm/m custom option, and ±0.001° angular repeatability. When the shear surface depth is uncertain or distributed over a wide zone—or when 3D shape reconstruction matters more than sparse discrete sensors—[SCIS-FI-02](/products/deformation-monitoring/flexible-inclinometer) provides 0.01 mm/m standard displacement resolution and ±0.002° repeatability across every segment along the instrumented line.
 
 ### 5. Lifecycle Cost Across Visits and Reuse
 Buying a single manual probe looks cheaper on day one than instrumenting multiple boreholes with automated arrays. Yet once a project runs 24 to 36+ manual survey rounds per year—especially with travel and safety escorts—field labor quickly overtakes hardware cost. Segmented flexible arrays can also be recovered and reassembled for subsequent projects where casing or conduit geometry permits retrieval. Use our [inclinometer monitoring cost worksheet](/solutions/inclinometer-monitoring-total-cost-ownership-worksheet) to compare manual visits and automated supply on an identical scope.

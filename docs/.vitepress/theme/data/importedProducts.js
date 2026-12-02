@@ -1,11 +1,11 @@
 export const importedProducts = {
   'sliding-inclinometer': {
     title: 'Sliding Inclinometer',
-    seoTitle: 'Sliding Inclinometer (SCIS Series) | SoilCreate',
-    description: 'Smart Bluetooth portable sliding inclinometer for manual borehole surveys. One operator surveys a 30 m borehole in about 5 minutes with 0.005 mm resolution, IP68 protection, and cloud-ready field data.',
+    seoTitle: 'Sliding Inclinometer (SCIS-SI-01-A / SCIS-SI-01-B) | SoilCreate',
+    description: 'Smart Bluetooth portable sliding inclinometer for manual borehole surveys. One operator surveys a 30 m borehole in about 5 minutes with 0.005 mm/m Class A resolution, IP68 protection, and cloud-ready field data.',
     category: 'Deformation Monitoring',
     subcategory: 'Sliding Inclinometer',
-    model: 'SCIS Series · Class A / Class B',
+    model: 'SCIS-SI-01-A / SCIS-SI-01-B',
     image: '/images/products/sliding-inclinometer/sliding-inclinometer-system.jpg',
     imageAlt: 'Bluetooth sliding inclinometer system with probe, control cable and cable reel',
     lead: 'A smart, Bluetooth-enabled portable deep-displacement monitoring system. One operator surveys a 30 m borehole in about 5 minutes with international-grade accuracy in a compact field package.',
@@ -15,10 +15,10 @@ export const importedProducts = {
       'The probe slides inside standard grooved inclinometer casing in 0.5 m steps. Each reading contributes a horizontal displacement component, and the full displacement profile is reconstructed from the bottom datum upward.'
     ],
     metrics: [
-      { value: '0.005 mm', label: 'Resolution / 500 mm' },
-      { value: '+/-1.5 mm', label: 'System accuracy / 30 m reference' },
+      { value: '0.005 mm/m', label: 'Class A resolution' },
+      { value: '+/-1.5 mm', label: 'Class A system accuracy / 30 m reference' },
       { value: 'IP68 / 3 MPa', label: 'Ingress protection' },
-      { value: '80 h', label: 'Battery life' }
+      { value: 'Up to 80 h', label: 'Class A battery life' }
     ],
     features: [
       'Single-operator automatic measurement workflow for faster field surveys.',
@@ -38,17 +38,17 @@ export const importedProducts = {
       ['Measurement method', 'Gravity-referenced MEMS inclinometer probe in grooved casing'],
       ['Compatible casing', 'Standard 70 mm four-groove inclinometer casing'],
       ['Guide wheel spacing', '500 mm'],
-      ['Measurement range', '+/-15 degrees'],
-      ['Resolution', '0.005 mm / 500 mm'],
+      ['Measurement range', '±15° / ±30°'],
+      ['Displacement resolution', '0.005 mm/m for Class A; 0.01 mm/m for Class B'],
       ['Typical survey efficiency', '30 m borehole in about 5 minutes'],
       ['Protection', 'IP68, 3 MPa pressure resistance'],
-      ['Battery life', 'Up to 80 hours continuous operation']
+      ['Battery life', 'Class A up to 80 h; Class B 60–80 h']
     ]
   },
   'in-place-inclinometer': {
     title: 'In-Place Inclinometer',
     seoTitle: 'In-Place Inclinometer (IPI) System | SCIS-IPI-03 | SoilCreate',
-    description: 'SCIS-IPI-03 in-place inclinometer for 7x24 deep-displacement monitoring. One RS485 cable chains up to 128 sensors with lightweight carbon-fiber rods, 0.005 mm/m displacement resolution at a 1 m gauge length, and IP68 / 5 MPa protection.',
+    description: 'SCIS-IPI-03 in-place inclinometer for 7x24 deep-displacement monitoring. One RS485 cable chains up to 128 sensors with lightweight carbon-fiber rods, 0.01 mm/m standard displacement resolution, and IP68 / 5 MPa protection.',
     category: 'Deformation Monitoring',
     subcategory: 'In-Place Inclinometer',
     model: 'SCIS-IPI-03 · RS485 x128 · Carbon Fiber',
@@ -103,7 +103,7 @@ export const importedProducts = {
       'Sensor segments are installed bottom-up in the borehole, and each segment is mapped to a depth record. Later abnormal readings can be traced directly to a specific node at a specific depth.'
     ],
     metrics: [
-      { value: '0.005 mm/m', label: 'Displacement resolution / 1 m gauge' },
+      { value: '0.01 mm/m', label: 'Standard displacement resolution' },
       { value: '128 nodes', label: 'Sensors on one RS485 bus' },
       { value: '120 g/m', label: 'Carbon-fiber rod reference' },
       { value: '+/-0.001°', label: 'Repeatability' },
@@ -128,8 +128,8 @@ export const importedProducts = {
       ['Sensor principle', 'MEMS accelerometer / electrolytic-solution sensor (optional)'],
       ['Communication', 'RS485 bus'],
       ['Sensor quantity', 'Up to 128 nodes per bus depending on project configuration'],
-      ['Rod material', 'Carbon fiber and aluminum alloy structure'],
-      ['Displacement resolution', '0.005 mm/m at 1 m gauge length'],
+      ['Rod material', 'Full carbon fiber'],
+      ['Displacement resolution', '0.01 mm/m standard; 0.005 mm/m custom'],
       ['Repeatability', '+/-0.001°'],
       ['Protection', 'IP68 / 5 MPa'],
       ['Monitoring mode', 'Automated continuous acquisition with platform alarms']
@@ -138,7 +138,7 @@ export const importedProducts = {
   'flexible-inclinometer': {
     title: 'Flexible Inclinometer',
     seoTitle: 'Flexible Inclinometer | SCIS-FI-02 | SoilCreate',
-    description: 'SCIS-FI-02 flexible inclinometer flexible array for 3D deformation monitoring. Segmented, recoverable, reusable hardware with +/-0.002 degree repeatability, 0.01 mm/m displacement resolution at a 1 m gauge length, and IP68 / 5 MPa protection.',
+    description: 'SCIS-FI-02 and SCIS-FI-02-H flexible inclinometers for 3D deformation monitoring. Segmented, recoverable, reusable hardware with +/-0.002 degree repeatability, 0.01 mm/m displacement resolution at a 1 m gauge length, and IP68 / 5 MPa protection.',
     category: 'Deformation Monitoring',
     subcategory: 'Flexible Inclinometer',
     model: 'SCIS-FI-02 · 3-Axis · Segmented & Recoverable',
@@ -208,7 +208,7 @@ export const importedProducts = {
       'Segmented structure can be assembled, recovered, inspected, and reused.',
       'Flexible joints adapt to boreholes, horizontal settlement lines, and tunnel convergence layouts.',
       'AutoID and RS485 chain architecture simplify addressing and wiring.',
-      'Per-segment temperature records and torsion correction improve long-term reliability.'
+      'Torsion correction is supported. Per-segment temperature sensing is optional.'
     ],
     applications: [
       'Vertical borehole deformation monitoring',
@@ -221,7 +221,7 @@ export const importedProducts = {
       ['Measurement dimensions', '3D measurement, X / Y / Z axes'],
       ['Angular range', '0-360 degrees'],
       ['Repeatability', '+/-0.002 degrees'],
-      ['Displacement resolution', '0.01 mm/m at 1 m gauge length'],
+      ['Displacement resolution', '0.01 mm/m standard; 0.005 mm/m custom'],
       ['Segment length options', '0.3 m / 0.5 m / 1 m'],
       ['Communication', 'RS485, AutoID addressing'],
       ['Protection', 'IP68 / 5 MPa; 8 MPa available by project configuration'],

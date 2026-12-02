@@ -32,7 +32,7 @@ relatedProducts:
     summary: "Modular, recoverable 3D flexible array designed for multi-project redeployment where retrieval is feasible."
     image: "/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg"
     imageAlt: "SoilCreate SCIS-FI-02 flexible inclinometer"
-  - title: "Portable Sliding Inclinometer (SCIS Series)"
+  - title: "Portable Sliding Inclinometer (SCIS-SI-01-A / SCIS-SI-01-B)"
     href: "/products/deformation-monitoring/sliding-inclinometer"
     summary: "Single-operator Bluetooth sliding inclinometer that cuts routine manual survey crew time."
     image: "/images/products/sliding-inclinometer/high-precision-sliding-inclinometer-product.jpg"

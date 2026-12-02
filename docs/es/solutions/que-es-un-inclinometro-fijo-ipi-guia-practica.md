@@ -25,7 +25,7 @@ takeaways:
 relatedProducts:
   - title: "Inclinómetro Fijo (SCIS-IPI-03)"
     href: "/es/products/deformation-monitoring/in-place-inclinometer"
-    summary: "Bus RS-485 de hasta 128 nodos, varillas de fibra de carbono de 120 g/m, resolución de 0.005 mm/m y protección IP68 / 5 MPa."
+    summary: "Bus RS-485 de hasta 128 nodos, varillas de fibra de carbono de 120 g/m, resolución de serie de 0,01 mm/m y protección IP68 / 5 MPa."
     image: "/images/products/in-place-inclinometer/in-place-inclinometer-sensor-chain.jpg"
     imageAlt: "Inclinómetro fijo SCIS-IPI-03"
   - title: "Inclinómetro Flexible (SCIS-FI-02)"

@@ -29,8 +29,8 @@ const copy = computed(() => isSpanish.value
       ctaButton: 'CONTACTAR',
       inquiry: 'Consulta general',
       technologyMetrics: [
-        { value: '±0.002°', label: 'Precision de medicion', copy: 'Precision de inclinometro flexible a nivel avanzado para interpretar desplazamientos estables en lineas largas de monitoreo.' },
-        { value: '10 kHz', label: 'Frecuencia maxima de muestreo', copy: 'La adquisicion de alta frecuencia captura cambios transitorios en construccion dinamica y monitoreo estructural.' },
+        { value: '±0.002°', label: 'Repetibilidad angular', copy: 'Repetibilidad de las lecturas angulares del inclinómetro flexible en las mismas condiciones de medición.' },
+        { value: '10 kHz', label: 'Muestreo interno del sensor', copy: 'El sensor realiza el muestreo interno hasta 10 kHz. La transmisión de datos en línea llega a 1 Hz.' },
         { value: '128', label: 'Sensores en una linea RS485', copy: 'El direccionamiento AutoID reduce la complejidad del cableado y facilita la puesta en marcha de cadenas largas.' },
         { value: '120 g/m', label: 'Peso de varilla de fibra de carbono', copy: 'Las estructuras ligeras facilitan instalaciones profundas sin maquinaria pesada en sitios con espacio limitado.' },
         { value: 'IP68', label: 'Proteccion de ingreso', copy: 'Diseñado para ambientes humedos, severos y de largo plazo donde el equipo debe seguir funcionando.' },
@@ -62,8 +62,8 @@ const copy = computed(() => isSpanish.value
       ctaButton: 'GET IN TOUCH',
       inquiry: 'General Inquiry',
       technologyMetrics: [
-        { value: '±0.002°', label: 'Measurement Accuracy', copy: 'Flexible inclinometer accuracy at a world-class level, supporting stable displacement interpretation over long monitoring lines.' },
-        { value: '10 kHz', label: 'Max Sampling Rate', copy: 'High-frequency acquisition captures fast transient changes for dynamic construction and structural monitoring conditions.' },
+        { value: '±0.002°', label: 'Angular Repeatability', copy: 'Repeatability of flexible inclinometer angle readings under the same measurement conditions.' },
+        { value: '10 kHz', label: 'Internal Sensor Sampling', copy: 'The sensor samples internally at up to 10 kHz. Online data transmission is up to 1 Hz.' },
         { value: '128', label: 'Sensors on One RS485 Line', copy: 'AutoID plug-and-play addressing reduces wiring complexity and keeps large sensor chains easier to commission.' },
         { value: '120 g/m', label: 'Carbon-Fiber Rod Weight', copy: 'Lightweight structures make deep borehole installation more practical without heavy machinery on constrained sites.' },
         { value: 'IP68', label: 'Ingress Protection', copy: 'Built for wet, harsh, and long-term field environments where monitoring equipment must keep working.' },

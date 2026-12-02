@@ -72,3 +72,29 @@ test('built sitemap excludes both local previews and has unique URLs', () => {
   assert.equal(new Set(urls).size, urls.length)
   assert.doesNotMatch(xml, /seo-generator-preview/)
 })
+
+test('the December specifications and selection guide agree on all three product families', () => {
+  const guide = '/specs/soilcreate-inclinometer-specifications-and-selection-guide-20261202.pdf'
+  for (const prefix of ['', '/es']) {
+    const route = `${prefix}/products/deformation-monitoring`
+    const localized = prefix === '/es'
+    const sliding = builtHtml(`${route}/sliding-inclinometer`)
+    const flexible = builtHtml(`${route}/flexible-inclinometer`)
+    const ipi = builtHtml(`${route}/in-place-inclinometer`)
+    for (const html of [sliding, flexible, ipi]) {
+      assert.ok(html.includes(guide))
+      assert.ok(html.includes('sc-current-spec-table'))
+      assert.doesNotMatch(html, /CURRENT INCLINOMETER SPECIFICATIONS/)
+    }
+    assert.match(sliding, /SCIS-SI-01-A[^]*SCIS-SI-01-B/)
+    assert.match(sliding, localized ? /0,005 mm\/m<\/td><td>0,01 mm\/m/ : /0\.005 mm\/m<\/td><td>0\.01 mm\/m/)
+    assert.match(flexible, /SCIS-FI-02-H/)
+    for (const number of ['10 kHz', '1 Hz']) assert.ok(flexible.includes(number))
+    assert.match(ipi, localized ? /0,01 mm\/m de serie; 0,005 mm\/m a medida/ : /0\.01 mm\/m standard; 0\.005 mm\/m custom/)
+    assert.match(ipi, /120 g\/m/)
+    assert.doesNotMatch(ipi, /carbon fiber \/ aluminum alloy|fibra de carbono \/ aleacion de aluminio/)
+    assert.ok(builtHtml(`${prefix}/products/inclinometer-selector`).includes(guide))
+  }
+  const pdf = readFileSync(new URL(`../docs/.vitepress/dist${guide}`, import.meta.url))
+  assert.equal(pdf.subarray(0, 5).toString(), '%PDF-')
+})

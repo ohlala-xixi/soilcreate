@@ -5,6 +5,7 @@ import TechnologyStack from './TechnologyStack.vue'
 import catalog from '../data/products.json'
 import { importedProducts } from '../data/importedProducts.js'
 import { productPageHtml } from '../data/productPageHtml.js'
+import { inclinometerGuideUrl, renderInclinometerSpecifications, specificationTableMarker } from '../data/inclinometerSpecifications.js'
 import { spanishCaseCards, spanishProductCards, spanishProductPages } from '../data/spanish.js'
 import { getSpanishRoute } from '../data/languageRoutes.js'
 import { spanishProductPageHtml } from '../data/spanishProductPageHtml.js'
@@ -28,8 +29,8 @@ const measurementTermsFaq = {
   en: `<details>
   <summary>What is the difference between measurement accuracy, displacement resolution, and angular repeatability?</summary>
   <div class="faq-body">
-    <p><strong>Measurement accuracy</strong> describes how close a measured value is to the true or reference value. The stated displacement accuracy is 0.01 mm over a 500 mm gauge length.</p>
-    <p><strong>Displacement resolution</strong> is the smallest displacement change the system can distinguish. A resolution of 0.01 mm/m corresponds to 0.01 mm over a 1 m gauge length.</p>
+    <p><strong>Measurement accuracy</strong> describes how close a measured value is to the true or reference value.</p>
+    <p><strong>Displacement resolution</strong> is the smallest displacement change the system can distinguish. The standard resolution is 0.01 mm/m. A custom 0.005 mm/m configuration is available.</p>
     <p><strong>Angular repeatability</strong> describes how consistently the sensor reads the same angle under the same conditions. The stated repeatability is &plusmn;0.002&deg;.</p>
     <p>In short: accuracy is closeness to a reference, resolution is the smallest distinguishable change, and repeatability is consistency across repeated measurements. These are different performance measures and should not be treated as interchangeable.</p>
   </div>
@@ -37,8 +38,8 @@ const measurementTermsFaq = {
   es: `<details>
   <summary>¿Cuál es la diferencia entre la exactitud de medición, la resolución de desplazamiento y la repetibilidad angular?</summary>
   <div class="faq-body">
-    <p><strong>Exactitud de medición</strong> indica qué tan cerca está un valor medido del valor verdadero o de referencia. La exactitud de desplazamiento indicada es de 0,01 mm en una longitud de referencia de 500 mm.</p>
-    <p><strong>Resolución de desplazamiento</strong> es el cambio más pequeño de desplazamiento que el sistema puede distinguir. La resolución indicada de 0,01 mm/m equivale a 0,01 mm en una longitud de referencia de 1 m.</p>
+    <p><strong>Exactitud de medición</strong> indica qué tan cerca está un valor medido del valor verdadero o de referencia.</p>
+    <p><strong>Resolución de desplazamiento</strong> es el cambio más pequeño de desplazamiento que el sistema puede distinguir. La resolución de serie es de 0,01 mm/m. Hay una configuración a medida de 0,005 mm/m.</p>
     <p><strong>Repetibilidad angular</strong> indica la consistencia de las lecturas del mismo ángulo bajo las mismas condiciones. La repetibilidad indicada es de &plusmn;0,002&deg;.</p>
     <p>En resumen, la exactitud expresa la cercanía a un valor de referencia; la resolución, el cambio mínimo distinguible; y la repetibilidad, la consistencia entre mediciones repetidas. Son características diferentes y no deben confundirse.</p>
   </div>
@@ -50,6 +51,9 @@ const stockAdvantageBarHtml = {
 }
 const rawHtml = computed(() => {
   let html = (isSpanish.value && spanishProductPageHtml[props.product]) || productPageHtml[props.product] || ''
+  if (html.includes(specificationTableMarker)) {
+    html = html.replace(specificationTableMarker, renderInclinometerSpecifications(props.product, props.locale))
+  }
   if (props.product === 'flexible-inclinometer') {
     html = html.replace(/(<div class="faq-list reveal">\s*)/, `$1${measurementTermsFaq[isSpanish.value ? 'es' : 'en']}\n      `)
   }
@@ -256,21 +260,24 @@ const defaultRelatedSolutions = {
 }
 
 const downloads = computed(() => {
-  if (isSpanish.value && spanishItem.value?.downloads?.length) {
-    return spanishItem.value.downloads.map((download) => ({
-      name: download.label,
-      meta: copy.value.defaultMeta,
-      link: download.href
-    }))
-  }
-  if (item.value?.downloads?.length) return item.value.downloads
-  return [
-    {
-      name: `${item.value.title} Product Information`,
-      meta: 'PDF | Selection manual',
-      link: '/specs/monitoring-product-selection-manual.pdf'
+  const localizedDownloads = isSpanish.value && spanishItem.value?.downloads?.length
+    ? spanishItem.value.downloads.map(({ label, href }) => ({ name: label, meta: copy.value.defaultMeta, link: href }))
+    : item.value?.downloads || []
+  if (productPageHtml[props.product]?.includes(specificationTableMarker)) {
+    const guide = {
+      name: isSpanish.value ? 'Especificaciones y guía de selección de inclinómetros' : 'Inclinometer Specifications & Selection Guide',
+      meta: isSpanish.value ? 'PDF · Chino e inglés · 2 de diciembre de 2026' : 'PDF · Chinese and English · December 2, 2026',
+      link: inclinometerGuideUrl
     }
-  ]
+    const protocols = localizedDownloads.filter(({ link }) => link.startsWith('/specs/ipi-fi-'))
+    return [guide, ...protocols]
+  }
+  if (localizedDownloads.length) return localizedDownloads
+  return [{
+    name: `${item.value.title} Product Information`,
+    meta: 'PDF | Selection manual',
+    link: '/specs/monitoring-product-selection-manual.pdf'
+  }]
 })
 
 const relatedProducts = computed(() =>

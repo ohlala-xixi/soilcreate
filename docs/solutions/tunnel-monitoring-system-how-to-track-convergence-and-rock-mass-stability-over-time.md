@@ -102,7 +102,7 @@ An effective **tunnel monitoring system** ties four measurement layers to the **
 Different parts of the same tunnel contract often call for different displacement instruments:
 
 1. **Tunnel cross-section convergence (curved geometry)**: Choose a [flexible inclinometer array (SCIS-FI-02)](/products/deformation-monitoring/flexible-inclinometer), whose flexible joints follow curved tunnel rings and reconstruct the full 3D section without guide grooves.
-2. **Vertical boreholes next to shafts, portals, or nearby buildings**: Choose an [in-place inclinometer (SCIS-IPI-03)](/products/deformation-monitoring/in-place-inclinometer) inside four-groove casing for fine lateral resolution (0.005 mm/m at 1 m gauge), or [SCIS-FI-02](/products/deformation-monitoring/flexible-inclinometer) where large shear deformation could pinch a rigid probe.
+2. **Vertical boreholes next to shafts, portals, or nearby buildings**: Choose an [in-place inclinometer (SCIS-IPI-03)](/products/deformation-monitoring/in-place-inclinometer) inside four-groove casing for lateral displacement monitoring (0.01 mm/m standard resolution, 0.005 mm/m custom), or [SCIS-FI-02](/products/deformation-monitoring/flexible-inclinometer) where large shear deformation could pinch a rigid probe.
 3. **Background perimeter boreholes**: Use a [portable sliding inclinometer](/products/deformation-monitoring/sliding-inclinometer) for periodic A0/A180 verification profiles.
 
 Need a structured decision matrix across excavation, slope, dam, and tunnel applications? Read our [inclinometer selection guide](/solutions/inclinometer-selection-guide-deep-excavation-slope-dam-tunnel) and [flexible vs traditional inclinometer comparison](/solutions/flexible-inclinometer-vs-traditional-inclinometer).

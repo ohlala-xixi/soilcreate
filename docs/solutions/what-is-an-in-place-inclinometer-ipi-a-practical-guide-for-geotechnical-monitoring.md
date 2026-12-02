@@ -23,7 +23,7 @@ takeaways:
 relatedProducts:
   - title: "In-Place Inclinometer System (SCIS-IPI-03)"
     href: "/products/deformation-monitoring/in-place-inclinometer"
-    summary: "128-node RS-485 bus, 120 g/m carbon-fiber rods, 0.005 mm/m resolution, and IP68 / 5 MPa protection."
+    summary: "128-node RS-485 bus, 120 g/m carbon-fiber rods, 0.01 mm/m standard resolution, and IP68 / 5 MPa protection."
     image: "/images/products/in-place-inclinometer/in-place-inclinometer-sensor-chain.jpg"
     imageAlt: "SoilCreate SCIS-IPI-03 in-place inclinometer sensor chain"
   - title: "Flexible Inclinometer (SCIS-FI-02)"
@@ -31,7 +31,7 @@ relatedProducts:
     summary: "3D flexible array for large deformations, horizontal settlement trenches, and curved tunnel convergence."
     image: "/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg"
     imageAlt: "SoilCreate SCIS-FI-02 flexible inclinometer flexible array"
-  - title: "Portable Sliding Inclinometer (SCIS Series)"
+  - title: "Portable Sliding Inclinometer (SCIS-SI-01-A / SCIS-SI-01-B)"
     href: "/products/deformation-monitoring/sliding-inclinometer"
     summary: "Manual Bluetooth borehole inclinometer for baseline verification and multi-borehole periodic surveys."
     image: "/images/products/sliding-inclinometer/high-precision-sliding-inclinometer-product.jpg"

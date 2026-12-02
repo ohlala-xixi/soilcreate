@@ -1,7 +1,8 @@
 <script setup>
 import { computed, nextTick, ref } from 'vue'
-import { choices, models, productRoute, selectionGroups, selectInclinometer } from '../data/inclinometerSelection.js'
+import { choices, models, productRoute, selectionGroups, selectInclinometer, verticalGeometries } from '../data/inclinometerSelection.js'
 import { selectionCopy } from '../data/inclinometerSelectionCopy.js'
+import { inclinometerResolution } from '../data/inclinometerSpecifications.js'
 import ContactInquiryForm from './ContactInquiryForm.vue'
 import LocalizedArrivalDate from './LocalizedArrivalDate.vue'
 
@@ -9,11 +10,9 @@ const props = defineProps({ locale: { type: String, default: 'en' } })
 const copy = computed(() => selectionCopy[props.locale] || selectionCopy.en)
 const quickFields = ['project', 'geometry', 'data']
 const answers = ref({})
-const resolutions = {
-  sliding: ['0.005 mm / 500 mm', '0,005 mm / 500 mm'],
-  ipi: ['0.005 mm/m (1 m)', '0,005 mm/m (1 m)'],
-  flexible: ['0.01 mm/m (1 m)', '0,01 mm/m (1 m)']
-}
+const showVerticalDepth = computed(() => verticalGeometries.includes(answers.value.geometry) || answers.value.data === 'manual')
+const formattedResolution = computed(() => new Intl.NumberFormat(props.locale === 'es' ? 'es' : 'en', { maximumFractionDigits: 3 }))
+const formatResolution = value => `${formattedResolution.value.format(value)} mm/m`
 const instrumentImages = {
   sliding: '/images/products/sliding-inclinometer/sliding-inclinometer-system.jpg',
   ipi: '/images/products/in-place-inclinometer/in-place-inclinometer-ipi-product.jpg',
@@ -26,10 +25,18 @@ const instruments = computed(() => Object.entries(models).map(([key, model]) => 
   key,
   href: productRoute(model.id, props.locale),
   image: instrumentImages[key],
-  preview: copy.value.preview[key],
-  resolution: resolutions[key][props.locale === 'es' ? 1 : 0]
+  preview: copy.value.preview[key]
 })))
-const recommendation = computed(() => instruments.value.filter(item => result.value.options.includes(item.key)))
+const recommendation = computed(() => instruments.value
+  .filter(item => result.value.options.includes(item.key))
+  .map(item => {
+    const variants = result.value.variants[item.key].map(({ key, code }) => ({
+      code,
+      label: copy.value.variantNames[key],
+      resolution: formatResolution(inclinometerResolution[key] ?? inclinometerResolution.automatedStandard)
+    }))
+    return { ...item, variants, code: variants.map(({ code }) => code).join(' / ') }
+  }))
 const isComparing = computed(() => result.value.state === 'start')
 const displayedInstruments = computed(() => isComparing.value ? instruments.value : recommendation.value)
 const enquiryOpen = ref(false)
@@ -92,7 +99,7 @@ async function reset() {
     <form class="selector-controls" aria-labelledby="selector-title" @submit.prevent>
       <fieldset class="selector-quick">
         <legend class="selector-sr-only">{{ copy.groups.site }}</legend>
-        <div class="selector-fields selector-fields--quick">
+        <div class="selector-fields selector-fields--quick" :class="{ 'selector-fields--depth': showVerticalDepth }">
           <div v-for="field in quickFields" :key="field" class="selector-field">
             <label :for="'selector-' + field">{{ copy.labels[field] }}</label>
             <div class="selector-select">
@@ -102,6 +109,10 @@ async function reset() {
               </select>
             </div>
           </div>
+          <label v-if="showVerticalDepth" class="selector-field">
+            <span>{{ copy.verticalDepth }}</span>
+            <input v-model="answers.depth" type="text" :placeholder="copy.depthPlaceholder" maxlength="80">
+          </label>
         </div>
       </fieldset>
       <details class="selector-advanced">
@@ -124,7 +135,7 @@ async function reset() {
                 </select>
               </label>
               <template v-if="group === 'site'">
-                <label>
+                <label v-if="!showVerticalDepth">
                   <span>{{ copy.depth }}</span>
                   <input v-model="answers.depth" type="text" :placeholder="copy.depthPlaceholder" maxlength="80">
                 </label>
@@ -173,7 +184,6 @@ async function reset() {
             <img :src="item.image" alt="" width="286" height="180" decoding="async">
           </div>
           <div class="selector-instrument-copy">
-            <span v-if="!isComparing" class="selector-model">{{ item.code }}</span>
             <h3>
               <a :href="item.href">
                 {{ item.name }} <span aria-hidden="true">→</span>
@@ -182,7 +192,13 @@ async function reset() {
             <p>{{ isComparing ? item.preview : item.fit }}</p>
             <template v-if="!isComparing">
               <p>{{ item.benefit }}</p>
-              <p v-if="answers.specs === 'resolution'">{{ copy.resolution }} · <strong>{{ item.resolution }}</strong></p>
+              <ul class="selector-variants">
+                <li v-for="variant in item.variants" :key="variant.code">
+                  <strong class="selector-model">{{ variant.code }}</strong>
+                  <span>{{ variant.label }} · {{ copy.resolution }} {{ variant.resolution }}</span>
+                </li>
+              </ul>
+              <p v-if="item.key !== 'sliding'">{{ formatResolution(inclinometerResolution.automatedCustom) }} · {{ copy.customResolution }}</p>
             </template>
           </div>
         </article>
@@ -393,7 +409,9 @@ async function reset() {
 .selector-instrument h3 a:hover { color: var(--selector-accent); text-decoration: underline; }
 .selector-instrument h3 a span { flex: none; color: var(--selector-accent); }
 .selector-instrument p { margin-top: .38rem; color: var(--selector-muted); font-size: .88rem; line-height: 1.45; }
-.selector-model { display: block; margin-bottom: .35rem; color: var(--selector-accent); font-size: .76rem; font-weight: 740; }
+.selector-variants { display: grid; gap: .35rem; margin: .75rem 0 .25rem; padding: 0; list-style: none; }
+.selector-variants li { display: grid; gap: .15rem; padding: .45rem .65rem; border-left: 2px solid var(--selector-line); background: var(--selector-photo); font-size: .8rem; }
+.selector-model { color: var(--selector-accent); font-weight: 740; }
 .selector-gallery--single .selector-instrument { grid-template-columns: minmax(0, 30%) minmax(0, 1fr); align-items: stretch; }
 .selector-gallery--single .selector-instrument-copy { align-self: center; padding: 1rem clamp(1rem, 3vw, 2rem); }
 .selector-result-notes {
@@ -430,9 +448,11 @@ async function reset() {
 .selector-enquiry { max-width: 48rem; padding: clamp(.95rem, 2.5vw, 1.65rem); border: 1px solid var(--selector-line); border-radius: 10px; background: #fff; }
 .selector-enquiry > p { margin-top: .4rem; color: var(--selector-muted); }
 .selector-enquiry :deep(.sc-form) { margin-top: 1rem; }
+.selector-fields--depth { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 720px) {
   .selector-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .selector-fields--quick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .selector-fields--depth { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .selector-gallery { grid-template-columns: minmax(0, 1fr); }
   .selector-gallery { gap: .6rem; }
   .selector-gallery .selector-instrument { grid-template-columns: minmax(0, 31%) minmax(0, 1fr); }

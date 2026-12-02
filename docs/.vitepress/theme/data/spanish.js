@@ -7,7 +7,7 @@ const spanishHrefMap = {
 }
 
 const spanishSummaries = {
-  'SCIS Series':
+  'SCIS-SI-01-A / SCIS-SI-01-B':
     'Sistema Portable Sliding Inclinometer con Bluetooth para mediciones manuales en sondeos, perfiles de desplazamiento horizontal profundo y datos listos para la nube.',
   'SCIS-IPI-03':
     'Cadena automatizada In-Place Inclinometer (IPI) para monitoreo 24/7 de desplazamiento profundo con RS485, varillas ligeras y alarmas en la nube.',
@@ -80,7 +80,7 @@ export const spanishProductCards = catalog.products.map((product) => ({
 }))
 
 export const spanishFeaturedProducts = spanishProductCards.filter((product) =>
-  ['SCIS Series', 'SCIS-IPI-03', 'SCIS-FI-02'].includes(product.sku)
+  ['SCIS-SI-01-A / SCIS-SI-01-B', 'SCIS-IPI-03', 'SCIS-FI-02'].includes(product.sku)
 )
 
 export const spanishProductPages = {
@@ -210,7 +210,7 @@ export const spanishProductPages = {
   'sliding-inclinometer': {
     title: 'Portable Sliding Inclinometer',
     h1: 'Portable Sliding Inclinometer para mediciones manuales en sondeos',
-    model: 'SCIS Series',
+    model: 'SCIS-SI-01-A / SCIS-SI-01-B',
     category: 'Monitoreo de deformacion',
     image: '/images/products/sliding-inclinometer/sliding-inclinometer-system.jpg',
     imageAlt: 'Portable Sliding Inclinometer Bluetooth con sonda, cable y carrete',

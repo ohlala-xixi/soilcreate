@@ -1,9 +1,9 @@
 ---
-title: Portable Sliding Inclinometer para mediciones manuales en sondeos
-description: Portable Sliding Inclinometer Bluetooth para levantamientos manuales A0/A180, perfiles de desplazamiento horizontal y mediciones geotecnicas en sondeos.
+title: Inclinómetro deslizante portátil para mediciones manuales en sondeos
+description: Compare los inclinómetros deslizantes Bluetooth SCIS-SI-01-A y SCIS-SI-01-B para campañas manuales en sondeos con lecturas A0/A180.
 lang: es-ES
 schemaType: product
-model: SCIS Series
+model: SCIS-SI-01-A / SCIS-SI-01-B
 category: Deformation Monitoring
 subcategory: Sliding Inclinometer
 image: /images/products/sliding-inclinometer/sliding-inclinometer-system.jpg

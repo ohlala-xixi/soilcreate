@@ -78,7 +78,7 @@ Una grieta en superficie muestra que el movimiento ya llegó arriba; un pluvióm
 
 ## Elección del sensor en sondeo: IPI vs inclinómetro flexible vs sonda manual
 
-- **[Inclinómetro fijo SCIS-IPI-03](/es/products/deformation-monitoring/in-place-inclinometer)**: Ideal con zona de corte acotada en tubería ranurada recta, alta resolución (0.005 mm/m en 1 m) y bajo consumo (≤0.05 W/segmento) para operación solar.
+- **[Inclinómetro fijo SCIS-IPI-03](/es/products/deformation-monitoring/in-place-inclinometer)**: Ideal con zona de corte acotada en tubería ranurada recta, resolución de serie de 0,01 mm/m u opción a medida de 0,005 mm/m y bajo consumo (≤0.05 W/segmento) para operación solar.
 - **[inclinómetro flexible SCIS-FI-02](/es/products/deformation-monitoring/flexible-inclinometer)**: Ideal cuando la profundidad de corte es incierta o las grandes deformaciones pueden doblar la tubería y atascar sondas rígidas.
 - **[Inclinómetro deslizante Serie SCIS](/es/products/deformation-monitoring/sliding-inclinometer)**: Adecuado para verificación periódica en sondeos perimetrales.
 

@@ -1,18 +1,18 @@
 ---
 title: "Inclinómetro Flexible | SCIS-FI-02"
-description: "Inclinómetro flexible y Inclinómetro flexible SCIS-FI-02 para monitoreo 3D de desplazamiento en sondeos, asentamiento horizontal y convergencia de túneles. Revise especificaciones, integración RS-485 Modbus y datos de cotización."
-primaryKeyword: "inclinómetro flexible inclinometer array"
+description: "Compare el inclinómetro flexible SCIS-FI-02 y la versión reforzada SCIS-FI-02-H para monitoreo 3D en sondeos, líneas de asentamiento y anillos de túnel."
+primaryKeyword: "inclinómetro flexible"
 lang: es-ES
 schemaType: product
 model: SCIS-FI-02
 category: Deformation Monitoring
-subcategory: matriz de inclinómetros flexibles inclinómetro flexible
+subcategory: Matriz de inclinómetros flexibles
 image: /images/products/flexible-inclinometer/flexible-inclinometer.jpg
-imageAlt: Inclinómetro flexible inclinómetro flexible SCIS-FI-02 para monitoreo 3D de deformación
+imageAlt: Inclinómetro flexible SCIS-FI-02 para monitoreo 3D de deformación
 keywords:
   - inclinómetro flexible
   - flexible inclinometer
-  - matriz de inclinómetros flexibles inclinómetro flexible
+  - Matriz de inclinómetros flexibles
   - SCIS-FI-02
   - monitoreo 3D de deformación
   - convergencia de túneles

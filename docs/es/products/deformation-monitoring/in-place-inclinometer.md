@@ -1,6 +1,6 @@
 ---
 title: "Sistema de Inclinómetro Fijo (IPI) | SCIS-IPI-03"
-description: "Cadena de inclinómetro fijo (IPI) SCIS-IPI-03 para monitoreo automatizado de desplazamiento en sondeos de excavaciones profundas, taludes, túneles y presas. Revise especificaciones, compatibilidad de tubería y protocolo RS-485."
+description: "Cadena de inclinómetro fijo (IPI) SCIS-IPI-03 para monitoreo automatizado de desplazamiento en sondeos de excavaciones profundas, taludes, túneles y presas. Resolución de serie de 0,01 mm/m, varillas de fibra de carbono y bus RS-485."
 primaryKeyword: "inclinómetro fijo IPI"
 lang: es-ES
 schemaType: product
