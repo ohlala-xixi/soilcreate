@@ -1,3 +1,17 @@
+export const inclinometerSelectionGuide = {
+  href: '/specs/soilcreate-inclinometer-specifications-selection-guide.pdf',
+  en: {
+    title: 'Inclinometer Specifications & Selection Guide',
+    download: 'Download Inclinometer Selection Guide',
+    details: 'PDF · English · 4 pages'
+  },
+  es: {
+    title: 'Especificaciones y guía de selección de inclinómetros',
+    download: 'Descargar guía de inclinómetros (PDF en inglés)',
+    details: 'PDF · En inglés · 4 páginas'
+  }
+}
+
 export const inclinometerModelCodes = {
   slidingA: 'SCIS-SI-01-A',
   slidingB: 'SCIS-SI-01-B',

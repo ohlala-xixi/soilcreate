@@ -5,7 +5,7 @@ import TechnologyStack from './TechnologyStack.vue'
 import catalog from '../data/products.json'
 import { importedProducts } from '../data/importedProducts.js'
 import { productPageHtml } from '../data/productPageHtml.js'
-import { renderInclinometerSpecifications, specificationTableMarker } from '../data/inclinometerSpecifications.js'
+import { inclinometerSelectionGuide, renderInclinometerSpecifications, specificationTableMarker } from '../data/inclinometerSpecifications.js'
 import { spanishCaseCards, spanishProductCards, spanishProductPages } from '../data/spanish.js'
 import { getSpanishRoute } from '../data/languageRoutes.js'
 import { spanishProductPageHtml } from '../data/spanishProductPageHtml.js'
@@ -264,7 +264,11 @@ const downloads = computed(() => {
     ? spanishItem.value.downloads.map(({ label, href }) => ({ name: label, meta: copy.value.defaultMeta, link: href }))
     : item.value?.downloads || []
   if (productPageHtml[props.product]?.includes(specificationTableMarker)) {
-    return localizedDownloads.filter(({ link }) => link.startsWith('/specs/ipi-fi-'))
+    const guide = isSpanish.value ? inclinometerSelectionGuide.es : inclinometerSelectionGuide.en
+    return [
+      { name: guide.title, meta: guide.details, link: inclinometerSelectionGuide.href },
+      ...localizedDownloads.filter(({ link }) => link.startsWith('/specs/ipi-fi-'))
+    ]
   }
   if (localizedDownloads.length) return localizedDownloads
   return [{

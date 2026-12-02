@@ -2,6 +2,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vitepress'
 import { selectorRoute } from '../data/inclinometerSelection.js'
+import { inclinometerSelectionGuide } from '../data/inclinometerSpecifications.js'
 import { openInquiry } from '../utils/inquiry.js'
 
 const route = useRoute()
@@ -139,6 +140,14 @@ onUnmounted(() => {
           <strong>{{ copy.engineer }} <span aria-hidden="true">→</span></strong>
           <span>{{ copy.engineerNote }}</span>
         </button>
+        <a
+          class="sc-selection-assistant__download"
+          :href="inclinometerSelectionGuide.href"
+          download
+          type="application/pdf"
+        >
+          {{ inclinometerSelectionGuide[locale].download }}
+        </a>
       </aside>
     </div>
   </Transition>
@@ -247,6 +256,22 @@ onUnmounted(() => {
 .sc-selection-assistant__option:hover { border-color: var(--assistant-accent); color: var(--assistant-ink); }
 .sc-selection-assistant__option--primary { border-color: transparent; background: var(--assistant-accent); color: #fff; }
 .sc-selection-assistant__option--primary:hover, .sc-selection-assistant__launcher:hover { background: #86321c; color: #fff; }
+
+.sc-selection-assistant__download {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .65rem;
+  padding: .32rem .15rem 0;
+  border-top: 1px solid var(--assistant-line);
+  color: var(--assistant-accent);
+  font-size: .84rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}
+.sc-selection-assistant__download:hover { color: #86321c; }
 
 .sc-selection-assistant :is(a, button):focus-visible {
   outline: 2px solid var(--assistant-accent);

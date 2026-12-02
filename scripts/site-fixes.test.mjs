@@ -73,7 +73,7 @@ test('built sitemap excludes both local previews and has unique URLs', () => {
   assert.doesNotMatch(xml, /seo-generator-preview/)
 })
 
-test('the December specifications ship as HTML without the PDF', () => {
+test('the December specifications exclude the withdrawn PDF', () => {
   const guide = '/specs/soilcreate-inclinometer-specifications-and-selection-guide-20261202.pdf'
   for (const prefix of ['', '/es']) {
     const route = `${prefix}/products/deformation-monitoring`
@@ -99,4 +99,27 @@ test('the December specifications ship as HTML without the PDF', () => {
     for (const html of [flexible, ipi]) assert.ok(html.includes('/specs/ipi-fi-modbus-protocol.pdf'))
   }
   assert.ok(!existsSync(new URL(`../docs/.vitepress/dist${guide}`, import.meta.url)))
+})
+
+test('the final English selection guide downloads from the catalog, selector and three product pages in both locales', () => {
+  const href = '/specs/soilcreate-inclinometer-specifications-selection-guide.pdf'
+  const products = ['sliding-inclinometer', 'in-place-inclinometer', 'flexible-inclinometer']
+  for (const prefix of ['', '/es']) {
+    const catalog = builtHtml(`${prefix}/products/`)
+    const buttonPosition = catalog.indexOf(`href="${href}"`)
+    assert.ok(catalog.indexOf('href="/specs/monitoring-product-selection-manual.pdf"') < buttonPosition)
+    assert.ok(buttonPosition > catalog.indexOf('sc-product-hero-actions'))
+    const pages = [
+      catalog,
+      builtHtml(`${prefix}/products/inclinometer-selector`),
+      ...products.map(slug => builtHtml(`${prefix}/products/deformation-monitoring/${slug}`))
+    ]
+    for (const html of pages) {
+      const guideLinks = [...html.matchAll(/<a\b[^>]*>/g)].filter(([tag]) => tag.includes(`href="${href}"`))
+      assert.equal(guideLinks.length, 1)
+      assert.match(guideLinks[0][0], /\sdownload\b/)
+      if (prefix) assert.match(html, /en inglés/i)
+    }
+  }
+  assert.equal(readFileSync(new URL(`../docs/.vitepress/dist${href}`, import.meta.url)).subarray(0, 5).toString(), '%PDF-')
 })

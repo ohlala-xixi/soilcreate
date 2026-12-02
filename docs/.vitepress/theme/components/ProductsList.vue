@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import catalog from '../data/products.json'
 import { spanishCategories, spanishProductCards } from '../data/spanish.js'
 import { selectorRoute } from '../data/inclinometerSelection.js'
+import { inclinometerSelectionGuide } from '../data/inclinometerSpecifications.js'
 import { openInquiry } from '../utils/inquiry.js'
 
 const props = defineProps({
@@ -13,6 +14,7 @@ const props = defineProps({
 })
 
 const isSpanish = computed(() => props.locale === 'es')
+const guideLabel = computed(() => (isSpanish.value ? inclinometerSelectionGuide.es : inclinometerSelectionGuide.en).download)
 const categories = computed(() => isSpanish.value ? spanishCategories : catalog.categories)
 const products = computed(() => isSpanish.value ? spanishProductCards : catalog.products)
 const activeFilter = ref('all')
@@ -123,6 +125,12 @@ const toggleCategory = (categoryId) => {
           download
           type="application/pdf"
         >{{ copy.manual }}</a>
+        <a
+          :href="inclinometerSelectionGuide.href"
+          class="sc-products-manual-download sc-products-guide-download"
+          download
+          type="application/pdf"
+        >{{ guideLabel }}</a>
       </div>
     </div>
   </div>
@@ -243,5 +251,17 @@ const toggleCategory = (categoryId) => {
 .sc-product-selector-entry:focus-visible {
   background: #eaf0ee;
   color: #24383c;
+}
+.sc-product-hero-actions .sc-products-guide-download {
+  box-sizing: border-box;
+  max-width: 100%;
+  border: 1px solid #ffffffaa;
+  background: #ffffff15;
+  color: #fff;
+  text-align: center;
+}
+.sc-product-hero-actions .sc-products-guide-download:hover,
+.sc-product-hero-actions .sc-products-guide-download:focus-visible {
+  background: #ffffff30;
 }
 </style>

@@ -2,12 +2,13 @@
 import { computed, nextTick, ref } from 'vue'
 import { choices, models, productRoute, selectionGroups, selectInclinometer, verticalGeometries } from '../data/inclinometerSelection.js'
 import { selectionCopy } from '../data/inclinometerSelectionCopy.js'
-import { inclinometerResolution } from '../data/inclinometerSpecifications.js'
+import { inclinometerResolution, inclinometerSelectionGuide } from '../data/inclinometerSpecifications.js'
 import ContactInquiryForm from './ContactInquiryForm.vue'
 import LocalizedArrivalDate from './LocalizedArrivalDate.vue'
 
 const props = defineProps({ locale: { type: String, default: 'en' } })
 const copy = computed(() => selectionCopy[props.locale] || selectionCopy.en)
+const guide = computed(() => props.locale === 'es' ? inclinometerSelectionGuide.es : inclinometerSelectionGuide.en)
 const quickFields = ['project', 'geometry', 'data']
 const answers = ref({})
 const showVerticalDepth = computed(() => verticalGeometries.includes(answers.value.geometry) || answers.value.data === 'manual')
@@ -94,6 +95,9 @@ async function reset() {
     <header class="selector-header">
       <h1 id="selector-title">{{ copy.title }}</h1>
       <p>{{ copy.intro }}</p>
+      <a class="selector-guide-download" :href="inclinometerSelectionGuide.href" download type="application/pdf">
+        {{ guide.download }}
+      </a>
     </header>
 
     <form class="selector-controls" aria-labelledby="selector-title" @submit.prevent>
@@ -268,6 +272,16 @@ async function reset() {
   text-wrap: balance;
 }
 .selector-header p { margin-top: .48rem; color: var(--selector-muted); font-size: clamp(.95rem, 1.45vw, 1.07rem); }
+.selector-guide-download {
+  display: inline-block;
+  margin-top: .65rem;
+  color: var(--selector-accent);
+  font-size: .91rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.selector-guide-download:hover { color: var(--selector-ink); }
 .selector-controls {
   padding: clamp(.85rem, 2.2vw, 1.32rem) clamp(.85rem, 2.2vw, 1.32rem) .3rem;
   background: #fff;
