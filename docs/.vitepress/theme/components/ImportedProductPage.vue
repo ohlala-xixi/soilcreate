@@ -5,7 +5,7 @@ import TechnologyStack from './TechnologyStack.vue'
 import catalog from '../data/products.json'
 import { importedProducts } from '../data/importedProducts.js'
 import { productPageHtml } from '../data/productPageHtml.js'
-import { inclinometerGuideUrl, renderInclinometerSpecifications, specificationTableMarker } from '../data/inclinometerSpecifications.js'
+import { renderInclinometerSpecifications, specificationTableMarker } from '../data/inclinometerSpecifications.js'
 import { spanishCaseCards, spanishProductCards, spanishProductPages } from '../data/spanish.js'
 import { getSpanishRoute } from '../data/languageRoutes.js'
 import { spanishProductPageHtml } from '../data/spanishProductPageHtml.js'
@@ -264,13 +264,7 @@ const downloads = computed(() => {
     ? spanishItem.value.downloads.map(({ label, href }) => ({ name: label, meta: copy.value.defaultMeta, link: href }))
     : item.value?.downloads || []
   if (productPageHtml[props.product]?.includes(specificationTableMarker)) {
-    const guide = {
-      name: isSpanish.value ? 'Especificaciones y guía de selección de inclinómetros' : 'Inclinometer Specifications & Selection Guide',
-      meta: isSpanish.value ? 'PDF · Chino e inglés · 2 de diciembre de 2026' : 'PDF · Chinese and English · December 2, 2026',
-      link: inclinometerGuideUrl
-    }
-    const protocols = localizedDownloads.filter(({ link }) => link.startsWith('/specs/ipi-fi-'))
-    return [guide, ...protocols]
+    return localizedDownloads.filter(({ link }) => link.startsWith('/specs/ipi-fi-'))
   }
   if (localizedDownloads.length) return localizedDownloads
   return [{

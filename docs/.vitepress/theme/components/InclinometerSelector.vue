@@ -234,7 +234,7 @@ async function reset() {
         <article v-for="[title, detail, label, href] in copy.advantages" :key="title">
           <h3>{{ title }}</h3>
           <p>{{ detail }}</p>
-          <a :href="href">{{ label }} <span aria-hidden="true">→</span></a>
+          <a v-if="href" :href="href">{{ label }} <span aria-hidden="true">→</span></a>
         </article>
       </div>
     </section>

@@ -1,5 +1,3 @@
-import { inclinometerGuideUrl } from './inclinometerSpecifications.js'
-
 export const selectionCopy = {
   en: {
     title: 'Find your inclinometer',
@@ -94,7 +92,7 @@ export const selectionCopy = {
     advantages: [
       ['Installation and handling', 'Compare portable probes, lightweight IPI rods and flexible sections assembled on site.', 'Browse instruments', '/products/'],
       ['Data integration', 'Check RS-485 and Modbus RTU compatibility and plan for local recording during outages.', 'Read the integration guide', '/solutions/rs485-modbus-inclinometer-register-map-compatibility'],
-      ['Procurement and acceptance', 'When requesting a quote, include your site delivery date and any calibration or pressure-test records you need.', 'Open the specifications and selection guide (PDF, Chinese and English)', inclinometerGuideUrl]
+      ['Procurement and acceptance', 'When requesting a quote, include your site delivery date and any calibration or pressure-test records you need.']
     ],
     resolution: 'Displacement resolution',
     customResolution: 'custom',
@@ -203,7 +201,7 @@ export const selectionCopy = {
     advantages: [
       ['Instalación y manejo', 'Compare sondas portátiles, varillas ligeras para IPI y segmentos flexibles ensamblados en obra.', 'Ver instrumentos', '/es/products/'],
       ['Integración de datos', 'Compruebe la compatibilidad con RS-485 y Modbus RTU y prevea el registro local durante cortes de conexión.', 'Leer la guía de integración', '/es/solutions/integracion-inclinometro-rs485-modbus-mapa-registros'],
-      ['Compra y recepción', 'Al pedir una cotización, indique la fecha de entrega en obra y los informes de calibración o de presión que necesita.', 'Abrir la guía de especificaciones y selección (PDF, chino e inglés)', inclinometerGuideUrl]
+      ['Compra y recepción', 'Al pedir una cotización, indique la fecha de entrega en obra y los informes de calibración o de presión que necesita.']
     ],
     resolution: 'Resolución de desplazamiento',
     customResolution: 'a medida',

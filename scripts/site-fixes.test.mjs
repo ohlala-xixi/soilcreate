@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import config from '../docs/.vitepress/config.mjs'
 import { englishToSpanishRoutes } from '../docs/.vitepress/theme/data/languageRoutes.js'
@@ -73,7 +73,7 @@ test('built sitemap excludes both local previews and has unique URLs', () => {
   assert.doesNotMatch(xml, /seo-generator-preview/)
 })
 
-test('the December specifications and selection guide agree on all three product families', () => {
+test('the December specifications ship as HTML without the PDF', () => {
   const guide = '/specs/soilcreate-inclinometer-specifications-and-selection-guide-20261202.pdf'
   for (const prefix of ['', '/es']) {
     const route = `${prefix}/products/deformation-monitoring`
@@ -82,7 +82,7 @@ test('the December specifications and selection guide agree on all three product
     const flexible = builtHtml(`${route}/flexible-inclinometer`)
     const ipi = builtHtml(`${route}/in-place-inclinometer`)
     for (const html of [sliding, flexible, ipi]) {
-      assert.ok(html.includes(guide))
+      assert.ok(!html.includes(guide))
       assert.ok(html.includes('sc-current-spec-table'))
       assert.doesNotMatch(html, /CURRENT INCLINOMETER SPECIFICATIONS/)
     }
@@ -93,8 +93,10 @@ test('the December specifications and selection guide agree on all three product
     assert.match(ipi, localized ? /0,01 mm\/m de serie; 0,005 mm\/m a medida/ : /0\.01 mm\/m standard; 0\.005 mm\/m custom/)
     assert.match(ipi, /120 g\/m/)
     assert.doesNotMatch(ipi, /carbon fiber \/ aluminum alloy|fibra de carbono \/ aleacion de aluminio/)
-    assert.ok(builtHtml(`${prefix}/products/inclinometer-selector`).includes(guide))
+    const selector = builtHtml(`${prefix}/products/inclinometer-selector`)
+    assert.ok(selector.includes('selector-geometry'))
+    assert.ok(!selector.includes(guide))
+    for (const html of [flexible, ipi]) assert.ok(html.includes('/specs/ipi-fi-modbus-protocol.pdf'))
   }
-  const pdf = readFileSync(new URL(`../docs/.vitepress/dist${guide}`, import.meta.url))
-  assert.equal(pdf.subarray(0, 5).toString(), '%PDF-')
+  assert.ok(!existsSync(new URL(`../docs/.vitepress/dist${guide}`, import.meta.url)))
 })

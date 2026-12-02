@@ -1,5 +1,3 @@
-export const inclinometerGuideUrl = '/specs/soilcreate-inclinometer-specifications-and-selection-guide-20261202.pdf'
-
 export const inclinometerModelCodes = {
   slidingA: 'SCIS-SI-01-A',
   slidingB: 'SCIS-SI-01-B',
