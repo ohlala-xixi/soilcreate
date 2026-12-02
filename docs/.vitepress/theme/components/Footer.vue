@@ -12,25 +12,25 @@ const subscribeStatusType = ref('success')
 const isSpanish = computed(() => route.path === '/es/' || route.path.startsWith('/es/'))
 const copy = computed(() => isSpanish.value
   ? {
-      desc: 'Instrumentos de monitoreo geotecnico de precision y soporte de telemetria para proyectos de ingenieria exigentes.',
-      quickLinks: 'Enlaces rapidos',
+      desc: 'Instrumentos de monitoreo geotécnico de precisión y soporte de telemetría para proyectos de ingeniería exigentes.',
+      quickLinks: 'Enlaces rápidos',
       about: 'Acerca de',
       products: 'Productos',
       cases: 'Casos',
       solutions: 'Soluciones',
-      quote: 'Solicitar cotizacion',
-      media: 'Media',
-      stayUpdated: 'Mantengase actualizado',
-      newsletterNote: 'Ideas de ingenieria, cada mes',
+      quote: 'Solicitar cotización',
+      media: 'Medios',
+      stayUpdated: 'Manténgase al día',
+      newsletterNote: 'Ideas de ingeniería, cada mes',
       emailPlaceholder: 'Correo empresarial',
       subscribe: 'Suscribirse',
       loading: 'Enviando...',
-      subscribed: '✓ Suscripcion completada',
-      failed: 'No se pudo suscribir. Intente de nuevo mas tarde.',
+      subscribed: '✓ Suscripción completada',
+      failed: 'No se pudo suscribir. Intente de nuevo más tarde.',
       rights: 'Todos los derechos reservados.',
-      privacy: 'Politica de privacidad',
-      terms: 'Terminos de servicio',
-      subject: 'Suscripcion',
+      privacy: 'Política de privacidad',
+      terms: 'Términos de uso',
+      subject: 'Suscripción',
       formName: 'footer_subscription_es',
       hrefs: {
         home: '/es/',
@@ -39,8 +39,8 @@ const copy = computed(() => isSpanish.value
         cases: '/es/cases',
         solutions: '/es/solutions/',
         quote: '/es/contact',
-        privacy: '/privacy',
-        terms: '/terms'
+        privacy: '/es/privacy',
+        terms: '/es/terms'
       }
     }
   : {

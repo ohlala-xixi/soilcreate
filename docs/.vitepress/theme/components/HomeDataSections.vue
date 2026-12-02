@@ -16,35 +16,35 @@ const props = defineProps({
 const isSpanish = computed(() => props.locale === 'es')
 const copy = computed(() => isSpanish.value
   ? {
-      techKicker: 'Tecnologia clave',
+      techKicker: 'Tecnología clave',
       techTitle: 'Liderazgo definido por datos',
-      protocolKicker: 'Ingenieria abierta',
-      protocolTitle: 'Protocolos abiertos, datos transparentes e integracion mas sencilla',
+      protocolKicker: 'Ingeniería abierta',
+      protocolTitle: 'Protocolos abiertos, datos transparentes e integración más sencilla',
       protocolIntro: [
-        'SoilCreate es uno de los proveedores mas abiertos en la industria del monitoreo de ingenieria. Proporcionamos firmware de registradores de datos y protocolos de comunicacion de sensores para que clientes e integradores revisen los enlaces de datos, conecten sus propias plataformas y eviten dependencia de equipos de caja negra.',
-        'El proyecto del controlador cubre adquisicion RS485 multicanal, 4G, WiFi, Ethernet, rutas de datos USB, almacenamiento local, bajo consumo y flujos de comunicacion usados por inclinometros flexibles y fijos.'
+        'SoilCreate es uno de los proveedores más abiertos en la industria del monitoreo de ingeniería. Proporcionamos firmware de registradores de datos y protocolos de comunicación de sensores para que clientes e integradores revisen los enlaces de datos, conecten sus propias plataformas y eviten dependencia de equipos de caja negra.',
+        'El proyecto del controlador cubre adquisición RS485 multicanal, 4G, WiFi, Ethernet, rutas de datos USB, almacenamiento local, bajo consumo y flujos de comunicación usados por inclinómetros flexibles y fijos.'
       ],
       firmwareLink: 'Ver firmware open-source →',
-      cta: 'Hable con nuestros expertos sobre la instrumentacion, los sistemas de datos y las soluciones cloud adecuados para su proximo proyecto.',
+      cta: 'Hable con nuestros expertos sobre la instrumentación, los sistemas de datos y las soluciones cloud adecuados para su próximo proyecto.',
       ctaButton: 'CONTACTAR',
       inquiry: 'Consulta general',
       technologyMetrics: [
         { value: '±0.002°', label: 'Repetibilidad angular', copy: 'Repetibilidad de las lecturas angulares del inclinómetro flexible en las mismas condiciones de medición.' },
         { value: '10 kHz', label: 'Muestreo interno del sensor', copy: 'El sensor realiza el muestreo interno hasta 10 kHz. La transmisión de datos en línea llega a 1 Hz.' },
-        { value: '128', label: 'Sensores en una linea RS485', copy: 'El direccionamiento AutoID reduce la complejidad del cableado y facilita la puesta en marcha de cadenas largas.' },
+        { value: '128', label: 'Sensores en una línea RS485', copy: 'El direccionamiento AutoID reduce la complejidad del cableado y facilita la puesta en marcha de cadenas largas.' },
         { value: '120 g/m', label: 'Peso de varilla de fibra de carbono', copy: 'Las estructuras ligeras facilitan instalaciones profundas sin maquinaria pesada en sitios con espacio limitado.' },
-        { value: 'IP68', label: 'Proteccion de ingreso', copy: 'Diseñado para ambientes humedos, severos y de largo plazo donde el equipo debe seguir funcionando.' },
-        { value: '180°', label: 'Angulo maximo de flexion', copy: 'Las estructuras flexibles segmentadas se adaptan a grandes deformaciones y siguen siendo recuperables y reutilizables.' }
+        { value: 'IP68', label: 'Protección de ingreso', copy: 'Diseñado para ambientes húmedos, severos y de largo plazo donde el equipo debe seguir funcionando.' },
+        { value: '180°', label: 'Ángulo máximo de flexión', copy: 'Las estructuras flexibles segmentadas se adaptan a grandes deformaciones y siguen siendo recuperables y reutilizables.' }
       ],
       protocolChecks: [
-        { title: 'Firmware del controlador abierto', copy: 'El firmware expone configuracion del dispositivo, drivers RS485, carga a red, registro local y gestion de energia.' },
-        { title: 'Protocolos de sensores documentados', copy: 'Formato de trama, checksum, escaneo AutoID, comandos de lectura y codigos de estado estan documentados para integradores.' },
+        { title: 'Firmware del controlador abierto', copy: 'El firmware expone configuración del dispositivo, drivers RS485, carga a red, registro local y gestión de energía.' },
+        { title: 'Protocolos de sensores documentados', copy: 'Formato de trama, checksum, escaneo AutoID, comandos de lectura y códigos de estado están documentados para integradores.' },
         { title: 'Los sistemas del cliente se mantienen independientes', copy: 'Las interfaces abiertas ayudan a conectar dispositivos SoilCreate con SCADA, BIM, gemelos digitales o plataformas de alerta.' }
       ],
       protocolMetrics: [
-        { value: 'RS485', label: 'Adquisicion multicanal', copy: '2-4 canales con potencia controlable y pines de direccion.' },
+        { value: 'RS485', label: 'Adquisición multicanal', copy: '2-4 canales con potencia controlable y pines de dirección.' },
         { value: '4G', label: 'Carga por red', copy: 'Rutas de datos 4G, WiFi, Ethernet y USB CDC.' },
-        { value: 'AutoID', label: 'Descubrimiento de sensores', copy: 'Escaneo de direcciones y mapeo de direccion fija documentados.' },
+        { value: 'AutoID', label: 'Descubrimiento de sensores', copy: 'Escaneo de direcciones y mapeo de dirección fija documentados.' },
         { value: 'JSON', label: 'Reportes estructurados', copy: 'Reportes segmentados y almacenamiento local mejoran la trazabilidad.' }
       ]
     }

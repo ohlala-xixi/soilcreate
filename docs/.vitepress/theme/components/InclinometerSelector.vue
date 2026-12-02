@@ -131,13 +131,15 @@ async function reset() {
           <fieldset v-for="group in selectionGroups" :key="group">
             <legend>{{ copy.groups[group] }}</legend>
             <div class="selector-fields">
-              <label v-for="field in copy.sections[group]" :key="field" :for="'selector-' + field">
-                <span>{{ copy.labels[field] }}</span>
-                <select :id="'selector-' + field" v-model="answers[field]">
-                  <option :value="undefined">{{ copy.select }}</option>
-                  <option v-for="value in choices[field]" :key="value" :value="value">{{ copy.values[value] }}</option>
-                </select>
-              </label>
+              <div v-for="field in copy.sections[group]" :key="field" class="selector-field">
+                <label :for="'selector-' + field">{{ copy.labels[field] }}</label>
+                <div class="selector-select">
+                  <select :id="'selector-' + field" v-model="answers[field]">
+                    <option :value="undefined">{{ copy.select }}</option>
+                    <option v-for="value in choices[field]" :key="value" :value="value">{{ copy.values[value] }}</option>
+                  </select>
+                </div>
+              </div>
               <template v-if="group === 'site'">
                 <label v-if="!showVerticalDepth">
                   <span>{{ copy.depth }}</span>
@@ -307,7 +309,15 @@ async function reset() {
   font: inherit;
   font-weight: 450;
 }
-.selector-fields .selector-select select { appearance: none; padding-inline-end: 2.05rem; }
+.selector-fields .selector-select select {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 44px;
+  padding-inline-end: 2.05rem;
+  background-image: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .selector-select::after {
   content: '';
   position: absolute;
@@ -367,6 +377,7 @@ async function reset() {
 .selector-advanced-collapse, .selector-advanced[open] .selector-advanced-expand { display: none; }
 .selector-advanced[open] .selector-advanced-collapse { display: inline; }
 .selector-advanced-body { padding: .25rem 0 .85rem; }
+.selector-advanced .selector-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .selector-advanced fieldset + fieldset { margin-top: 1rem; }
 .selector-advanced legend { margin-bottom: .45rem; font-size: .94rem; font-weight: 740; }
 .selector-control-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .95rem; }
@@ -445,12 +456,12 @@ async function reset() {
   margin-top: 1rem;
   padding: .6rem .85rem;
   border-radius: 6px;
-  color: #fff;
-  background: var(--selector-accent);
+  color: #20140e;
+  background: var(--sc-orange);
   font-weight: 700;
   cursor: pointer;
 }
-.selector-request:hover { background: #813c27; }
+.selector-request:hover { background: #d96236; }
 .selector-advantages, .selector-enquiry { margin-top: clamp(1.9rem, 4vw, 3rem); }
 .selector-advantages { padding-top: .95rem; border-top: 1px solid var(--selector-line); }
 .selector-advantages h2 { font-size: 1.18rem; }
@@ -469,9 +480,9 @@ async function reset() {
   .selector-fields--depth { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .selector-gallery { grid-template-columns: minmax(0, 1fr); }
   .selector-gallery { gap: .6rem; }
-  .selector-gallery .selector-instrument { grid-template-columns: minmax(0, 31%) minmax(0, 1fr); }
-  .selector-photo { padding: .45rem; }
-  .selector-photo img { height: clamp(65px, 17vw, 115px); }
+  .selector-gallery .selector-instrument { grid-template-columns: minmax(0, 1fr); }
+  .selector-photo { padding: .75rem; }
+  .selector-photo img { height: clamp(145px, 42vw, 200px); }
   .selector-gallery .selector-instrument-copy { padding: .75rem .8rem; align-self: center; }
   .selector-evidence { grid-template-columns: minmax(0, 1fr); }
   .selector-jump { display: inline-flex; align-items: center; gap: .28rem; color: var(--selector-accent); font-weight: 700; }
@@ -480,7 +491,7 @@ async function reset() {
   .selector-fields--quick { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 460px) {
-  .selector-fields { grid-template-columns: minmax(0, 1fr); }
+  .selector-fields, .selector-advanced .selector-fields { grid-template-columns: minmax(0, 1fr); }
   .selector-fields :is(select, input) { font-size: 1rem; }
   .selector-advanced summary small { display: block; margin-inline-start: 0; }
 }

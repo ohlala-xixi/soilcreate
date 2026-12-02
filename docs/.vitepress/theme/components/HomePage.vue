@@ -32,13 +32,13 @@ const englishHeroSlides = [
 const spanishHeroSlides = [
   {
     image: '/images/shared/hero/bridge-infrastructure-hero.jpg',
-    alt: 'Puente monitoreado con sistemas de inclinometro SoilCreate',
-    title: 'Su especialista en inclinometros para monitoreo profundo del terreno'
+    alt: 'Puente monitoreado con sistemas de inclinómetro SoilCreate',
+    title: 'Su especialista en inclinómetros para monitoreo profundo del terreno'
   },
   {
     image: '/images/home/soilcreate-monitoring-instruments-hero.jpg',
-    alt: 'Instrumentos SoilCreate de monitoreo geotecnico y adquisicion de datos',
-    title: '5 CATEGORIAS · 30+ MODELOS DE SENSORES · CLOUD-EDGE-DEVICE'
+    alt: 'Instrumentos SoilCreate de monitoreo geotécnico y adquisición de datos',
+    title: '5 CATEGORÍAS · 30+ MODELOS DE SENSORES · CLOUD-EDGE-DEVICE'
   }
 ]
 
@@ -47,14 +47,14 @@ const copy = computed(() => isSpanish.value
       previousHero: 'Mostrar imagen anterior',
       nextHero: 'Mostrar imagen siguiente',
       productsCta: 'Explorar productos',
-      engineeringCta: 'Contactar ingenieria',
-      consultationProduct: 'Consulta de ingenieria',
-      trust: ['✓ PRECISION CALIBRADA', '✓ REGISTRO DE DATOS EN TIEMPO REAL', '✓ INTEGRACION INTELIGENTE', '✓ DURABILIDAD EXTREMA IP68'],
+      engineeringCta: 'Contactar ingeniería',
+      consultationProduct: 'Consulta de ingeniería',
+      trust: ['✓ PRECISIÓN CALIBRADA', '✓ REGISTRO DE DATOS EN TIEMPO REAL', '✓ INTEGRACIÓN INTELIGENTE', '✓ DURABILIDAD EXTREMA IP68'],
       hotProducts: 'Productos principales',
       viewDetails: 'Ver detalles ➔',
-      exploreMore: 'Explorar mas',
-      checkStockCta: 'Consultar stock y envio →',
-      stockInquiryProduct: 'Consulta de stock y envio rapido (FI / IPI)',
+      exploreMore: 'Explorar más',
+      checkStockCta: 'Consultar stock y envío →',
+      stockInquiryProduct: 'Consulta de stock y envío rápido (FI / IPI)',
       pillars: [
         {
           num: '3,000 m+',
@@ -67,7 +67,7 @@ const copy = computed(() => isSpanish.value
           desc: 'Protocolo abierto RS485/Modbus sin caja negra, respaldado por memoria local de 16 GB y reanudación automática contra pérdida de datos.'
         }
       ],
-      primaryActionLabel: 'Cases',
+      primaryActionLabel: 'Casos',
       primaryActionHref: '/es/cases'
     }
   : {
@@ -137,7 +137,7 @@ const localizedHotProducts = computed(() => {
     useLabel: {
       'sliding-inclinometer': 'Ideal para mediciones manuales en sondeos',
       'in-place-inclinometer': 'Ideal para monitoreo automatizado 24/7',
-      'shape-array': 'Ideal para monitoreo profundo de deformacion 3D'
+      'shape-array': 'Ideal para monitoreo profundo de deformación 3D'
     }[product.subcategoryId]
   }))
 })
@@ -178,7 +178,7 @@ const localizedHotProducts = computed(() => {
     </div>
   </section>
 
-  <div class="sc-trust-bar">
+  <div class="sc-trust-bar" :class="{ 'sc-trust-bar--es': isSpanish }">
     <span v-for="item in copy.trust" :key="item">{{ item }}</span>
   </div>
 
@@ -263,6 +263,15 @@ const localizedHotProducts = computed(() => {
 </template>
 
 <style scoped>
+@media (min-width: 961px) {
+  .sc-trust-bar--es {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(.55rem, 1.1vw, 1rem);
+    font-size: clamp(.79rem, 1.04vw, .98rem);
+    letter-spacing: .035em;
+  }
+}
 .sc-home-product-actions {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

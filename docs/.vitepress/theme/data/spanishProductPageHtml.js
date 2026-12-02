@@ -646,7 +646,7 @@ const flexibleResidualReplacements = [
   ['硬管测量节段 · 三轴 MEMS · 0~360°', 'Segmento rigido de medicion · MEMS de 3 ejes · 0-360 grados'],
   ['Segment length = joint center to joint center · 0.3 / 0.5 / 1 m', 'Longitud de segmento = centro a centro de junta · 0.3 / 0.5 / 1 m'],
   ['单节长度＝软管中心到软管中心 · 0.3 / 0.5 / 1 m', 'Longitud de segmento = centro a centro de junta · 0.3 / 0.5 / 1 m'],
-  ['Segment vectors chained head-to-tail rebuild the shape', 'Los vectores de los segmentos reconstruyen la forma de extremo a extremo'],
+  ['Head-to-tail vectors rebuild the shape', 'Vectores encadenados reconstruyen la forma'],
   ['扭转校正优于 0.5° · 每节实时温度记录', 'Correccion de torsion mejor que 0.5 grados · temperatura en tiempo real por segmento'],
   ['Each point = one sensing segment', 'Cada punto = un segmento sensor'],
   ['Profile rebuilt segment by segment — continuous, no blind spots', 'Perfil reconstruido segmento por segmento: continuo, sin puntos ciegos'],

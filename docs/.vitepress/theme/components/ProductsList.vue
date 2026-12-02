@@ -243,6 +243,7 @@ const toggleCategory = (categoryId) => {
 }
 .sc-product-hero-actions .sc-products-manual-download { margin-top: 0; }
 .sc-product-selector-entry {
+  gap: .5em;
   background: #fff;
   color: #28383e;
   border: 1px solid #fff;

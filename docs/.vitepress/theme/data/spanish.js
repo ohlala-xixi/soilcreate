@@ -6,13 +6,19 @@ const spanishHrefMap = {
   '/products/deformation-monitoring/sliding-inclinometer': '/es/products/deformation-monitoring/sliding-inclinometer'
 }
 
+const spanishProductNames = {
+  'SCIS-SI-01-A / SCIS-SI-01-B': 'Inclinómetro deslizante portátil',
+  'SCIS-IPI-03': 'Inclinómetro fijo (IPI)',
+  'SCIS-FI-02': 'Inclinómetro flexible'
+}
+
 const spanishSummaries = {
   'SCIS-SI-01-A / SCIS-SI-01-B':
-    'Sistema Portable Sliding Inclinometer con Bluetooth para mediciones manuales en sondeos, perfiles de desplazamiento horizontal profundo y datos listos para la nube.',
+    'Inclinómetro deslizante con Bluetooth para mediciones manuales en sondeos, perfiles de desplazamiento horizontal profundo y datos listos para la nube.',
   'SCIS-IPI-03':
-    'Cadena automatizada In-Place Inclinometer (IPI) para monitoreo 24/7 de desplazamiento profundo con RS485, varillas ligeras y alarmas en la nube.',
+    'Cadena de inclinómetros fijos (IPI) para monitoreo automatizado 24/7 del desplazamiento profundo con RS485, varillas ligeras y alarmas en la nube.',
   'SCIS-FI-02':
-    'Inclinómetro flexible recuperable para monitoreo 3D de deformación en sondeos, tuneles, taludes, terraplenes y proyectos reutilizables.',
+    'Inclinómetro flexible recuperable para monitoreo 3D de deformación en sondeos, túneles, taludes y terraplenes. Puede reutilizarse en distintos proyectos.',
   'SCIS-GNSS-100':
     'Sistema GNSS integrado para monitoreo 3D milimetrico en taludes, presas, minas, puentes y zonas de movimiento lento.',
   'SCST Series':
@@ -32,8 +38,8 @@ export const spanishCategories = [
     id: 'deformation-monitoring',
     label: 'Monitoreo de deformacion',
     children: [
-      { id: 'sliding-inclinometer', label: 'Portable Sliding Inclinometer' },
-      { id: 'in-place-inclinometer', label: 'In-Place Inclinometer (IPI)' },
+      { id: 'sliding-inclinometer', label: 'Inclinómetro deslizante portátil' },
+      { id: 'in-place-inclinometer', label: 'Inclinómetro fijo (IPI)' },
       { id: 'shape-array', label: 'Inclinómetro flexible' },
       { id: 'gnss-monitoring', label: 'GNSS Monitoring' }
     ]
@@ -75,6 +81,7 @@ export const spanishCategories = [
 
 export const spanishProductCards = catalog.products.map((product) => ({
   ...product,
+  name: spanishProductNames[product.sku] || product.name,
   href: spanishHrefMap[product.href] || product.href,
   summary: spanishSummaries[product.sku] || product.summary
 }))

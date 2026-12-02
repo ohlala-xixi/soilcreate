@@ -334,7 +334,7 @@ const localizedRelatedSolutions = computed(() =>
 </script>
 
 <template>
-  <main v-if="item" class="sc-product-detail">
+  <div v-if="item" class="sc-product-detail">
     <div class="sc-product-detail-content">
       <div v-html="rawHtmlBeforeTechnologyStack"></div>
       <section v-if="usesSharedTechnologyStack" class="sc-product-detail-technology">
@@ -414,5 +414,5 @@ const localizedRelatedSolutions = computed(() =>
         <a :href="isSpanish ? '/es/products/' : '/products/'" class="sc-btn-secondary sc-btn-catalog">{{ copy.catalog }}</a>
       </div>
     </div>
-  </main>
+  </div>
 </template>

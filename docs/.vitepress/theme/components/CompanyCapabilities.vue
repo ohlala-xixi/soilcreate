@@ -49,44 +49,44 @@ const props = defineProps({
 const isSpanish = computed(() => props.locale === 'es')
 
 const copy = computed(() => {
-  const casesRoot = '/cases'
+  const casesRoot = isSpanish.value ? '/es/cases' : '/cases'
   return isSpanish.value
     ? {
-        authority: 'El <span class="sc-company-highlight">equipo de I+D</span> especializado en sensores de desplazamiento profundo para monitoreo geotecnico.',
+        authority: 'El <span class="sc-company-highlight">equipo de I+D</span> especializado en sensores de desplazamiento profundo para monitoreo geotécnico.',
         whoKicker: 'Quienes somos',
         whoTitle: 'Un socio practico de monitoreo para contratistas y distribuidores.',
         whoParagraphs: [
-          'SoilCreate ayuda a contratistas geotecnicos, empresas de monitoreo y distribuidores de equipos a construir una linea confiable de inclinometros sin la presion de costo de sistemas importados premium en cada proyecto.',
-          'Nos enfocamos en instrumentos listos para campo, documentacion clara, soporte rapido, repuestos y una ruta practica desde lecturas manuales de sondeo hasta monitoreo automatizado con inclinometros fijos.',
-          'Para distribuidores, ofrecemos mas que parametros de producto. Ayudamos con material comercial, seleccion de proyectos, capacitacion y opciones OEM o de marca neutra para ganar y apoyar mas proyectos de monitoreo.'
+          'SoilCreate ayuda a contratistas geotecnicos, empresas de monitoreo y distribuidores de equipos a construir una línea confiable de inclinómetros sin la presion de costo de sistemas importados premium en cada proyecto.',
+          'Nos enfocamos en instrumentos listos para campo, documentacion clara, soporte rápido, repuestos y una ruta practica desde lecturas manuales de sondeo hasta monitoreo automatizado con inclinómetros fijos.',
+          'Para distribuidores, ofrecemos más que parametros de producto. Ayudamos con material comercial, seleccion de proyectos, capacitacion y opciones OEM o de marca neutra para ganar y apoyar más proyectos de monitoreo.'
         ],
-        learnMore: 'Conocer mas',
+        learnMore: 'Conocer más',
         capabilityKicker: 'Capacidad',
         capabilityTitle: 'Mas que un fabricante de sensores',
         capabilityIntro: 'Entregamos un ciclo completo desde la deteccion en campo hasta la toma de decisiones inteligente.',
         profilePoints: [
           {
             title: 'Contratistas geotecnicos',
-            copy: 'Si su proyecto necesita monitoreo con inclinometros y el presupuesto no permite sistemas importados premium cada vez, SoilCreate ofrece instrumentos practicos, guia de instalacion y opciones de automatizacion.'
+            copy: 'Si su proyecto necesita monitoreo con inclinómetros y el presupuesto no permite sistemas importados premium cada vez, SoilCreate ofrece instrumentos practicos, guia de instalacion y opciones de automatizacion.'
           },
           {
             title: 'Empresas de monitoreo',
-            copy: 'Para equipos que pasan de lecturas manuales a monitoreo cloud, apoyamos inclinometros portatiles, cadenas IPI, arreglos flexibles, registradores, reportes y contenido tecnico de obra.'
+            copy: 'Para equipos que pasan de lecturas manuales a monitoreo cloud, apoyamos inclinómetros portatiles, cadenas IPI, arreglos flexibles, registradores, reportes y contenido técnico de obra.'
           },
           {
             title: 'Distribuidores de equipos',
-            copy: 'Para socios locales, preparamos paquetes exportables, materiales en ingles, capacitacion, repuestos y opciones OEM o marca neutra para fortalecer su linea de monitoreo.'
+            copy: 'Para socios locales, preparamos paquetes exportables, materiales en ingles, capacitacion, repuestos y opciones OEM o marca neutra para fortalecer su línea de monitoreo.'
           }
         ],
         whatWeDo: 'Que hacemos',
         serviceCards: [
           {
-            title: 'I+D de inclinometros<br>y fabricacion personalizada (OEM/ODM)',
-            copy: 'Desarrollamos inclinometros y sistemas de sensores de alta precision, con servicios OEM y ODM flexibles para requisitos tecnicos especificos.'
+            title: 'I+D de inclinómetros<br>y fabricacion personalizada (OEM/ODM)',
+            copy: 'Desarrollamos inclinómetros y sistemas de sensores de alta precisión, con servicios OEM y ODM flexibles para requisitos técnicos especificos.'
           },
           {
-            title: 'Diseno de proyecto, instalacion<br>y guia tecnica',
-            copy: 'Ademas del hardware, ofrecemos soporte de ingenieria, diseno de sistemas de monitoreo, instalacion en sitio y guia tecnica dedicada.'
+            title: 'Diseno de proyecto, instalacion<br>y guia técnica',
+            copy: 'Ademas del hardware, ofrecemos soporte de ingeniería, diseno de sistemas de monitoreo, instalacion en sitio y guia técnica dedicada.'
           },
           {
             title: 'Suministro integral<br>de equipos',
@@ -94,22 +94,22 @@ const copy = computed(() => {
           }
         ],
         manufacturerAdvantages: [
-          { index: '01', title: 'I+D interna de pila completa', copy: 'Sensores, adquisicion, comunicaciones, plataforma cloud y analitica de IA desarrollados internamente. Control extremo a extremo, sin dependencia de caja negra.' },
-          { index: '02', title: 'Alta precision · Valor competitivo', copy: 'SoilCreate entrega precision avanzada con precios practicos para proyectos de monitoreo de ingenieria a gran escala.' },
+          { index: '01', title: 'I+D interna de pila completa', copy: 'Sensores, adquisición, comunicaciones, plataforma cloud y analitica de IA desarrollados internamente. Control extremo a extremo, sin dependencia de caja negra.' },
+          { index: '02', title: 'Alta precisión · Valor competitivo', copy: 'SoilCreate entrega precisión avanzada con precios practicos para proyectos de monitoreo de ingeniería a gran escala.' },
           { index: '03', title: 'Monitoreo como servicio', copy: 'Productos estandarizados y ecosistema de integradores: nos enfocamos en I+D mientras ayudamos a socios a entregar proyectos rapidamente.' }
         ],
         serviceSystemKicker: 'Sistema de servicio',
-        serviceSystemTitle: 'Soporte tecnico de ciclo completo',
+        serviceSystemTitle: 'Soporte técnico de ciclo completo',
         serviceSystemIntro: 'Cuatro fases de servicio, desde el inicio del proyecto hasta operacion y mantenimiento a largo plazo.',
         servicePhases: [
-          { index: '01', title: 'Diseno de solucion', copy: 'Analisis de necesidades, seleccion de sensores, distribucion de puntos y diseno del sistema alineado con geologia y codigos de monitoreo.' },
+          { index: '01', title: 'Diseno de solucion', copy: 'Analisis de necesidades, seleccion de sensores, distribucion de puntos y diseno del sistema alineado con geologia y códigos de monitoreo.' },
           { index: '02', title: 'Suministro de equipos', copy: 'Productos estandar desde stock con respuesta rapida para personalizacion; cada unidad incluye reporte QC y certificado de calibracion.' },
-          { index: '03', title: 'Capacitacion tecnica', copy: 'Guia de instalacion en sitio, soporte remoto y capacitacion dedicada para socios.' },
+          { index: '03', title: 'Capacitacion técnica', copy: 'Guia de instalacion en sitio, soporte remoto y capacitacion dedicada para socios.' },
           { index: '04', title: 'O&M continuo', copy: 'O&M en cloud, monitoreo remoto de estado de dispositivos y reportes periodicos de analisis de datos.' }
         ],
         serviceMetrics: [
           { value: '48 h', label: 'Envio de productos estandar' },
-          { value: '7×24', label: 'Soporte tecnico remoto' },
+          { value: '7×24', label: 'Soporte técnico remoto' },
           { value: '1 ano+', label: 'Periodo de garantia' },
           { value: '∞', label: 'Cuenta cloud de por vida' }
         ],
@@ -118,17 +118,17 @@ const copy = computed(() => {
         scaleIntro: 'Implementacion real, no solo especificaciones.',
         scaleMetrics: [
           { value: '20,000+', label: 'Puntos IPI activos anualmente en proyectos' },
-          { value: '50,000+', label: 'Puntos de inclinometro flexible activos anualmente' },
-          { value: '5,000+ unidades', label: 'Inclinometros deslizantes entregados hasta la fecha' },
+          { value: '50,000+', label: 'Puntos de inclinómetro flexible activos anualmente' },
+          { value: '5,000+ unidades', label: 'Inclinómetros deslizantes entregados hasta la fecha' },
           { value: 'Hasta 300 m', label: 'Profundidad de monitoreo en sondeo comprobada en campo' }
         ],
         projectAreas: [
-          { title: 'Transito ferroviario', copy: 'Portales de tunel, lineas de metro, estructuras de contencion y deformacion en sondeos.', image: '/images/case/rail-transit/rail-transit-hero.jpg', href: `${casesRoot}/rail-transit` },
-          { title: 'Agua e hidroelectricidad', copy: 'Monitoreo de presas, laderas de embalses, deformacion ligada a filtracion y datos de largo plazo.', image: '/images/case/water-dam/water-dam-hero.jpg', href: `${casesRoot}/water-dam` },
-          { title: 'Puentes y tuneles', copy: 'Respuesta estructural, convergencia de tuneles, movimiento de taludes y control de riesgo en construccion.', image: '/images/case/bridge-structure/bridge-structure-hero.jpg', href: `${casesRoot}/bridge-structure` },
-          { title: 'Georiesgos y tuberias', copy: 'Movimiento de deslizamientos, riesgo en corredores de tuberias y alerta temprana en sitios remotos.', image: '/images/case/slope-landslide/geohazard-pipeline-monitoring.jpg', href: `${casesRoot}/slope-landslide` },
-          { title: 'Grandes proyectos de energia', copy: 'Monitoreo de desplazamiento profundo para sitios costeros, energeticos e infraestructura exigente.', image: '/images/case/major-energy/major-energy-projects.jpg', href: `${casesRoot}/water-dam` },
-          { title: 'Excavaciones profundas', copy: 'Monitoreo automatizado de estructuras de contencion durante todo el proceso de excavacion.', image: '/images/case/deep-foundation-pit/deep-foundation-pit-hero.jpg', href: `${casesRoot}/deep-foundation-pit` }
+          { title: 'Tránsito ferroviario', copy: 'Portales de túnel, líneas de metro, estructuras de contención y deformación en sondeos.', image: '/images/case/rail-transit/rail-transit-hero.jpg', href: `${casesRoot}/rail-transit` },
+          { title: 'Agua e hidroelectricidad', copy: 'Monitoreo de presas, laderas de embalses, deformación ligada a filtración y datos de largo plazo.', image: '/images/case/water-dam/water-dam-hero.jpg', href: `${casesRoot}/water-dam` },
+          { title: 'Puentes y túneles', copy: 'Respuesta estructural, convergencia de túneles, movimiento de taludes y control de riesgo en construcción.', image: '/images/case/bridge-structure/bridge-structure-hero.jpg', href: `${casesRoot}/bridge-structure` },
+          { title: 'Georiesgos y tuberías', copy: 'Movimiento de deslizamientos, riesgo en corredores de tuberías y alerta temprana en sitios remotos.', image: '/images/case/slope-landslide/geohazard-pipeline-monitoring.jpg', href: `${casesRoot}/slope-landslide` },
+          { title: 'Grandes proyectos de energía', copy: 'Monitoreo de desplazamiento profundo para sitios costeros, energéticos e infraestructura exigente.', image: '/images/case/major-energy/major-energy-projects.jpg', href: `${casesRoot}/water-dam` },
+          { title: 'Excavaciones profundas', copy: 'Monitoreo automatizado de estructuras de contención durante todo el proceso de excavacion.', image: '/images/case/deep-foundation-pit/deep-foundation-pit-hero.jpg', href: `${casesRoot}/deep-foundation-pit` }
         ],
         solutions: 'Soluciones',
         solutionsHref: '/es/solutions/'
@@ -202,7 +202,7 @@ const copy = computed(() => {
 
 <template>
   <section class="sc-company-capabilities">
-    <a v-if="showAuthority" href="/about" class="sc-company-authority" aria-label="Learn more about SoilCreate">
+    <a v-if="showAuthority" :href="isSpanish ? '/es/about' : '/about'" class="sc-company-authority" :aria-label="isSpanish ? 'Más información sobre SoilCreate' : 'Learn more about SoilCreate'">
       <div class="sc-company-authority-inner">
         <h2 class="sc-company-headline" v-html="copy.authority"></h2>
       </div>

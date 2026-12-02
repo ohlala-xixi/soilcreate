@@ -21,6 +21,8 @@ export const englishToSpanishRoutes = [
   ['/solutions/ipi-factory-site-acceptance-test-evidence', '/es/solutions/pruebas-aceptacion-ipi-fat-sat-antes-envio'],
   ['/solutions/inclinometer-monitoring-total-cost-ownership-worksheet', '/es/solutions/costos-monitoreo-inclinometro-comparar-cotizaciones'],
   ['/contact', '/es/contact'],
+  ['/privacy', '/es/privacy'],
+  ['/terms', '/es/terms'],
   ['/products/deformation-monitoring/in-place-inclinometer', '/es/products/deformation-monitoring/in-place-inclinometer'],
   ['/products/deformation-monitoring/flexible-inclinometer', '/es/products/deformation-monitoring/flexible-inclinometer'],
   ['/products/deformation-monitoring/sliding-inclinometer', '/es/products/deformation-monitoring/sliding-inclinometer']
