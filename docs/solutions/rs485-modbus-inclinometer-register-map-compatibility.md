@@ -140,6 +140,6 @@ Retain one read-only request and full response frame with checksum verification,
 
 ## References
 
-- [SoilCreate - Inclinometer - Modbus RTU Protocol, V1.0, 2026-01-20, sections 3-5](/specs/soilcreate-inclinometer-modbus-rtu-protocol.pdf)
+- [SoilCreate - Inclinometer - Modbus RTU Protocol, V1.0, 2026-01-20, sections 3-5](/specs/soilcreate-inclinometer-modbus-rtu-protocol.pdf?v=20261203)
 - [Modbus Organization: An Introduction to Modbus](https://www.modbus.org/introduction-to-modbus)
 - [Modbus Organization: MODBUS over Serial Line Specification and Implementation Guide V1.02, section 2.5.1.2](https://www.modbus.org/file/secure/modbusoverserial.pdf)

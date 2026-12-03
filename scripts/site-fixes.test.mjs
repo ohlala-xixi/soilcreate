@@ -125,8 +125,8 @@ test('resource pages offer branded downloads and a bilingual inline media list',
     'flexible-inclinometer': '/specs/soilcreate-flexible-inclinometer-scis-fi-02-user-manual.pdf'
   }
   const protocols = {
-    '/specs/soilcreate-inclinometer-rs485-proprietary-protocol.pdf': 'SoilCreate - Inclinometer - RS-485 Proprietary Protocol.pdf',
-    '/specs/soilcreate-inclinometer-modbus-rtu-protocol.pdf': 'SoilCreate - Inclinometer - Modbus RTU Protocol.pdf'
+    '/specs/soilcreate-inclinometer-rs485-proprietary-protocol.pdf?v=20261203': 'SoilCreate - Inclinometer - RS-485 Proprietary Protocol.pdf',
+    '/specs/soilcreate-inclinometer-modbus-rtu-protocol.pdf?v=20261203': 'SoilCreate - Inclinometer - Modbus RTU Protocol.pdf'
   }
   const linkedIn = 'https://www.linkedin.com/company/109888328'
   const photo = '/images/products/sliding-inclinometer/sliding-inclinometer-blue-reel.jpg'
@@ -134,8 +134,8 @@ test('resource pages offer branded downloads and a bilingual inline media list',
   for (const prefix of ['', '/es']) {
     const downloads = builtHtml(`${prefix}/downloads/`)
     const media = builtHtml(`${prefix}/media/`)
-    assert.ok(downloads.includes('src="/images/shared/hero/download-center-coastal-infrastructure.webp"'))
-    assert.ok(media.includes('src="/images/shared/hero/media-forested-slope.webp"'))
+    assert.ok(downloads.includes('src="/images/shared/hero/download-center-coastal-infrastructure.webp?v=20261203"'))
+    assert.ok(media.includes('src="/images/shared/hero/media-forested-slope.webp?v=20261203"'))
     for (const href of [brochure, guide, '/specs/monitoring-product-selection-manual.pdf', ...Object.keys(protocols), ...Object.values(manuals)]) {
       const anchor = [...downloads.matchAll(/<a\b[^>]*>/g)].find(([tag]) => tag.includes(`href="${href}"`))
       assert.match(anchor?.[0] || '', /\bdownload="SoilCreate - [^"]+\.pdf"/, href)
@@ -210,7 +210,7 @@ test('contact pages point each selection action at its localized destination', (
     const contact = builtHtml(`${prefix}/contact`)
     const panel = contact.indexOf('id="contact-selection-title"')
     const form = contact.indexOf('id="contact-inquiry"')
-    assert.ok(contact.includes('src="/images/shared/hero/contact-railway-viaduct.webp"'))
+    assert.ok(contact.includes('src="/images/shared/hero/contact-railway-viaduct.webp?v=20261203"'))
     assert.equal([...contact.matchAll(/<main\b/g)].length, 1)
     assert.ok(panel >= 0 && form > panel)
     const actions = contact.slice(panel, form)

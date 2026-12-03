@@ -66,8 +66,8 @@ const videoSections = computed(() => [
       :title="copy[page]"
       :description="page === 'downloads' ? copy.downloadsIntro : copy.mediaIntro"
       :image="page === 'downloads'
-        ? '/images/shared/hero/download-center-coastal-infrastructure.webp'
-        : '/images/shared/hero/media-forested-slope.webp'"
+        ? '/images/shared/hero/download-center-coastal-infrastructure.webp?v=20261203'
+        : '/images/shared/hero/media-forested-slope.webp?v=20261203'"
     />
     <div class="sc-resources-nav-wrap">
       <nav class="sc-resources-inner sc-resources-nav" :aria-label="copy.navigation">

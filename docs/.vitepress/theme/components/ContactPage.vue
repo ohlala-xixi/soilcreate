@@ -53,7 +53,7 @@ const copy = computed(() => isSpanish.value
       class="sc-contact-photo-hero"
       :title="copy.title"
       :description="copy.intro"
-      image="/images/shared/hero/contact-railway-viaduct.webp"
+      image="/images/shared/hero/contact-railway-viaduct.webp?v=20261203"
     />
     <div class="sc-contact-page-content">
       <section class="sc-contact-selection" aria-labelledby="contact-selection-title">

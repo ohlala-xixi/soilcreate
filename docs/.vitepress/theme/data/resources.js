@@ -67,7 +67,7 @@ export const productDocuments = [inclinometerBrochure, inclinometerSelectionGuid
 
 export const protocolDocuments = [
   pdfResource({
-    href: '/specs/soilcreate-inclinometer-rs485-proprietary-protocol.pdf',
+    href: '/specs/soilcreate-inclinometer-rs485-proprietary-protocol.pdf?v=20261203',
     name: 'Inclinometer - RS-485 Proprietary Protocol',
     spanishName: 'Inclinómetros - Protocolo propietario RS-485',
     pages: 4,
@@ -78,7 +78,7 @@ export const protocolDocuments = [
     }
   }),
   pdfResource({
-    href: '/specs/soilcreate-inclinometer-modbus-rtu-protocol.pdf',
+    href: '/specs/soilcreate-inclinometer-modbus-rtu-protocol.pdf?v=20261203',
     name: 'Inclinometer - Modbus RTU Protocol',
     spanishName: 'Inclinómetros - Protocolo Modbus RTU',
     pages: 4,
@@ -125,7 +125,7 @@ export const youtubeVideos = {
   'how-to-videos': [
     {
       id: 'rdYCyIqKbcc',
-      image: '/images/products/smartwinch-inclinometer/smartwinch-inclinometer.webp',
+      image: '/images/products/smartwinch-inclinometer/smartwinch-inclinometer.webp?v=20261203',
       title: {
         en: 'SmartWinch Inclinometer',
         es: 'Inclinómetro SmartWinch'
