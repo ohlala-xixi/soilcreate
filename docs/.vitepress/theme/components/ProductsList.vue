@@ -4,6 +4,7 @@ import catalog from '../data/products.json'
 import { spanishCategories, spanishProductCards } from '../data/spanish.js'
 import { selectorRoute } from '../data/inclinometerSelection.js'
 import { inclinometerSelectionGuide } from '../data/inclinometerSpecifications.js'
+import { inclinometerBrochure, resourceRoute } from '../data/resources.js'
 import { openInquiry } from '../utils/inquiry.js'
 
 const props = defineProps({
@@ -31,6 +32,7 @@ const copy = computed(() => isSpanish.value
       expand: 'Expandir categoria',
       selector: 'Selección rápida de inclinómetro',
       manual: 'Descargar manual de seleccion',
+      downloadCenter: 'Centro de descargas',
       viewDetails: 'Ver detalles',
       quote: 'Cotizar',
       emptyTitle: 'No hay productos directos en esta categoría',
@@ -54,6 +56,7 @@ const copy = computed(() => isSpanish.value
       expand: 'Expand category',
       selector: 'Quick Inclinometer Selector',
       manual: 'Download Selection Manual',
+      downloadCenter: 'Download Center',
       viewDetails: 'View Details',
       quote: 'Quote',
       emptyTitle: 'No direct products in this category',
@@ -131,6 +134,10 @@ const toggleCategory = (categoryId) => {
           download
           type="application/pdf"
         >{{ guideLabel }}</a>
+      </div>
+      <div class="sc-product-resource-links">
+        <a :href="inclinometerBrochure.href" download type="application/pdf">{{ inclinometerBrochure[isSpanish ? 'es' : 'en'].download }}</a>
+        <a :href="resourceRoute(locale)">{{ copy.downloadCenter }} <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
@@ -264,5 +271,17 @@ const toggleCategory = (categoryId) => {
 .sc-product-hero-actions .sc-products-guide-download:hover,
 .sc-product-hero-actions .sc-products-guide-download:focus-visible {
   background: #ffffff30;
+}
+.sc-product-resource-links { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; margin-top: .65rem; }
+.sc-product-resource-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-height: 38px;
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 690;
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 </style>

@@ -215,6 +215,7 @@ const localizedHotProducts = computed(() => {
         <div class="sc-cat-img">
           <img
             :src="product.image"
+            :class="{ 'sc-sliding-product-image': product.subcategoryId === 'sliding-inclinometer' }"
             :alt="product.imageAlt || product.name"
             width="480"
             height="320"
@@ -263,6 +264,7 @@ const localizedHotProducts = computed(() => {
 </template>
 
 <style scoped>
+.sc-cat-img img.sc-sliding-product-image { object-fit: contain; }
 @media (min-width: 961px) {
   .sc-trust-bar--es {
     display: grid;

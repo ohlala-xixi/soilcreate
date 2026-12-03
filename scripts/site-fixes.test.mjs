@@ -123,3 +123,41 @@ test('the final English selection guide downloads from the catalog, selector and
   }
   assert.equal(readFileSync(new URL(`../docs/.vitepress/dist${href}`, import.meta.url)).subarray(0, 5).toString(), '%PDF-')
 })
+
+test('the resource center and existing product download areas offer the current brochure in both locales', () => {
+  const brochure = '/specs/soilcreate-inclinometer-product-brochure.pdf'
+  const guide = '/specs/soilcreate-inclinometer-specifications-selection-guide.pdf'
+  const manuals = {
+    'sliding-inclinometer': '/specs/soilcreate-sliding-inclinometer-scis-si-01-a-scis-si-01-b-user-manual.pdf',
+    'flexible-inclinometer': '/specs/soilcreate-flexible-inclinometer-scis-fi-02-user-manual.pdf'
+  }
+  const linkedIn = 'https://www.linkedin.com/company/109888328'
+  const photo = '/images/products/sliding-inclinometer/sliding-inclinometer-blue-reel.jpg'
+  const sitemap = readFileSync(new URL('../docs/.vitepress/dist/sitemap.xml', import.meta.url), 'utf8')
+  for (const prefix of ['', '/es']) {
+    const downloads = builtHtml(`${prefix}/downloads/`)
+    const media = builtHtml(`${prefix}/media/`)
+    for (const href of [brochure, guide, '/specs/monitoring-product-selection-manual.pdf', '/specs/ipi-fi-rs485-proprietary-protocol.pdf', '/specs/ipi-fi-modbus-protocol.pdf', ...Object.values(manuals)]) {
+      const anchor = [...downloads.matchAll(/<a\b[^>]*>/g)].find(([tag]) => tag.includes(`href="${href}"`))
+      assert.match(anchor?.[0] || '', /\bdownload\b/, href)
+    }
+    assert.ok(downloads.includes(`href="${prefix}/media/"`))
+    assert.ok(media.includes(`href="${prefix}/downloads/"`))
+    assert.ok(media.includes('https://www.youtube.com/watch?v=c9rvUU3LFIA'))
+    const banner = [...media.matchAll(/<a\b[^>]*>/g)].find(([tag]) => tag.includes('class="sc-linkedin-banner"'))
+    assert.ok(banner?.[0].includes(`href="${linkedIn}"`))
+    for (const [slug, href] of Object.entries(manuals)) {
+      const product = builtHtml(`${prefix}/products/deformation-monitoring/${slug}`)
+      assert.ok(product.includes(`href="${href}"`))
+      assert.ok(existsSync(new URL(`../docs/.vitepress/dist${href}`, import.meta.url)))
+    }
+    for (const route of [`${prefix}/downloads/`, `${prefix}/media/`]) assert.ok(sitemap.includes(`<loc>https://soilcreate.com${route}</loc>`), route)
+    for (const suffix of ['/products/', '/products/inclinometer-selector',
+      ...['sliding-inclinometer','flexible-inclinometer','in-place-inclinometer'].map(slug => `/products/deformation-monitoring/${slug}`)]) {
+      assert.ok(builtHtml(prefix+suffix).includes(`href="${brochure}"`), prefix+suffix)
+    }
+    assert.ok(builtHtml(`${prefix}/products/deformation-monitoring/sliding-inclinometer`).includes(`src="${photo}"`))
+  }
+  assert.ok(builtHtml('/products/deformation-monitoring/gnss-monitoring-system').includes(`href="${brochure}"`))
+  assert.ok(existsSync(new URL(`../docs/.vitepress/dist${brochure}`, import.meta.url)))
+})

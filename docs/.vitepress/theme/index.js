@@ -5,6 +5,7 @@ import Layout from './Layout.vue'
 import ProductCatalog from './components/ProductCatalog.vue'
 import ProductsList from './components/ProductsList.vue'
 import InclinometerSelector from './components/InclinometerSelector.vue'
+import ResourcesPage from './components/ResourcesPage.vue'
 import InquiryForm from './components/InquiryForm.vue'
 import ContactInquiryForm from './components/ContactInquiryForm.vue'
 import TrustSection from './components/TrustSection.vue'
@@ -31,6 +32,7 @@ export default {
     app.component('ProductCatalog', ProductCatalog)
     app.component('ProductsList', ProductsList)
     app.component('InclinometerSelector', InclinometerSelector)
+    app.component('ResourcesPage', ResourcesPage)
     app.component('InquiryForm', InquiryForm)
     app.component('ContactInquiryForm', ContactInquiryForm)
     app.component('TrustSection', TrustSection)

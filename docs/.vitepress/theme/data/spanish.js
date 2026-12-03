@@ -219,7 +219,7 @@ export const spanishProductPages = {
     h1: 'Portable Sliding Inclinometer para mediciones manuales en sondeos',
     model: 'SCIS-SI-01-A / SCIS-SI-01-B',
     category: 'Monitoreo de deformacion',
-    image: '/images/products/sliding-inclinometer/sliding-inclinometer-system.jpg',
+    image: '/images/products/sliding-inclinometer/sliding-inclinometer-blue-reel.jpg',
     imageAlt: 'Portable Sliding Inclinometer Bluetooth con sonda, cable y carrete',
     description:
       'Sistema portatil Bluetooth para levantamientos manuales A0/A180 en sondeos, perfiles de desplazamiento horizontal y verificacion de campo.',

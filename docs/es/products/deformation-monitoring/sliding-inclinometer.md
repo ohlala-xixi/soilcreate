@@ -6,7 +6,7 @@ schemaType: product
 model: SCIS-SI-01-A / SCIS-SI-01-B
 category: Deformation Monitoring
 subcategory: Sliding Inclinometer
-image: /images/products/sliding-inclinometer/sliding-inclinometer-system.jpg
+image: /images/products/sliding-inclinometer/sliding-inclinometer-blue-reel.jpg
 imageAlt: Portable Sliding Inclinometer Bluetooth con sonda, cable y carrete
 keywords:
   - Portable Sliding Inclinometer

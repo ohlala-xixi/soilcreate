@@ -880,6 +880,7 @@ const wave2aSpanishReplacements = [
 
 export const spanishProductPageHtml = {
   'sliding-inclinometer': applyReplacements(productPageHtml['sliding-inclinometer'], [
+    ['SCIS sliding inclinometer probe on its blue Bluetooth cable reel', 'Sonda del inclinómetro deslizante SCIS sobre su carrete Bluetooth azul'],
     ["0.005 mm/m</div><div class=\"name\">Class A Resolution","0,005 mm/m</div><div class=\"name\">Resolución de Clase A"],
     ["Class A System Accuracy / 30 m","Exactitud del sistema en 30 m · Clase A"],
     ["80 h</div><div class=\"name\">Class A Battery Life · Up to","80 h</div><div class=\"name\">Autonomía de Clase A · Hasta"],

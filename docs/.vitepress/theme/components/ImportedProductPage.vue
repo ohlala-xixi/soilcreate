@@ -5,6 +5,7 @@ import TechnologyStack from './TechnologyStack.vue'
 import catalog from '../data/products.json'
 import { importedProducts } from '../data/importedProducts.js'
 import { productPageHtml } from '../data/productPageHtml.js'
+import { inclinometerBrochure, resourceRoute, userManuals } from '../data/resources.js'
 import { inclinometerSelectionGuide, renderInclinometerSpecifications, specificationTableMarker } from '../data/inclinometerSpecifications.js'
 import { spanishCaseCards, spanishProductCards, spanishProductPages } from '../data/spanish.js'
 import { getSpanishRoute } from '../data/languageRoutes.js'
@@ -70,6 +71,7 @@ const localizedHref = (href) => {
 const copy = computed(() => isSpanish.value
   ? {
       downloads: 'Descargas y recursos',
+      downloadCenter: 'Ver centro de descargas',
       defaultMeta: 'PDF | Archivo tecnico',
       relatedProducts: 'Productos relacionados',
       relatedCases: 'Aplicaciones y casos de estudio',
@@ -78,6 +80,7 @@ const copy = computed(() => isSpanish.value
     }
   : {
       downloads: 'Downloads & Resources',
+      downloadCenter: 'View Download Center',
       defaultMeta: 'PDF | Technical file',
       relatedProducts: 'Related Products',
       relatedCases: 'Applications & Case Studies',
@@ -263,19 +266,34 @@ const downloads = computed(() => {
   const localizedDownloads = isSpanish.value && spanishItem.value?.downloads?.length
     ? spanishItem.value.downloads.map(({ label, href }) => ({ name: label, meta: copy.value.defaultMeta, link: href }))
     : item.value?.downloads || []
+  const language = isSpanish.value ? 'es' : 'en'
+  const brochure = {
+    name: inclinometerBrochure[language].title,
+    meta: inclinometerBrochure[language].details,
+    link: inclinometerBrochure.href
+  }
+  const manual = userManuals[props.product]
+  const manuals = manual ? [{
+    name: manual[language].title,
+    meta: manual[language].details,
+    link: manual.href,
+    filename: manual.filename
+  }] : []
   if (productPageHtml[props.product]?.includes(specificationTableMarker)) {
-    const guide = isSpanish.value ? inclinometerSelectionGuide.es : inclinometerSelectionGuide.en
+    const guide = inclinometerSelectionGuide[language]
     return [
       { name: guide.title, meta: guide.details, link: inclinometerSelectionGuide.href },
+      brochure,
+      ...manuals,
       ...localizedDownloads.filter(({ link }) => link.startsWith('/specs/ipi-fi-'))
     ]
   }
-  if (localizedDownloads.length) return localizedDownloads
-  return [{
+  const productDownloads = localizedDownloads.length ? localizedDownloads : [{
     name: `${item.value.title} Product Information`,
     meta: 'PDF | Selection manual',
     link: '/specs/monitoring-product-selection-manual.pdf'
   }]
+  return [...productDownloads, brochure, ...manuals]
 })
 
 const relatedProducts = computed(() =>
@@ -354,7 +372,7 @@ const localizedRelatedSolutions = computed(() =>
             :key="download.link"
             :href="download.link"
             class="sc-download-card"
-            download
+            :download="download.filename || ''"
           >
             <span class="sc-download-icon">📄</span>
             <div>
@@ -363,6 +381,7 @@ const localizedRelatedSolutions = computed(() =>
             </div>
           </a>
         </div>
+        <a class="sc-download-center-link" :href="resourceRoute(locale)">{{ copy.downloadCenter }} <span aria-hidden="true">→</span></a>
       </section>
 
       <section v-if="relatedProducts.length" class="sc-section">
@@ -416,3 +435,14 @@ const localizedRelatedSolutions = computed(() =>
     </div>
   </div>
 </template>
+
+<style scoped>
+.sc-download-center-link {
+  display: inline-block;
+  margin-top: .9rem;
+  color: #a64225;
+  font-weight: 720;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+</style>

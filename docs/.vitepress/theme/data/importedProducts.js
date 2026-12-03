@@ -6,7 +6,7 @@ export const importedProducts = {
     category: 'Deformation Monitoring',
     subcategory: 'Sliding Inclinometer',
     model: 'SCIS-SI-01-A / SCIS-SI-01-B',
-    image: '/images/products/sliding-inclinometer/sliding-inclinometer-system.jpg',
+    image: '/images/products/sliding-inclinometer/sliding-inclinometer-blue-reel.jpg',
     imageAlt: 'Bluetooth sliding inclinometer system with probe, control cable and cable reel',
     lead: 'A smart, Bluetooth-enabled portable deep-displacement monitoring system. One operator surveys a 30 m borehole in about 5 minutes with international-grade accuracy in a compact field package.',
     overviewHeading: 'Measure deep horizontal displacement, distributed by depth',

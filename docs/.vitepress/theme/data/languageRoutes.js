@@ -3,6 +3,8 @@ export const englishToSpanishRoutes = [
   ['/about', '/es/about'],
   ['/products/', '/es/products/'],
   ['/products/inclinometer-selector', '/es/products/inclinometer-selector'],
+  ['/downloads/', '/es/downloads/'],
+  ['/media/', '/es/media/'],
   ['/cases', '/es/cases'],
   ['/cases/deep-foundation-pit', '/es/cases/deep-foundation-pit'],
   ['/cases/rail-transit', '/es/cases/rail-transit'],

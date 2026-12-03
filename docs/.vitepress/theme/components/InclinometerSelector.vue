@@ -3,6 +3,7 @@ import { computed, nextTick, ref } from 'vue'
 import { choices, models, productRoute, selectionGroups, selectInclinometer, verticalGeometries } from '../data/inclinometerSelection.js'
 import { selectionCopy } from '../data/inclinometerSelectionCopy.js'
 import { inclinometerResolution, inclinometerSelectionGuide } from '../data/inclinometerSpecifications.js'
+import { inclinometerBrochure } from '../data/resources.js'
 import ContactInquiryForm from './ContactInquiryForm.vue'
 import LocalizedArrivalDate from './LocalizedArrivalDate.vue'
 
@@ -15,7 +16,7 @@ const showVerticalDepth = computed(() => verticalGeometries.includes(answers.val
 const formattedResolution = computed(() => new Intl.NumberFormat(props.locale === 'es' ? 'es' : 'en', { maximumFractionDigits: 3 }))
 const formatResolution = value => `${formattedResolution.value.format(value)} mm/m`
 const instrumentImages = {
-  sliding: '/images/products/sliding-inclinometer/sliding-inclinometer-system.jpg',
+  sliding: '/images/products/sliding-inclinometer/sliding-inclinometer-blue-reel.jpg',
   ipi: '/images/products/in-place-inclinometer/in-place-inclinometer-ipi-product.jpg',
   flexible: '/images/products/flexible-inclinometer/flexible-inclinometer.jpg'
 }
@@ -95,9 +96,10 @@ async function reset() {
     <header class="selector-header">
       <h1 id="selector-title">{{ copy.title }}</h1>
       <p>{{ copy.intro }}</p>
-      <a class="selector-guide-download" :href="inclinometerSelectionGuide.href" download type="application/pdf">
-        {{ guide.download }}
-      </a>
+      <div class="selector-downloads">
+        <a class="selector-guide-download" :href="inclinometerSelectionGuide.href" download type="application/pdf">{{ guide.download }}</a>
+        <a class="selector-guide-download" :href="inclinometerBrochure.href" download type="application/pdf">{{ inclinometerBrochure[locale].download }}</a>
+      </div>
     </header>
 
     <form class="selector-controls" aria-labelledby="selector-title" @submit.prevent>
@@ -274,9 +276,9 @@ async function reset() {
   text-wrap: balance;
 }
 .selector-header p { margin-top: .48rem; color: var(--selector-muted); font-size: clamp(.95rem, 1.45vw, 1.07rem); }
+.selector-downloads { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; margin-top: .55rem; }
 .selector-guide-download {
   display: inline-block;
-  margin-top: .65rem;
   color: var(--selector-accent);
   font-size: .91rem;
   font-weight: 700;

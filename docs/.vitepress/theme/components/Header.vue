@@ -5,6 +5,7 @@ import { openInquiry } from '../utils/inquiry.js'
 import { contactEmail, whatsappLink, whatsappNumber } from '../data/site.js'
 import { trackEvent } from '../utils/tracking.js'
 import { getEnglishRoute, getSpanishRoute } from '../data/languageRoutes.js'
+import { resourceRoute } from '../data/resources.js'
 
 const route = useRoute()
 const isSpanish = computed(() => route.path === '/es/' || route.path.startsWith('/es/'))
@@ -34,6 +35,7 @@ const navItems = computed(() => isSpanish.value
       { label: 'Productos', href: '/es/products/', match: '/es/products/' },
       { label: 'Casos', href: '/es/cases', match: '/es/cases' },
       { label: 'Soluciones', href: '/es/solutions/', match: '/es/solutions/' },
+      { label: 'Recursos', href: resourceRoute('es'), resources: true },
       { label: 'Contacto', href: '/es/contact', match: '/es/contact' }
     ]
   : [
@@ -42,6 +44,7 @@ const navItems = computed(() => isSpanish.value
       { label: 'Products', href: '/products/', match: '/products/' },
       { label: 'Cases', href: '/cases', match: '/cases' },
       { label: 'Solutions', href: '/solutions/', match: '/solutions/' },
+      { label: 'Resources', href: resourceRoute('en'), resources: true },
       { label: 'Contact', href: '/contact', match: '/contact' }
     ])
 
@@ -58,6 +61,7 @@ const spanishHref = computed(() => {
 const logoHref = computed(() => isSpanish.value ? '/es/' : '/')
 
 const isActive = (item) => {
+  if (item.resources) return [item.href, resourceRoute(isSpanish.value ? 'es' : 'en', 'media')].includes(route.path)
   if (item.match === '/') return route.path === '/'
   if (item.match === '/es/') return route.path === '/es/'
   if (item.match === '/cases') return route.path === '/cases' || route.path.startsWith('/cases/')
@@ -90,7 +94,7 @@ const isActive = (item) => {
         :key="item.href"
         :href="item.href"
         :class="{ active: isActive(item) }"
-        :aria-current="isActive(item) ? 'page' : undefined"
+        :aria-current="isActive(item) ? (item.resources && item.href !== route.path ? 'location' : 'page') : undefined"
         @click="menuOpen = false"
       >
         {{ item.label }}
@@ -127,7 +131,7 @@ const isActive = (item) => {
 
 @media (min-width: 961px) and (max-width: 1200px) {
   .sc-header { gap: 1.1rem; padding-inline: 3.5%; }
-  .sc-nav { gap: clamp(.8rem, 1.7vw, 1.5rem); }
+  .sc-nav { gap: clamp(.6rem, 1.2vw, 1.35rem); }
   .sc-header .sc-btn-quote { padding-inline: 1rem; }
 }
 
@@ -186,7 +190,7 @@ const isActive = (item) => {
   }
   .sc-nav--open { display: grid; }
   .sc-nav > a, .sc-nav > a:is(.active, :hover) { min-height: 44px; height: auto; padding-inline: .55rem; border: 0; }
-  .sc-nav > a[aria-current='page'] { background: var(--sc-gray-light); border-radius: 5px; }
+  .sc-nav > a.active { background: var(--sc-gray-light); border-radius: 5px; }
   .sc-nav .sc-language-switch { justify-self: start; margin-top: .45rem; }
   .sc-nav .sc-desktop-quote { display: none; }
 }

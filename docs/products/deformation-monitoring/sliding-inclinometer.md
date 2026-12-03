@@ -6,7 +6,7 @@ description: "Compare SCIS-SI-01-A and SCIS-SI-01-B Bluetooth sliding inclinomet
 category: "Deformation Monitoring"
 subcategory: "Portable Sliding Inclinometer"
 model: "SCIS-SI-01-A / SCIS-SI-01-B"
-image: "/images/products/sliding-inclinometer/sliding-inclinometer-system.jpg"
+image: "/images/products/sliding-inclinometer/sliding-inclinometer-blue-reel.jpg"
 imageAlt: "Portable Bluetooth sliding inclinometer probe and cable reel for manual borehole surveys"
 specs:
   - label: "Product type"

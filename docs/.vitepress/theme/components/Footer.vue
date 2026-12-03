@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { useRoute } from 'vitepress'
 import { contactEmail, formspreeEndpoint, whatsappNumber } from '../data/site.js'
 import { trackEvent } from '../utils/tracking.js'
+import { mediaChannels, resourceRoute } from '../data/resources.js'
 
 const route = useRoute()
 const subscriberEmail = ref('')
@@ -10,6 +11,7 @@ const subscribing = ref(false)
 const subscribeStatus = ref('')
 const subscribeStatusType = ref('success')
 const isSpanish = computed(() => route.path === '/es/' || route.path.startsWith('/es/'))
+const locale = computed(() => isSpanish.value ? 'es' : 'en')
 const copy = computed(() => isSpanish.value
   ? {
       desc: 'Instrumentos de monitoreo geotécnico de precisión y soporte de telemetría para proyectos de ingeniería exigentes.',
@@ -20,6 +22,8 @@ const copy = computed(() => isSpanish.value
       solutions: 'Soluciones',
       quote: 'Solicitar cotización',
       media: 'Medios',
+      downloads: 'Centro de descargas',
+      videos: 'Videos y medios',
       stayUpdated: 'Manténgase al día',
       newsletterNote: 'Ideas de ingeniería, cada mes',
       emailPlaceholder: 'Correo empresarial',
@@ -52,6 +56,8 @@ const copy = computed(() => isSpanish.value
       solutions: 'Solutions',
       quote: 'Request a Quote',
       media: 'Media',
+      downloads: 'Download Center',
+      videos: 'Videos & Media',
       stayUpdated: 'Stay Updated',
       newsletterNote: 'Engineering insights, delivered monthly',
       emailPlaceholder: 'Your Business Email',
@@ -134,6 +140,7 @@ const submitSubscribe = async () => {
           <li><a :href="copy.hrefs.products">{{ copy.products }}</a></li>
           <li><a :href="copy.hrefs.cases">{{ copy.cases }}</a></li>
           <li><a :href="copy.hrefs.solutions">{{ copy.solutions }}</a></li>
+          <li><a :href="resourceRoute(locale)">{{ copy.downloads }}</a></li>
           <li><a :href="copy.hrefs.quote">{{ copy.quote }}</a></li>
         </ul>
       </div>
@@ -141,8 +148,9 @@ const submitSubscribe = async () => {
       <div class="sc-footer-col">
         <h4>{{ copy.media }}</h4>
         <ul>
-          <li><a href="https://www.youtube.com/channel/UC80anTRbKJSR3-jUU0fbX9g" class="sc-media-link" target="_blank" rel="noopener noreferrer">▶ YouTube</a></li>
-          <li><a href="https://www.linkedin.com/company/soilcreate-geotechnical/" class="sc-media-link" target="_blank" rel="noopener noreferrer">in LinkedIn</a></li>
+          <li><a :href="resourceRoute(locale, 'media')">{{ copy.videos }}</a></li>
+          <li><a :href="mediaChannels.youtube" class="sc-media-link" target="_blank" rel="noopener noreferrer">▶ YouTube</a></li>
+          <li><a :href="mediaChannels.linkedIn" class="sc-media-link" target="_blank" rel="noopener noreferrer">in LinkedIn</a></li>
         </ul>
       </div>
 

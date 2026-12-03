@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vitepress'
 import { selectorRoute } from '../data/inclinometerSelection.js'
 import { inclinometerSelectionGuide } from '../data/inclinometerSpecifications.js'
+import { inclinometerBrochure } from '../data/resources.js'
 import { openInquiry } from '../utils/inquiry.js'
 
 const route = useRoute()
@@ -148,6 +149,14 @@ onUnmounted(() => {
         >
           {{ inclinometerSelectionGuide[locale].download }}
         </a>
+        <a
+          class="sc-selection-assistant__download"
+          :href="inclinometerBrochure.href"
+          download
+          type="application/pdf"
+        >
+          {{ inclinometerBrochure[locale].download }}
+        </a>
       </aside>
     </div>
   </Transition>
@@ -271,6 +280,7 @@ onUnmounted(() => {
   text-decoration: underline;
   text-underline-offset: .17em;
 }
+.sc-selection-assistant__download + .sc-selection-assistant__download { margin-top: 0; }
 .sc-selection-assistant__download:hover { color: #86321c; }
 
 .sc-selection-assistant :is(a, button):focus-visible {
