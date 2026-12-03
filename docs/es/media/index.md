@@ -2,7 +2,7 @@
 layout: page
 lang: es-ES
 title: "Videos y medios"
-description: "Vea los videos de SoilCreate y encuentre el canal oficial de YouTube y las novedades en LinkedIn."
+description: "Encuentre videos de uso, presentaciones de SoilCreate y sus productos, y las páginas oficiales en YouTube y LinkedIn."
 ---
 
 <ResourcesPage locale="es" page="media" />

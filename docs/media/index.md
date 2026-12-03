@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Videos & Media"
-description: "Watch SoilCreate videos and find the official SoilCreate YouTube channel and LinkedIn updates."
+description: "Find equipment how-to videos, company and product introductions, and SoilCreate’s official YouTube and LinkedIn pages."
 ---
 
 <ResourcesPage page="media" />

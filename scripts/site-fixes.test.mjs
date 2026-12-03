@@ -143,7 +143,11 @@ test('the resource center and existing product download areas offer the current 
     }
     assert.ok(downloads.includes(`href="${prefix}/media/"`))
     assert.ok(media.includes(`href="${prefix}/downloads/"`))
-    assert.ok(media.includes('https://www.youtube.com/watch?v=c9rvUU3LFIA'))
+    assert.ok(media.includes('https://www.youtube.com/channel/UC80anTRbKJSR3-jUU0fbX9g/videos'))
+    assert.ok(media.includes('id="how-to-videos"'))
+    assert.ok(media.includes('id="company-product-videos"'))
+    assert.ok(media.includes(`href="${prefix}/downloads/#user-manuals"`))
+    assert.ok(!media.includes('c9rvUU3LFIA'))
     const banner = [...media.matchAll(/<a\b[^>]*>/g)].find(([tag]) => tag.includes('class="sc-linkedin-banner"'))
     assert.ok(banner?.[0].includes(`href="${linkedIn}"`))
     for (const [slug, href] of Object.entries(manuals)) {

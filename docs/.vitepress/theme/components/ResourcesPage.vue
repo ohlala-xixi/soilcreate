@@ -11,7 +11,7 @@ const copy = computed(() => props.locale === 'es' ? {
   downloads: 'Centro de descargas',
   media: 'Videos y medios',
   downloadsIntro: 'Folletos, guías de selección, manuales de usuario y protocolos de SoilCreate.',
-  mediaIntro: 'Vea los videos de SoilCreate y encuentre nuestras novedades de ingeniería.',
+  mediaIntro: 'Videos de uso de los equipos y presentaciones de SoilCreate y sus productos.',
   productDocuments: 'Folletos y guías',
   userManuals: 'Manuales de usuario',
   protocols: 'Protocolos de comunicación',
@@ -21,12 +21,17 @@ const copy = computed(() => props.locale === 'es' ? {
   channel: 'Ver canal de YouTube',
   linkedInTitle: 'SoilCreate en LinkedIn',
   linkedInAction: 'Visitar página',
+  howToVideos: 'Videos de uso',
+  companyVideos: 'Presentaciones de la empresa y los productos',
+  noVideos: 'Aún no hay videos en esta sección.',
+  viewManuals: 'Consultar manuales de usuario',
+  viewProducts: 'Explorar productos',
   navigation: 'Recursos de SoilCreate'
 } : {
   downloads: 'Download Center',
   media: 'Videos & Media',
   downloadsIntro: 'Brochures, selection guides, user manuals and protocols for SoilCreate instruments.',
-  mediaIntro: 'Watch SoilCreate videos and follow our engineering updates.',
+  mediaIntro: 'Equipment how-to videos and introductions to SoilCreate and its products.',
   productDocuments: 'Brochures & guides',
   userManuals: 'User manuals',
   protocols: 'Communication protocols',
@@ -36,6 +41,11 @@ const copy = computed(() => props.locale === 'es' ? {
   channel: 'View YouTube channel',
   linkedInTitle: 'SoilCreate on LinkedIn',
   linkedInAction: 'Visit company page',
+  howToVideos: 'How-to Videos',
+  companyVideos: 'Company & Product Videos',
+  noVideos: 'No videos are available in this section yet.',
+  viewManuals: 'Browse user manuals',
+  viewProducts: 'Explore products',
   navigation: 'SoilCreate resources'
 })
 
@@ -43,6 +53,20 @@ const resources = computed(() => [
   { id: 'product-documents', title: copy.value.productDocuments, files: productDocuments },
   { id: 'user-manuals', title: copy.value.userManuals, files: Object.values(userManuals) },
   { id: 'communication-protocols', title: copy.value.protocols, files: protocolDocuments }
+])
+const videoSections = computed(() => [
+  {
+    id: 'how-to-videos',
+    title: copy.value.howToVideos,
+    linkLabel: copy.value.viewManuals,
+    href: resourceRoute(props.locale) + '#user-manuals'
+  },
+  {
+    id: 'company-product-videos',
+    title: copy.value.companyVideos,
+    linkLabel: copy.value.viewProducts,
+    href: props.locale === 'es' ? '/es/products/' : '/products/'
+  }
 ])
 const activeVideo = ref(null)
 async function playVideo(id, event) {
@@ -91,26 +115,33 @@ async function playVideo(id, event) {
         <span class="sc-linkedin-title">{{ copy.linkedInTitle }}</span>
         <span class="sc-linkedin-action">{{ copy.linkedInAction }} <span aria-hidden="true">↗</span></span>
       </a>
-      <article v-for="video in youtubeVideos" :key="video.id" class="sc-media-feature">
-        <div class="sc-media-player">
-          <iframe
-            v-if="activeVideo === video.id"
-            :src="'https://www.youtube-nocookie.com/embed/' + video.id + '?autoplay=1'"
-            :title="video.title"
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
-          <button v-else type="button" :aria-label="copy.play + ' · ' + video.title" @click="playVideo(video.id, $event)">
-            <img :src="video.thumbnail" alt="" width="480" height="360" decoding="async">
-            <span aria-hidden="true">▶</span>
-          </button>
+      <section v-for="section in videoSections" :key="section.id" class="sc-video-section" :aria-labelledby="section.id">
+        <h2 :id="section.id">{{ section.title }}</h2>
+        <article v-for="video in youtubeVideos[section.id]" :key="video.id" class="sc-media-feature">
+          <div class="sc-media-player">
+            <iframe
+              v-if="activeVideo === video.id"
+              :src="'https://www.youtube-nocookie.com/embed/' + video.id + '?autoplay=1'"
+              :title="video.title"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+            <button v-else type="button" :aria-label="copy.play + ' · ' + video.title" @click="playVideo(video.id, $event)">
+              <img :src="'https://i.ytimg.com/vi/' + video.id + '/hqdefault.jpg'" alt="" width="480" height="360" decoding="async" loading="lazy">
+              <span aria-hidden="true">▶</span>
+            </button>
+          </div>
+          <div class="sc-media-feature-copy">
+            <h3>{{ video.title }}</h3>
+            <a :href="'https://www.youtube.com/watch?v=' + video.id" target="_blank" rel="noopener noreferrer">{{ copy.watch }} <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <div v-if="!youtubeVideos[section.id].length" class="sc-video-empty">
+          <p>{{ copy.noVideos }}</p>
+          <a :href="section.href">{{ section.linkLabel }} <span aria-hidden="true">→</span></a>
         </div>
-        <div class="sc-media-feature-copy">
-          <h2>{{ video.title }}</h2>
-          <a :href="'https://www.youtube.com/watch?v=' + video.id" target="_blank" rel="noopener noreferrer">{{ copy.watch }} <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
+      </section>
       <aside class="sc-media-channels">
         <a :href="mediaChannels.youtube" target="_blank" rel="noopener noreferrer">{{ copy.channel }} <span aria-hidden="true">↗</span></a>
       </aside>
@@ -188,7 +219,7 @@ async function playVideo(id, event) {
 .sc-document-link:hover .sc-document-action { text-decoration: underline; text-underline-offset: .19em; }
 .sc-resources :is(a, button):focus-visible { outline: 2px solid var(--resource-accent); outline-offset: 3px; }
 
-.sc-media-library { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.sc-media-library { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .sc-resources .sc-linkedin-banner {
   grid-column: 1 / -1;
   display: grid;
@@ -219,7 +250,12 @@ async function playVideo(id, event) {
 .sc-linkedin-action { color: #c5e4fc; font-size: .9rem; font-weight: 700; }
 .sc-linkedin-action span { margin-left: .2rem; white-space: nowrap; }
 .sc-linkedin-banner:hover .sc-linkedin-action { text-decoration: underline; text-underline-offset: .19em; }
-.sc-media-feature, .sc-media-channels { border: 1px solid var(--resource-line); border-radius: 8px; }
+.sc-video-section, .sc-media-feature { border: 1px solid var(--resource-line); border-radius: 8px; }
+.sc-video-section { padding: clamp(1rem, 2.4vw, 1.55rem); }
+.sc-video-section h2, #user-manuals { scroll-margin-top: 9rem; }
+.sc-media-feature, .sc-video-empty { margin-top: .85rem; }
+.sc-video-empty p { color: var(--resource-muted); margin: 0 0 .45rem; }
+.sc-media-feature-copy h3 { font-size: 1.08rem; font-weight: 740; margin: 0; }
 .sc-media-player { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 7px 7px 0 0; background: #1b252b; }
 .sc-media-player :is(button, iframe) { width: 100%; height: 100%; border: 0; display: block; }
 .sc-media-player button { padding: 0; position: relative; cursor: pointer; }
@@ -240,11 +276,12 @@ async function playVideo(id, event) {
   color: #fff;
 }
 .sc-media-player button:hover span { background: var(--resource-accent); }
-.sc-media-channels, .sc-media-feature-copy { padding: 1.2rem; }
-.sc-media-channels { background: var(--resource-surface); }
-.sc-media-feature-copy a, .sc-media-channels a { color: var(--resource-accent); font-size: .9rem; font-weight: 740; }
+.sc-media-feature-copy { padding: 1.2rem; }
+.sc-media-channels { grid-column: 1 / -1; }
+.sc-media-feature-copy a, .sc-media-channels a, .sc-video-empty a { color: var(--resource-accent); font-size: .9rem; font-weight: 740; }
 .sc-media-feature-copy a { display: inline-block; margin-top: .85rem; }
-.sc-media-feature-copy a:hover, .sc-media-channels a:hover { text-decoration: underline; text-underline-offset: .19em; }
+.sc-media-library a:hover { text-decoration: underline; text-underline-offset: .19em; }
+.sc-media-library .sc-linkedin-banner:hover { text-decoration: none; }
 
 @media (max-width: 650px) {
   .sc-media-library { grid-template-columns: minmax(0, 1fr); }

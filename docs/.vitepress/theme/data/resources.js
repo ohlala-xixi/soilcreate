@@ -95,10 +95,8 @@ export const mediaChannels = {
   linkedIn: 'https://www.linkedin.com/company/109888328'
 }
 
-export const youtubeVideos = [
-  {
-    id: 'c9rvUU3LFIA',
-    title: 'From Signal Relays to Human Airlifts: How Heavy-Duty Drones Are Disrupting Emergency Rescue',
-    thumbnail: 'https://i.ytimg.com/vi/c9rvUU3LFIA/hqdefault.jpg'
-  }
-]
+// Only list official videos that match the section. Keep other uploads on YouTube.
+export const youtubeVideos = {
+  'how-to-videos': [],
+  'company-product-videos': []
+}
