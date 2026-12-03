@@ -3,8 +3,7 @@ import { computed, ref } from 'vue'
 import catalog from '../data/products.json'
 import { spanishCategories, spanishProductCards } from '../data/spanish.js'
 import { selectorRoute } from '../data/inclinometerSelection.js'
-import { inclinometerSelectionGuide } from '../data/inclinometerSpecifications.js'
-import { inclinometerBrochure, resourceRoute } from '../data/resources.js'
+import { resourceRoute } from '../data/resources.js'
 import { openInquiry } from '../utils/inquiry.js'
 
 const props = defineProps({
@@ -15,7 +14,6 @@ const props = defineProps({
 })
 
 const isSpanish = computed(() => props.locale === 'es')
-const guideLabel = computed(() => (isSpanish.value ? inclinometerSelectionGuide.es : inclinometerSelectionGuide.en).download)
 const categories = computed(() => isSpanish.value ? spanishCategories : catalog.categories)
 const products = computed(() => isSpanish.value ? spanishProductCards : catalog.products)
 const activeFilter = ref('all')
@@ -24,15 +22,15 @@ const openCategoryIds = ref(new Set(catalog.categories.map((category) => categor
 const copy = computed(() => isSpanish.value
   ? {
       title: 'Productos',
-      intro: 'Cinco categorias, una cadena completa de monitoreo: desde deformacion, asentamiento, esfuerzo y sensores ambientales hasta adquisicion de datos e integracion con plataforma.',
+      intro: 'Instrumentos de monitoreo geotécnico, adquisición de datos y software.',
       sidebar: 'Categorias de productos',
       sidebarAria: 'Categorias de productos',
       all: 'Todos los productos',
       collapse: 'Contraer categoria',
       expand: 'Expandir categoria',
-      selector: 'Selección rápida de inclinómetro',
-      manual: 'Descargar manual de seleccion',
+      selector: 'Selector de inclinómetros',
       downloadCenter: 'Centro de descargas',
+      newTab: 'se abre en otra pestaña',
       viewDetails: 'Ver detalles',
       quote: 'Cotizar',
       emptyTitle: 'No hay productos directos en esta categoría',
@@ -48,15 +46,15 @@ const copy = computed(() => isSpanish.value
     }
   : {
       title: 'Products',
-      intro: 'Five categories, one complete monitoring chain from deformation, settlement, stress and environment sensing to data acquisition and software platform integration.',
+      intro: 'Geotechnical monitoring instruments, data acquisition, and software.',
       sidebar: 'Product Categories',
       sidebarAria: 'Product categories',
       all: 'All Products',
       collapse: 'Collapse category',
       expand: 'Expand category',
-      selector: 'Quick Inclinometer Selector',
-      manual: 'Download Selection Manual',
+      selector: 'Inclinometer Selector',
       downloadCenter: 'Download Center',
+      newTab: 'opens in a new tab',
       viewDetails: 'View Details',
       quote: 'Quote',
       emptyTitle: 'No direct products in this category',
@@ -123,21 +121,12 @@ const toggleCategory = (categoryId) => {
       <div class="sc-product-hero-actions">
         <a :href="selectorRoute(locale)" class="sc-products-manual-download sc-product-selector-entry">{{ copy.selector }} <span aria-hidden="true">→</span></a>
         <a
-          href="/specs/monitoring-product-selection-manual.pdf"
-          class="sc-products-manual-download"
-          download
-          type="application/pdf"
-        >{{ copy.manual }}</a>
-        <a
-          :href="inclinometerSelectionGuide.href"
-          class="sc-products-manual-download sc-products-guide-download"
-          download
-          type="application/pdf"
-        >{{ guideLabel }}</a>
-      </div>
-      <div class="sc-product-resource-links">
-        <a :href="inclinometerBrochure.href" download type="application/pdf">{{ inclinometerBrochure[isSpanish ? 'es' : 'en'].download }}</a>
-        <a :href="resourceRoute(locale)">{{ copy.downloadCenter }} <span aria-hidden="true">→</span></a>
+          :href="resourceRoute(locale)"
+          class="sc-products-manual-download sc-products-resource-entry"
+          target="_blank"
+          rel="noopener"
+          :aria-label="`${copy.downloadCenter} (${copy.newTab})`"
+        >{{ copy.downloadCenter }} <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </div>
@@ -248,9 +237,11 @@ const toggleCategory = (categoryId) => {
   gap: .65rem;
   margin-top: 1.3rem;
 }
-.sc-product-hero-actions .sc-products-manual-download { margin-top: 0; }
-.sc-product-selector-entry {
+.sc-product-hero-actions .sc-products-manual-download {
   gap: .5em;
+  margin-top: 0;
+}
+.sc-product-selector-entry {
   background: #fff;
   color: #28383e;
   border: 1px solid #fff;
@@ -260,28 +251,14 @@ const toggleCategory = (categoryId) => {
   background: #eaf0ee;
   color: #24383c;
 }
-.sc-product-hero-actions .sc-products-guide-download {
-  box-sizing: border-box;
-  max-width: 100%;
-  border: 1px solid #ffffffaa;
-  background: #ffffff15;
+.sc-product-hero-actions .sc-products-resource-entry {
+  border: 1px solid #a64225;
+  background: #a64225;
   color: #fff;
-  text-align: center;
 }
-.sc-product-hero-actions .sc-products-guide-download:hover,
-.sc-product-hero-actions .sc-products-guide-download:focus-visible {
-  background: #ffffff30;
-}
-.sc-product-resource-links { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; margin-top: .65rem; }
-.sc-product-resource-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: .35em;
-  min-height: 38px;
+.sc-product-hero-actions .sc-products-resource-entry:hover,
+.sc-product-hero-actions .sc-products-resource-entry:focus-visible {
+  background: #88351d;
   color: #fff;
-  font-size: .9rem;
-  font-weight: 690;
-  text-decoration: underline;
-  text-underline-offset: .2em;
 }
 </style>

@@ -18,7 +18,16 @@ test('English and Spanish flexible product names and models agree; IPI model rem
  }
 });
 test('new protocol download names retain original bytes, with legacy aliases still available',()=>{
- for(const suffix of ['modbus-protocol','rs485-proprietary-protocol'])assert.deepEqual(readFileSync(new URL(`specs/ipi-fi-${suffix}.pdf`,root)),readFileSync(new URL(`specs/ipi-saa-${suffix}.pdf`,root)));
+ const protocols = [
+  ['modbus-rtu-protocol','modbus-protocol'],
+  ['rs485-proprietary-protocol','rs485-proprietary-protocol']
+ ];
+ for(const [name, suffix] of protocols) {
+  const published = readFileSync(new URL(`specs/soilcreate-inclinometer-${name}.pdf`,root));
+  for(const alias of ['ipi-fi','ipi-saa']) {
+   assert.deepEqual(published, readFileSync(new URL(`specs/${alias}-${suffix}.pdf`,root)));
+  }
+ }
 });
 test('public structured data names, descriptions and model identifiers use the revised naming',()=>{
  function check(value,file){

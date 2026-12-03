@@ -2,8 +2,8 @@
 import { computed, nextTick, ref } from 'vue'
 import { choices, models, productRoute, selectionGroups, selectInclinometer, verticalGeometries } from '../data/inclinometerSelection.js'
 import { selectionCopy } from '../data/inclinometerSelectionCopy.js'
-import { inclinometerResolution, inclinometerSelectionGuide } from '../data/inclinometerSpecifications.js'
-import { inclinometerBrochure } from '../data/resources.js'
+import { inclinometerResolution } from '../data/inclinometerSpecifications.js'
+import { inclinometerBrochure, inclinometerSelectionGuide } from '../data/resources.js'
 import ContactInquiryForm from './ContactInquiryForm.vue'
 import LocalizedArrivalDate from './LocalizedArrivalDate.vue'
 
@@ -97,8 +97,8 @@ async function reset() {
       <h1 id="selector-title">{{ copy.title }}</h1>
       <p>{{ copy.intro }}</p>
       <div class="selector-downloads">
-        <a class="selector-guide-download" :href="inclinometerSelectionGuide.href" download type="application/pdf">{{ guide.download }}</a>
-        <a class="selector-guide-download" :href="inclinometerBrochure.href" download type="application/pdf">{{ inclinometerBrochure[locale].download }}</a>
+        <a class="selector-guide-download" :href="inclinometerSelectionGuide.href" :download="inclinometerSelectionGuide.filename" type="application/pdf">{{ guide.download }}</a>
+        <a class="selector-guide-download" :href="inclinometerBrochure.href" :download="inclinometerBrochure.filename" type="application/pdf">{{ inclinometerBrochure[locale].download }}</a>
       </div>
     </header>
 

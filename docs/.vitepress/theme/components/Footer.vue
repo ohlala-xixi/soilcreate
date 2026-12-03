@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { useRoute } from 'vitepress'
 import { contactEmail, formspreeEndpoint, whatsappNumber } from '../data/site.js'
 import { trackEvent } from '../utils/tracking.js'
-import { mediaChannels, resourceRoute } from '../data/resources.js'
+import { mediaChannels, mediaPageNames, resourceRoute } from '../data/resources.js'
 
 const route = useRoute()
 const subscriberEmail = ref('')
@@ -23,7 +23,7 @@ const copy = computed(() => isSpanish.value
       quote: 'Solicitar cotización',
       media: 'Medios',
       downloads: 'Centro de descargas',
-      videos: 'Videos y medios',
+      videos: mediaPageNames.es,
       stayUpdated: 'Manténgase al día',
       newsletterNote: 'Ideas de ingeniería, cada mes',
       emailPlaceholder: 'Correo empresarial',
@@ -57,7 +57,7 @@ const copy = computed(() => isSpanish.value
       quote: 'Request a Quote',
       media: 'Media',
       downloads: 'Download Center',
-      videos: 'Videos & Media',
+      videos: mediaPageNames.en,
       stayUpdated: 'Stay Updated',
       newsletterNote: 'Engineering insights, delivered monthly',
       emailPlaceholder: 'Your Business Email',

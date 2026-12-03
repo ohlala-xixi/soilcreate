@@ -96,23 +96,16 @@ test('the December specifications exclude the withdrawn PDF', () => {
     const selector = builtHtml(`${prefix}/products/inclinometer-selector`)
     assert.ok(selector.includes('selector-geometry'))
     assert.ok(!selector.includes(guide))
-    for (const html of [flexible, ipi]) assert.ok(html.includes('/specs/ipi-fi-modbus-protocol.pdf'))
   }
   assert.ok(!existsSync(new URL(`../docs/.vitepress/dist${guide}`, import.meta.url)))
 })
 
-test('the final English selection guide downloads from the catalog, selector and three product pages in both locales', () => {
+test('the final English selection guide downloads from the download center and selector', () => {
   const href = '/specs/soilcreate-inclinometer-specifications-selection-guide.pdf'
-  const products = ['sliding-inclinometer', 'in-place-inclinometer', 'flexible-inclinometer']
   for (const prefix of ['', '/es']) {
-    const catalog = builtHtml(`${prefix}/products/`)
-    const buttonPosition = catalog.indexOf(`href="${href}"`)
-    assert.ok(catalog.indexOf('href="/specs/monitoring-product-selection-manual.pdf"') < buttonPosition)
-    assert.ok(buttonPosition > catalog.indexOf('sc-product-hero-actions'))
     const pages = [
-      catalog,
-      builtHtml(`${prefix}/products/inclinometer-selector`),
-      ...products.map(slug => builtHtml(`${prefix}/products/deformation-monitoring/${slug}`))
+      builtHtml(`${prefix}/downloads/`),
+      builtHtml(`${prefix}/products/inclinometer-selector`)
     ]
     for (const html of pages) {
       const guideLinks = [...html.matchAll(/<a\b[^>]*>/g)].filter(([tag]) => tag.includes(`href="${href}"`))
@@ -124,12 +117,16 @@ test('the final English selection guide downloads from the catalog, selector and
   assert.equal(readFileSync(new URL(`../docs/.vitepress/dist${href}`, import.meta.url)).subarray(0, 5).toString(), '%PDF-')
 })
 
-test('the resource center and existing product download areas offer the current brochure in both locales', () => {
+test('resource pages offer branded downloads and a bilingual inline media list', () => {
   const brochure = '/specs/soilcreate-inclinometer-product-brochure.pdf'
   const guide = '/specs/soilcreate-inclinometer-specifications-selection-guide.pdf'
   const manuals = {
     'sliding-inclinometer': '/specs/soilcreate-sliding-inclinometer-scis-si-01-a-scis-si-01-b-user-manual.pdf',
     'flexible-inclinometer': '/specs/soilcreate-flexible-inclinometer-scis-fi-02-user-manual.pdf'
+  }
+  const protocols = {
+    '/specs/soilcreate-inclinometer-rs485-proprietary-protocol.pdf': 'SoilCreate - Inclinometer - RS-485 Proprietary Protocol.pdf',
+    '/specs/soilcreate-inclinometer-modbus-rtu-protocol.pdf': 'SoilCreate - Inclinometer - Modbus RTU Protocol.pdf'
   }
   const linkedIn = 'https://www.linkedin.com/company/109888328'
   const photo = '/images/products/sliding-inclinometer/sliding-inclinometer-blue-reel.jpg'
@@ -137,31 +134,87 @@ test('the resource center and existing product download areas offer the current 
   for (const prefix of ['', '/es']) {
     const downloads = builtHtml(`${prefix}/downloads/`)
     const media = builtHtml(`${prefix}/media/`)
-    for (const href of [brochure, guide, '/specs/monitoring-product-selection-manual.pdf', '/specs/ipi-fi-rs485-proprietary-protocol.pdf', '/specs/ipi-fi-modbus-protocol.pdf', ...Object.values(manuals)]) {
+    assert.ok(downloads.includes('src="/images/shared/hero/download-center-coastal-infrastructure.webp"'))
+    assert.ok(media.includes('src="/images/shared/hero/media-forested-slope.webp"'))
+    for (const href of [brochure, guide, '/specs/monitoring-product-selection-manual.pdf', ...Object.keys(protocols), ...Object.values(manuals)]) {
       const anchor = [...downloads.matchAll(/<a\b[^>]*>/g)].find(([tag]) => tag.includes(`href="${href}"`))
-      assert.match(anchor?.[0] || '', /\bdownload\b/, href)
+      assert.match(anchor?.[0] || '', /\bdownload="SoilCreate - [^"]+\.pdf"/, href)
     }
     assert.ok(downloads.includes(`href="${prefix}/media/"`))
     assert.ok(media.includes(`href="${prefix}/downloads/"`))
     assert.ok(media.includes('https://www.youtube.com/channel/UC80anTRbKJSR3-jUU0fbX9g/videos'))
     assert.ok(media.includes('id="how-to-videos"'))
     assert.ok(media.includes('id="company-product-videos"'))
-    assert.ok(media.includes(`href="${prefix}/downloads/#user-manuals"`))
+    const howTo = media.slice(media.indexOf('id="how-to-videos"'), media.indexOf('id="company-product-videos"'))
+    const videoTitles = prefix
+      ? ['Inclinómetro SmartWinch', 'Inclinómetro fijo (IPI)', 'Inclinómetro deslizante', 'Inclinómetro flexible']
+      : ['SmartWinch Inclinometer', 'In-Place Inclinometer (IPI)', 'Sliding Inclinometer', 'Flexible Inclinometer']
+    const positions = videoTitles.map(title => howTo.indexOf(title))
+    assert.ok(positions.every((position, i) => position >= 0 && (i === 0 || position > positions[i - 1])))
+    assert.equal([...howTo.matchAll(/<a class="sc-video-card"/g)].length, 4)
+    for (const id of ['rdYCyIqKbcc', '-ypcJ9JsWag', 'Sx-G2AxnhAs', 'ivXj3ZMVCQA']) {
+      assert.ok(howTo.includes(`href="https://www.youtube.com/watch?v=${id}"`))
+    }
+    const images = [...howTo.matchAll(/<img\s+src="([^"]+)"/g)].map(([, path]) => path)
+    assert.equal(new Set(images).size, 4)
+    for (const image of images) assert.ok(existsSync(new URL(`../docs/.vitepress/dist${image}`, import.meta.url)), image)
+    assert.ok(media.includes(prefix ? 'Medios y videos' : 'Media &amp; Video'))
+    assert.ok(!media.includes(`href="${prefix}/downloads/#user-manuals"`))
+    assert.ok(media.includes('class="sc-linkedin-logo"'))
     assert.ok(!media.includes('c9rvUU3LFIA'))
     const banner = [...media.matchAll(/<a\b[^>]*>/g)].find(([tag]) => tag.includes('class="sc-linkedin-banner"'))
     assert.ok(banner?.[0].includes(`href="${linkedIn}"`))
-    for (const [slug, href] of Object.entries(manuals)) {
-      const product = builtHtml(`${prefix}/products/deformation-monitoring/${slug}`)
-      assert.ok(product.includes(`href="${href}"`))
+    for (const href of Object.values(manuals)) {
       assert.ok(existsSync(new URL(`../docs/.vitepress/dist${href}`, import.meta.url)))
     }
-    for (const route of [`${prefix}/downloads/`, `${prefix}/media/`]) assert.ok(sitemap.includes(`<loc>https://soilcreate.com${route}</loc>`), route)
-    for (const suffix of ['/products/', '/products/inclinometer-selector',
-      ...['sliding-inclinometer','flexible-inclinometer','in-place-inclinometer'].map(slug => `/products/deformation-monitoring/${slug}`)]) {
-      assert.ok(builtHtml(prefix+suffix).includes(`href="${brochure}"`), prefix+suffix)
+    const anchors = [...downloads.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag)
+    for (const [href, filename] of Object.entries(protocols)) {
+      const matches = anchors.filter(tag => tag.includes(`href="${href}"`))
+      assert.equal(matches.length, 1, href)
+      assert.ok(matches[0].includes(`download="${filename}"`))
     }
+    assert.doesNotMatch(downloads, /href="\/specs\/ipi-(?:fi|saa)-/)
+    for (const route of [`${prefix}/downloads/`, `${prefix}/media/`]) assert.ok(sitemap.includes(`<loc>https://soilcreate.com${route}</loc>`), route)
+    assert.ok(builtHtml(`${prefix}/products/inclinometer-selector`).includes(`href="${brochure}"`))
     assert.ok(builtHtml(`${prefix}/products/deformation-monitoring/sliding-inclinometer`).includes(`src="${photo}"`))
   }
-  assert.ok(builtHtml('/products/deformation-monitoring/gnss-monitoring-system').includes(`href="${brochure}"`))
   assert.ok(existsSync(new URL(`../docs/.vitepress/dist${brochure}`, import.meta.url)))
+})
+
+test('products and their catalog link to the localized download center in a new tab', () => {
+  const products = JSON.parse(readFileSync(new URL('../docs/.vitepress/theme/data/products.json', import.meta.url))).products
+  const inclinometers = products.filter(product => product.href.endsWith('-inclinometer'))
+  for (const prefix of ['', '/es']) {
+    const catalog = builtHtml(`${prefix}/products/`)
+    const heroActions = catalog.match(/class="sc-product-hero-actions"[^>]*>([\s\S]*?)<\/div>/)?.[1]
+    assert.ok(heroActions)
+    assert.equal([...heroActions.matchAll(/<a\b/g)].length, 2)
+    assert.match(heroActions, /href="[^"]*\/products\/inclinometer-selector"/)
+    for (const landmark of [heroActions, ...(prefix ? inclinometers : products).map(({ href }) => {
+      const html = builtHtml(prefix+href)
+      const section = html.match(/id="downloads"[^>]*>([\s\S]*?)<\/section>/)?.[1]
+      assert.ok(section, prefix+href)
+      assert.equal([...section.matchAll(/<a\b/g)].length, 1, prefix+href)
+      return section
+    })]) {
+      const link = [...landmark.matchAll(/<a\b[^>]*>/g)]
+        .find(([tag]) => tag.includes(`href="${prefix}/downloads/"`))
+      assert.match(link?.[0] || '', /target="_blank"/)
+      assert.doesNotMatch(landmark, /href="\/specs\//)
+    }
+  }
+})
+
+test('contact pages point each selection action at its localized destination', () => {
+  for (const prefix of ['', '/es']) {
+    const contact = builtHtml(`${prefix}/contact`)
+    const panel = contact.indexOf('id="contact-selection-title"')
+    const form = contact.indexOf('id="contact-inquiry"')
+    assert.ok(contact.includes('src="/images/shared/hero/contact-railway-viaduct.webp"'))
+    assert.equal([...contact.matchAll(/<main\b/g)].length, 1)
+    assert.ok(panel >= 0 && form > panel)
+    const actions = contact.slice(panel, form)
+    assert.ok(actions.includes(`href="${prefix}/products/inclinometer-selector"`))
+    assert.ok(actions.includes('href="#contact-inquiry"'))
+  }
 })

@@ -112,5 +112,5 @@ Una solicitud de solo lectura y trama completa de respuesta con verificación CR
 
 ## Referencias
 
-- [SoilCreate: Inclinómetro flexible Modbus RTU Protocol Manual, V1.0, 2026-01-20, secciones 3-5](/specs/ipi-fi-modbus-protocol.pdf)
+- [SoilCreate - Inclinómetros - Protocolo Modbus RTU, V1.0, 2026-01-20, secciones 3-5](/specs/soilcreate-inclinometer-modbus-rtu-protocol.pdf)
 - [Modbus Organization: MODBUS over Serial Line Specification V1.02, sección 2.5.1.2](https://www.modbus.org/file/secure/modbusoverserial.pdf)

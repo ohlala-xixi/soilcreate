@@ -84,18 +84,6 @@ export const importedProducts = {
         summary: 'Compare manual and automated IPI quotations across equipment, visits, communications, and handover.'
       }
     ],
-    downloads: [
-      {
-        name: 'IPI / FI RS485 Proprietary Protocol',
-        meta: 'PDF | RS485 communication protocol',
-        link: '/specs/ipi-fi-rs485-proprietary-protocol.pdf'
-      },
-      {
-        name: 'IPI / FI Modbus Protocol',
-        meta: 'PDF | Modbus communication protocol',
-        link: '/specs/ipi-fi-modbus-protocol.pdf'
-      }
-    ],
     lead: '7x24 automated deep-displacement monitoring for boreholes where manual surveys cannot provide enough time resolution.',
     overviewHeading: 'Real-time data that manual surveys can never capture',
     overview: [
@@ -179,16 +167,6 @@ export const importedProducts = {
         name: 'Flexible Inclinometer Product Information',
         meta: 'PDF | Product brochure',
         link: '/specs/flexible-inclinometer.pdf'
-      },
-      {
-        name: 'IPI / FI RS485 Proprietary Protocol',
-        meta: 'PDF | RS485 communication protocol',
-        link: '/specs/ipi-fi-rs485-proprietary-protocol.pdf'
-      },
-      {
-        name: 'IPI / FI Modbus Protocol',
-        meta: 'PDF | Modbus communication protocol',
-        link: '/specs/ipi-fi-modbus-protocol.pdf'
       }
     ],
     lead: 'A spine-structure 3D deformation monitoring array for large deformation and complex installation conditions.',

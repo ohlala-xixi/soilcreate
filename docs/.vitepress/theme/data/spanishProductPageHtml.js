@@ -868,8 +868,8 @@ const wave2aSpanishReplacements = [
   ],
   ['How does SCIS-FI-02 connect to third-party data loggers via RS-485 / Modbus RTU?', '¿Cómo se conecta SCIS-FI-02 a registradores de terceros mediante RS-485 / Modbus RTU?'],
   [
-    'SCIS-FI-02 communicates over an RS-485 bus with Modbus RTU or documented SoilCreate protocol support. Download the protocol manuals in the <a href="#downloads">Downloads &amp; Resources</a> section below and review our <a href="/solutions/rs485-modbus-inclinometer-register-map-compatibility">RS-485 inclinometer integration guide</a> to confirm register maps, float decoding, and logger settings before deployment.',
-    'SCIS-FI-02 se comunica mediante bus RS-485 con soporte Modbus RTU o protocolo documentado de SoilCreate. Descargue los manuales en la sección <a href="#downloads">Descargas y recursos</a> y consulte nuestra <a href="/es/solutions/integracion-inclinometro-rs485-modbus-mapa-registros">guía de integración RS-485</a> para confirmar mapas de registros, decodificación flotante y ajustes antes del despliegue.'
+    'SCIS-FI-02 communicates over an RS-485 bus with Modbus RTU or documented SoilCreate protocol support. Find the protocol manuals in the <a href="/downloads/#communication-protocols">Download Center</a> and review our <a href="/solutions/rs485-modbus-inclinometer-register-map-compatibility">RS-485 inclinometer integration guide</a> to confirm register maps, float decoding, and logger settings before deployment.',
+    'SCIS-FI-02 se comunica mediante bus RS-485 con soporte Modbus RTU o protocolo documentado de SoilCreate. Consulte los manuales en el <a href="/es/downloads/#communication-protocols">centro de descargas</a> y consulte nuestra <a href="/es/solutions/integracion-inclinometro-rs485-modbus-mapa-registros">guía de integración RS-485</a> para confirmar mapas de registros, decodificación flotante y ajustes antes del despliegue.'
   ],
   ['How does a flexible inclinometer compare with a traditional sliding inclinometer?', '¿Cómo se compara un inclinómetro flexible con un inclinómetro deslizante tradicional?'],
   [

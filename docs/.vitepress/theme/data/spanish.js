@@ -116,10 +116,6 @@ export const spanishProductPages = {
       ['Protection', 'IP68 for long-term field deployment']
     ],
     applications: ['Excavaciones profundas', 'Muros de contencion', 'Taludes', 'Tuneles', 'Presas'],
-    downloads: [
-      { label: 'RS485 Proprietary Protocol', href: '/specs/ipi-fi-rs485-proprietary-protocol.pdf' },
-      { label: 'Modbus Protocol', href: '/specs/ipi-fi-modbus-protocol.pdf' }
-    ],
     relatedSolutions: [
       {
         title: '¿Qué es un inclinómetro fijo (IPI)? Guía práctica',
@@ -178,9 +174,7 @@ export const spanishProductPages = {
     ],
     applications: ['Convergencia de tuneles', 'Taludes', 'Lineas de asentamiento', 'Terraplenes', 'Presas'],
     downloads: [
-      { label: 'Inclinómetro flexible Datasheet', href: '/specs/flexible-inclinometer.pdf' },
-      { label: 'RS485 Proprietary Protocol', href: '/specs/ipi-fi-rs485-proprietary-protocol.pdf' },
-      { label: 'Modbus Protocol', href: '/specs/ipi-fi-modbus-protocol.pdf' }
+      { label: 'Inclinómetro flexible Datasheet', href: '/specs/flexible-inclinometer.pdf' }
     ],
     relatedSolutions: [
       {

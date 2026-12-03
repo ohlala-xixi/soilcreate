@@ -5,8 +5,8 @@ import TechnologyStack from './TechnologyStack.vue'
 import catalog from '../data/products.json'
 import { importedProducts } from '../data/importedProducts.js'
 import { productPageHtml } from '../data/productPageHtml.js'
-import { inclinometerBrochure, resourceRoute, userManuals } from '../data/resources.js'
-import { inclinometerSelectionGuide, renderInclinometerSpecifications, specificationTableMarker } from '../data/inclinometerSpecifications.js'
+import { resourceRoute } from '../data/resources.js'
+import { renderInclinometerSpecifications, specificationTableMarker } from '../data/inclinometerSpecifications.js'
 import { spanishCaseCards, spanishProductCards, spanishProductPages } from '../data/spanish.js'
 import { getSpanishRoute } from '../data/languageRoutes.js'
 import { spanishProductPageHtml } from '../data/spanishProductPageHtml.js'
@@ -71,8 +71,8 @@ const localizedHref = (href) => {
 const copy = computed(() => isSpanish.value
   ? {
       downloads: 'Descargas y recursos',
-      downloadCenter: 'Ver centro de descargas',
-      defaultMeta: 'PDF | Archivo tecnico',
+      downloadCenter: 'Abrir centro de descargas',
+      newTab: 'se abre en otra pestaña',
       relatedProducts: 'Productos relacionados',
       relatedCases: 'Aplicaciones y casos de estudio',
       relatedSolutions: 'Soluciones relacionadas',
@@ -80,8 +80,8 @@ const copy = computed(() => isSpanish.value
     }
   : {
       downloads: 'Downloads & Resources',
-      downloadCenter: 'View Download Center',
-      defaultMeta: 'PDF | Technical file',
+      downloadCenter: 'Open Download Center',
+      newTab: 'opens in a new tab',
       relatedProducts: 'Related Products',
       relatedCases: 'Applications & Case Studies',
       relatedSolutions: 'Related Solutions',
@@ -262,40 +262,6 @@ const defaultRelatedSolutions = {
   ]
 }
 
-const downloads = computed(() => {
-  const localizedDownloads = isSpanish.value && spanishItem.value?.downloads?.length
-    ? spanishItem.value.downloads.map(({ label, href }) => ({ name: label, meta: copy.value.defaultMeta, link: href }))
-    : item.value?.downloads || []
-  const language = isSpanish.value ? 'es' : 'en'
-  const brochure = {
-    name: inclinometerBrochure[language].title,
-    meta: inclinometerBrochure[language].details,
-    link: inclinometerBrochure.href
-  }
-  const manual = userManuals[props.product]
-  const manuals = manual ? [{
-    name: manual[language].title,
-    meta: manual[language].details,
-    link: manual.href,
-    filename: manual.filename
-  }] : []
-  if (productPageHtml[props.product]?.includes(specificationTableMarker)) {
-    const guide = inclinometerSelectionGuide[language]
-    return [
-      { name: guide.title, meta: guide.details, link: inclinometerSelectionGuide.href },
-      brochure,
-      ...manuals,
-      ...localizedDownloads.filter(({ link }) => link.startsWith('/specs/ipi-fi-'))
-    ]
-  }
-  const productDownloads = localizedDownloads.length ? localizedDownloads : [{
-    name: `${item.value.title} Product Information`,
-    meta: 'PDF | Selection manual',
-    link: '/specs/monitoring-product-selection-manual.pdf'
-  }]
-  return [...productDownloads, brochure, ...manuals]
-})
-
 const relatedProducts = computed(() =>
   (item.value?.relatedProducts?.length
     ? item.value.relatedProducts.map((href) => productByHref.value[href]).filter(Boolean)
@@ -364,24 +330,15 @@ const localizedRelatedSolutions = computed(() =>
     </div>
 
     <div class="sc-container sc-pdp-page sc-product-detail-resources">
-      <section v-if="downloads.length" class="sc-section" id="downloads">
+      <section class="sc-section" id="downloads">
         <h2 class="sc-section-title">{{ copy.downloads }}</h2>
-        <div class="sc-downloads-row">
-          <a
-            v-for="download in downloads"
-            :key="download.link"
-            :href="download.link"
-            class="sc-download-card"
-            :download="download.filename || ''"
-          >
-            <span class="sc-download-icon">📄</span>
-            <div>
-              <div class="sc-download-title">{{ download.name }}</div>
-              <div class="sc-download-meta">{{ download.meta || copy.defaultMeta }}</div>
-            </div>
-          </a>
-        </div>
-        <a class="sc-download-center-link" :href="resourceRoute(locale)">{{ copy.downloadCenter }} <span aria-hidden="true">→</span></a>
+        <a
+          class="sc-download-center-link"
+          :href="resourceRoute(locale)"
+          target="_blank"
+          rel="noopener"
+          :aria-label="`${copy.downloadCenter} (${copy.newTab})`"
+        >{{ copy.downloadCenter }} <span aria-hidden="true">↗</span></a>
       </section>
 
       <section v-if="relatedProducts.length" class="sc-section">
@@ -438,11 +395,21 @@ const localizedRelatedSolutions = computed(() =>
 
 <style scoped>
 .sc-download-center-link {
-  display: inline-block;
-  margin-top: .9rem;
-  color: #a64225;
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  padding: .72rem 1.1rem;
+  border: 1px solid #a64225;
+  border-radius: 6px;
+  background: #a64225;
+  color: #fff;
   font-weight: 720;
-  text-decoration: underline;
-  text-underline-offset: .2em;
+  text-decoration: none;
+}
+.sc-download-center-link:hover { background: #88351d; color: #fff; }
+.sc-download-center-link:focus-visible {
+  outline: 2px solid #a64225;
+  outline-offset: 3px;
 }
 </style>
