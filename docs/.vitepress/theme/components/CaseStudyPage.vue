@@ -227,6 +227,15 @@ const articles = [
     summary: 'Verify device register maps, IEEE-754 float decoding, logger settings, and sample exports before ordering an RS-485 inclinometer package.'
   },
   {
+    title: 'Flexible Inclinometer Deep Displacement Monitoring: Reclamation & Tunnel',
+    href: '/solutions/saa-deep-borehole-monitoring-island-reclamation-rail-tunnel',
+    categoryId: 'solutions-field-notes',
+    category: 'Solutions & Field Notes',
+    image: '/images/solutions/flexible-inclinometer-deep-borehole-monitoring/slope-fi-concept.webp',
+    imageAlt: 'Concept cutaway of a flexible array installed in a slope',
+    summary: 'Two recent deep-borehole FI projects: original A-axis profiles from island reclamation and two high-speed railway tunnel monitoring holes.'
+  },
+  {
     title: 'Slope Monitoring System: Linking Deep Displacement, Rainfall & Groundwater for Landslide Warning',
     href: '/solutions/slope-monitoring-system-how-deep-displacement-rainfall-and-groundwater-work-together',
     categoryId: 'monitoring-applications',
@@ -318,6 +327,15 @@ const spanishSolutionArticles = [
     image: '/images/case/bridge-structure/bridge-structure-hero.jpg',
     imageAlt: 'Estructura de puente instrumentada para monitoreo estructural y de cimentación',
     summary: 'Integre sensores de superestructura con inclinación de pilas, inclinómetros IPI en estribos y matrices de inclinómetros flexibles en terraplenes de acceso.'
+  },
+  {
+    title: 'Plan de Monitoreo de Excavaciones Profundas: Desplazamiento Horizontal, Puntales, Asentamiento y Agua Subterránea',
+    href: '/es/solutions/plan-de-monitoreo-de-excavaciones-profundas',
+    categoryId: 'monitoring-applications',
+    category: 'Aplicaciones de monitoreo',
+    image: '/images/case/deep-foundation-pit/deep-foundation-pit-hero.jpg',
+    imageAlt: 'Plan de monitoreo de excavaciones profundas con inclinómetros en muro pantalla',
+    summary: 'Diseñe la red de inclinómetros in situ (SCIS-IPI-03) e inclinómetros flexibles (SCIS-FI-02), frecuencias de lectura y umbrales de alarma por acumulado y velocidad.'
   },
   {
     title: 'Sistema de Monitoreo de Taludes: Desplazamiento Profundo, Lluvia y Agua Subterránea',

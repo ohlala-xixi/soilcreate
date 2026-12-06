@@ -14,6 +14,7 @@ export const englishToSpanishRoutes = [
   ['/cases/bridge-structure', '/es/cases/bridge-structure'],
   ['/solutions/', '/es/solutions/'],
   ['/solutions/deep-excavation-monitoring-huajiachi-station', '/es/solutions/deep-excavation-monitoring-huajiachi-station-es'],
+  ['/solutions/deep-excavation-horizontal-displacement-monitoring-strut-force-settlement-groundwater', '/es/solutions/plan-de-monitoreo-de-excavaciones-profundas'],
   ['/solutions/flexible-inclinometer-vs-traditional-inclinometer', '/es/solutions/inclinometro-flexible-vs-inclinometro-tradicional'],
   ['/solutions/what-is-an-in-place-inclinometer-ipi-a-practical-guide-for-geotechnical-monitoring', '/es/solutions/que-es-un-inclinometro-fijo-ipi-guia-practica'],
   ['/solutions/tunnel-monitoring-system-how-to-track-convergence-and-rock-mass-stability-over-time', '/es/solutions/sistema-monitoreo-tuneles-convergencia-estabilidad-macizo-rocoso'],
