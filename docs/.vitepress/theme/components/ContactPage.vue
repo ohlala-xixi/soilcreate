@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import ContactInquiryForm from './ContactInquiryForm.vue'
+import GlobalSupportMap from './GlobalSupportMap.vue'
 import PhotoPageHero from './PhotoPageHero.vue'
 import { selectorRoute } from '../data/inclinometerSelection.js'
 import { contactEmail, whatsappLink, whatsappNumber } from '../data/site.js'
@@ -26,6 +27,8 @@ const copy = computed(() => isSpanish.value
       selectorDetails: 'Responda unas preguntas para ver qué equipos se adaptan a su proyecto.',
       engineer: 'Consultar con un ingeniero',
       engineerDetails: 'Cuéntenos qué necesita medir. Puede enviar la consulta aunque aún no haya elegido un modelo.',
+      localSupport: 'Soporte técnico local',
+      localSupportDetails: 'Si necesita soporte local, contáctenos para obtener soporte técnico local en su región.',
       formTitle: 'Cuéntenos sobre su proyecto',
       productName: 'Consulta SoilCreate',
       eventSuffix: 'contact_page_es'
@@ -41,6 +44,8 @@ const copy = computed(() => isSpanish.value
       selectorDetails: 'Answer a few questions to see which instruments fit your project.',
       engineer: 'Ask an engineer',
       engineerDetails: 'Tell us what you need to measure, even if you haven’t chosen a model.',
+      localSupport: 'Local technical support',
+      localSupportDetails: 'Need local support? Contact us to connect with our local technical support team.',
       formTitle: 'Tell us about your project',
       productName: 'Contact SoilCreate',
       eventSuffix: 'contact_page'
@@ -68,6 +73,11 @@ const copy = computed(() => isSpanish.value
             <strong>{{ copy.engineer }}</strong>
             <span class="sc-contact-selection-arrow" aria-hidden="true">↓</span>
             <span class="sc-contact-selection-note">{{ copy.engineerDetails }}</span>
+          </a>
+          <a href="#local-support-map" class="sc-contact-selection-link">
+            <strong>{{ copy.localSupport }}</strong>
+            <span class="sc-contact-selection-arrow" aria-hidden="true">↓</span>
+            <span class="sc-contact-selection-note">{{ copy.localSupportDetails }}</span>
           </a>
         </div>
       </section>
@@ -102,6 +112,8 @@ const copy = computed(() => isSpanish.value
           <ContactInquiryForm :product-name="copy.productName" :locale="props.locale" />
         </section>
       </div>
+
+      <GlobalSupportMap :locale="props.locale" />
     </div>
   </div>
 </template>
@@ -126,7 +138,7 @@ const copy = computed(() => isSpanish.value
 }
 .sc-contact-selection-links {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .8rem;
 }
 .sc-contact-selection-link {

@@ -36,14 +36,14 @@ onUnmounted(() => {
   <noscript>
     <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NXV7CZGC" height="0" width="0" style="display:none;visibility:hidden"></iframe>
   </noscript>
-  <Header />
+  <Header v-if="!frontmatter.minimalChrome" />
   <main class="sc-main">
     <ProductLayout v-if="frontmatter.layout === 'product'" />
     <CaseStudyLayout v-else-if="frontmatter.layout === 'case-study'" />
     <SeoArticleLayout v-else-if="frontmatter.layout === 'seo-article'" />
     <Content v-else />
   </main>
-  <Footer />
-  <FloatingInclinometerSelector />
+  <Footer v-if="!frontmatter.minimalChrome" />
+  <FloatingInclinometerSelector v-if="!frontmatter.minimalChrome" />
   <InquiryModal />
 </template>

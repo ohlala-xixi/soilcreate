@@ -58,13 +58,18 @@ const copy = computed(() => isSpanish.value
       pillars: [
         {
           num: '3,000 m+',
-          title: 'En stock · Envío desde 3 días',
+          title: 'Stock · Envío en 3 días',
           desc: 'Inventario combinado FI e IPI listo en almacén: configuraciones estándar calibradas y listas para envío aéreo, sin esperas de 6 a 10 semanas.'
         },
         {
           num: '100%',
-          title: 'I+D propia · Control total de datos',
+          title: 'I+D propia · Control total',
           desc: 'Protocolo abierto RS485/Modbus sin caja negra, respaldado por memoria local de 16 GB y reanudación automática contra pérdida de datos.'
+        },
+        {
+          num: 'Global',
+          title: 'Instalación en sitio',
+          desc: 'Ingenieros de campo disponibles en todo el mundo para instalación en obra, montaje en sondeo y puesta en marcha del sistema de monitoreo.'
         }
       ],
       primaryActionLabel: 'Casos',
@@ -85,13 +90,18 @@ const copy = computed(() => isSpanish.value
       pillars: [
         {
           num: '3,000 m+',
-          title: 'Ready Stock · Dispatch from 3 Days',
+          title: 'Ready Stock · 3-Day Dispatch',
           desc: 'Combined FI & IPI factory inventory—standard configs calibrated and air-freight ready without 6–10 week wait times.'
         },
         {
           num: '100%',
-          title: 'In-House R&D · Full Data Control',
+          title: 'In-House R&D · Full Control',
           desc: 'Open RS485/Modbus with zero black-box lock-in, backed by 16 GB local buffering & auto-resume against data gaps.'
+        },
+        {
+          num: 'Global',
+          title: 'On-Site Installation',
+          desc: 'Field engineers available worldwide for on-site borehole deployment, sensor installation, and telemetry commissioning.'
         }
       ],
       primaryActionLabel: 'Cases',
@@ -200,6 +210,14 @@ const localizedHotProducts = computed(() => {
           <span class="sc-v3-pillar-title">{{ copy.pillars[1].title }}</span>
         </div>
         <p class="sc-v3-pillar-desc">{{ copy.pillars[1].desc }}</p>
+      </div>
+      <div class="sc-v3-pillar-div" aria-hidden="true"></div>
+      <div class="sc-v3-pillar-col">
+        <div class="sc-v3-pillar-top">
+          <span class="sc-v3-pillar-num">{{ copy.pillars[2].num }}</span>
+          <span class="sc-v3-pillar-title">{{ copy.pillars[2].title }}</span>
+        </div>
+        <p class="sc-v3-pillar-desc">{{ copy.pillars[2].desc }}</p>
       </div>
     </div>
   </section>

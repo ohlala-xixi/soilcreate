@@ -24,6 +24,7 @@ import SpanishProductsPage from './components/SpanishProductsPage.vue'
 import SpanishProductPage from './components/SpanishProductPage.vue'
 import SpanishSolutionsPage from './components/SpanishSolutionsPage.vue'
 import SpanishCasesPage from './components/SpanishCasesPage.vue'
+import OemOdmLandingPage from './components/OemOdmLandingPage.vue'
 
 export default {
   ...DefaultTheme,
@@ -51,6 +52,7 @@ export default {
     app.component('SpanishProductPage', SpanishProductPage)
     app.component('SpanishSolutionsPage', SpanishSolutionsPage)
     app.component('SpanishCasesPage', SpanishCasesPage)
+    app.component('OemOdmLandingPage', OemOdmLandingPage)
     if (import.meta.env.DEV) {
       app.component('SiteManagerPage', defineAsyncComponent(() => import('./components/SiteManagerPage.vue')))
     }
