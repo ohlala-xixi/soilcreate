@@ -12,14 +12,18 @@ const props = defineProps({
 const isSpanish = computed(() => props.locale === 'es')
 const activeId = ref('')
 
-// 授权区域本地支持国家（陶土红点亮；后续新增只需加一行）
-const partnerRegions = [
-  { id: 'MYS', nameEn: 'Malaysia', nameEs: 'Malasia', x: 783.1, y: 259.3, labelX: 792, labelY: 255 },
-  { id: 'NPL', nameEn: 'Nepal', nameEs: 'Nepal', x: 733.6, y: 178.7, labelX: 744, labelY: 182 }
+// 本地支持办事处/合作伙伴红圈点位（中国、尼泊尔、马来西亚；后续新增只需加一行）
+const localOffices = [
+  { id: 'CHN', nameEn: 'China', nameEs: 'China', x: 837.5, y: 169.3, labelX: 847, labelY: 173 },
+  { id: 'NPL', nameEn: 'Nepal', nameEs: 'Nepal', x: 733.6, y: 178.7, labelX: 744, labelY: 182 },
+  { id: 'MYS', nameEn: 'Malaysia', nameEs: 'Malasia', x: 783.1, y: 259.3, labelX: 793, labelY: 255 }
 ]
 
-// 已交付项目/使用过 SoilCreate 产品的国家（深青绿点亮；后续新增只需加一行）
+// 全部已交付项目国家（统一蓝色高亮，含中国、尼泊尔、马来西亚及其他交付国）
 const deliveredRegions = [
+  { id: 'CHN', nameEn: 'China', nameEs: 'China' },
+  { id: 'MYS', nameEn: 'Malaysia', nameEs: 'Malasia' },
+  { id: 'NPL', nameEn: 'Nepal', nameEs: 'Nepal' },
   { id: 'CAN', nameEn: 'Canada', nameEs: 'Canadá' },
   { id: 'PER', nameEn: 'Peru', nameEs: 'Perú' },
   { id: 'BEL', nameEn: 'Belgium', nameEs: 'Bélgica' },
@@ -30,34 +34,32 @@ const deliveredRegions = [
   { id: 'NZL', nameEn: 'New Zealand', nameEs: 'Nueva Zelanda' }
 ]
 
-const partnerIdSet = new Set(partnerRegions.map(r => r.id))
+const officeIdSet = new Set(localOffices.map(r => r.id))
 const deliveredIdSet = new Set(deliveredRegions.map(r => r.id))
 const deliveredDots = deliveredRegions.filter(r => r.dotX != null)
 
 const copy = computed(() => isSpanish.value
   ? {
       title: 'Presencia Global y Red de Soporte Local',
-      subtitle: 'Si necesita soporte local, contáctenos para obtener soporte técnico local. Destacamos nuestros países con socios locales autorizados y los mercados donde los equipos SoilCreate ya operan en proyectos reales.',
-      legendPartner: 'Socio local autorizado',
-      legendDelivered: 'Países con proyectos entregados',
-      legendHq: 'Sede central (Shanghái)',
+      subtitle: 'Si necesita soporte local, contáctenos para obtener soporte técnico local. Los países en azul muestran despliegues de proyectos SoilCreate y los círculos rojos indican oficinas de soporte local.',
+      legendOffice: 'Oficina de soporte local',
+      legendDelivered: 'Países con proyectos desplegados',
       legendGlobal: 'Soporte directo global',
-      partnerLabel: 'Soporte local autorizado:',
-      deliveredLabel: 'Países con equipos desplegados:',
+      officeLabel: 'Oficinas de soporte local:',
+      deliveredLabel: 'Países con proyectos desplegados:',
       cta: 'Solicitar soporte técnico local ↑',
-      ariaMap: 'Mapa mundial de socios locales autorizados y países con proyectos entregados de SoilCreate'
+      ariaMap: 'Mapa mundial de países con proyectos desplegados en azul y oficinas de soporte local en rojo en China, Nepal y Malasia'
     }
   : {
       title: 'Global Footprint & Local Support Network',
-      subtitle: 'If you need local support, contact us to connect with our local technical support team. Highlighted below are our authorized local partner regions and countries where SoilCreate instruments have been deployed.',
-      legendPartner: 'Authorized local partner',
-      legendDelivered: 'Delivered project countries',
-      legendHq: 'Headquarters (Shanghai)',
+      subtitle: 'If you need local support, contact us to connect with our local technical support team. Countries highlighted in blue represent project deployments, with red markers indicating local support offices.',
+      legendOffice: 'Local support office',
+      legendDelivered: 'Project deployment countries',
       legendGlobal: 'Global factory-direct support',
-      partnerLabel: 'Local partner support:',
-      deliveredLabel: 'Deployed project countries:',
+      officeLabel: 'Local support offices:',
+      deliveredLabel: 'Project deployment countries:',
       cta: 'Contact us for local technical support ↑',
-      ariaMap: 'World map showing SoilCreate authorized local partner regions and delivered project countries'
+      ariaMap: 'World map showing SoilCreate project deployment countries in blue and local support offices in red across China, Nepal, and Malaysia'
     }
 )
 
@@ -66,7 +68,7 @@ function regionLabel(region) {
 }
 
 function countryTooltip(country) {
-  if (partnerIdSet.has(country.id)) return `${country.name} — ${copy.value.legendPartner}`
+  if (officeIdSet.has(country.id)) return `${country.name} — ${copy.value.legendDelivered} · ${copy.value.legendOffice}`
   if (deliveredIdSet.has(country.id)) return `${country.name} — ${copy.value.legendDelivered}`
   return ''
 }
@@ -90,7 +92,7 @@ function countryTooltip(country) {
           :aria-label="copy.ariaMap"
           class="sc-world-svg"
         >
-          <!-- 世界各国矢量轮廓 -->
+          <!-- 世界各国矢量轮廓（所有项目交付国统一蓝色高亮） -->
           <g>
             <path
               v-for="country in worldMapCountries"
@@ -98,23 +100,17 @@ function countryTooltip(country) {
               :d="country.d"
               class="sc-country"
               :class="{
-                'is-partner': partnerIdSet.has(country.id),
-                'is-delivered': !partnerIdSet.has(country.id) && deliveredIdSet.has(country.id),
+                'is-delivered': deliveredIdSet.has(country.id),
                 'is-hovered': activeId === country.id
               }"
-              @mouseenter="(partnerIdSet.has(country.id) || deliveredIdSet.has(country.id)) && (activeId = country.id)"
+              @mouseenter="deliveredIdSet.has(country.id) && (activeId = country.id)"
               @mouseleave="activeId = ''"
             >
               <title v-if="countryTooltip(country)">{{ countryTooltip(country) }}</title>
             </path>
           </g>
 
-          <!-- 总部点位（上海） -->
-          <g class="sc-hq-pin">
-            <circle cx="837.5" cy="169.3" r="3.4" fill="#24343e" stroke="#fff" stroke-width="1.2" />
-          </g>
-
-          <!-- 城市国家交付点位（如新加坡） -->
+          <!-- 城市国家交付点位（新加坡） -->
           <g
             v-for="dot in deliveredDots"
             :key="dot.id"
@@ -129,19 +125,19 @@ function countryTooltip(country) {
             <title>{{ regionLabel(dot) }} — {{ copy.legendDelivered }}</title>
           </g>
 
-          <!-- 授权本地支持国家标记与标签（马来西亚、尼泊尔） -->
+          <!-- 本地支持办事处红圈标注（中国、尼泊尔、马来西亚） -->
           <g
-            v-for="region in partnerRegions"
-            :key="region.id"
-            class="sc-partner-pin"
-            :class="{ 'is-hovered': activeId === region.id }"
-            @mouseenter="activeId = region.id"
+            v-for="office in localOffices"
+            :key="office.id"
+            class="sc-office-pin"
+            :class="{ 'is-hovered': activeId === office.id }"
+            @mouseenter="activeId = office.id"
             @mouseleave="activeId = ''"
           >
-            <circle :cx="region.x" :cy="region.y" r="10" class="sc-pin-halo" />
-            <circle :cx="region.x" :cy="region.y" r="4.5" class="sc-pin-core" />
-            <text :x="region.labelX" :y="region.labelY" class="sc-pin-label">{{ regionLabel(region) }}</text>
-            <title>{{ regionLabel(region) }} — {{ copy.legendPartner }}</title>
+            <circle :cx="office.x" :cy="office.y" r="10.5" class="sc-office-halo" />
+            <circle :cx="office.x" :cy="office.y" r="5" class="sc-office-core" />
+            <text :x="office.labelX" :y="office.labelY" class="sc-pin-label">{{ regionLabel(office) }}</text>
+            <title>{{ regionLabel(office) }} — {{ copy.legendOffice }}</title>
           </g>
         </svg>
       </div>
@@ -149,18 +145,18 @@ function countryTooltip(country) {
       <div class="sc-map-footer">
         <div class="sc-map-rows">
           <div class="sc-map-regions">
-            <span class="sc-map-regions-label">{{ copy.partnerLabel }}</span>
+            <span class="sc-map-regions-label">{{ copy.officeLabel }}</span>
             <a
-              v-for="region in partnerRegions"
-              :key="region.id"
+              v-for="office in localOffices"
+              :key="office.id"
               href="#contact-inquiry"
-              class="sc-region-pill partner"
-              :class="{ active: activeId === region.id }"
-              @mouseenter="activeId = region.id"
+              class="sc-region-pill office"
+              :class="{ active: activeId === office.id }"
+              @mouseenter="activeId = office.id"
               @mouseleave="activeId = ''"
             >
-              <span class="sc-dot partner" aria-hidden="true" />
-              {{ regionLabel(region) }}
+              <span class="sc-dot office" aria-hidden="true" />
+              {{ regionLabel(office) }}
             </a>
           </div>
 
@@ -182,9 +178,8 @@ function countryTooltip(country) {
         </div>
 
         <div class="sc-map-legend">
-          <span><i class="sc-dot partner" />{{ copy.legendPartner }}</span>
+          <span><i class="sc-dot office" />{{ copy.legendOffice }}</span>
           <span><i class="sc-dot delivered" />{{ copy.legendDelivered }}</span>
-          <span><i class="sc-dot hq" />{{ copy.legendHq }}</span>
           <span><i class="sc-dot global" />{{ copy.legendGlobal }}</span>
         </div>
       </div>
@@ -258,16 +253,6 @@ function countryTooltip(country) {
   stroke-width: 0.55;
   transition: fill .18s ease;
 }
-.sc-country.is-partner {
-  fill: #c45229;
-  stroke: #fff3ee;
-  stroke-width: 0.7;
-  cursor: pointer;
-}
-.sc-country.is-partner:hover,
-.sc-country.is-partner.is-hovered {
-  fill: #9c3b1a;
-}
 .sc-country.is-delivered {
   fill: #366899;
   stroke: #eef5fc;
@@ -279,19 +264,19 @@ function countryTooltip(country) {
   fill: #254d75;
 }
 
-.sc-partner-pin,
+.sc-office-pin,
 .sc-delivered-pin { cursor: pointer; }
-.sc-pin-halo {
-  fill: rgba(196, 82, 41, 0.22);
+.sc-office-halo {
+  fill: rgba(217, 56, 41, 0.24);
   transition: fill .18s ease;
 }
-.sc-partner-pin.is-hovered .sc-pin-halo {
-  fill: rgba(196, 82, 41, 0.36);
+.sc-office-pin.is-hovered .sc-office-halo {
+  fill: rgba(217, 56, 41, 0.42);
 }
-.sc-pin-core {
-  fill: #b9441f;
+.sc-office-core {
+  fill: #d93829;
   stroke: #ffffff;
-  stroke-width: 1.5;
+  stroke-width: 1.6;
 }
 .sc-delivered-halo {
   fill: rgba(54, 104, 153, 0.22);
@@ -355,15 +340,15 @@ function countryTooltip(country) {
   text-decoration: none;
   transition: background .15s ease, border-color .15s ease;
 }
-.sc-region-pill.partner {
-  border: 1px solid #ecc6b8;
-  background: #fff5f0;
-  color: #8f3518;
+.sc-region-pill.office {
+  border: 1px solid #f0c2bd;
+  background: #fff3f2;
+  color: #b42318;
 }
-.sc-region-pill.partner:hover,
-.sc-region-pill.partner.active {
-  background: #fbe6dc;
-  border-color: #c45229;
+.sc-region-pill.office:hover,
+.sc-region-pill.office.active {
+  background: #fde3e0;
+  border-color: #d93829;
 }
 .sc-region-pill.delivered {
   border: 1px solid #b8cde2;
@@ -397,8 +382,7 @@ function countryTooltip(country) {
   height: 9px;
   border-radius: 50%;
 }
-.sc-dot.partner { background: #c45229; }
+.sc-dot.office { background: #d93829; }
 .sc-dot.delivered { background: #366899; }
-.sc-dot.hq { background: #24343e; }
 .sc-dot.global { background: #cfdce3; border: 1px solid #b5c6cf; }
 </style>
