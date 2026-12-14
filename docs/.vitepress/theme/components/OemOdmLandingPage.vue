@@ -39,12 +39,6 @@ const lineup = [
     img: '/images/products/in-place-inclinometer/in-place-inclinometer-ipi-product.jpg',
     alt: 'SCIS-IPI-03 In-Place Inclinometer',
     href: '/products/in-place-inclinometer'
-  },
-  {
-    name: '5G Automatic',
-    img: '/images/products/sliding-inclinometer/sliding-auto-mode-system.jpg',
-    alt: '5G Automatic Inclinometer Monitoring System',
-    href: '/products/high-precision-sliding-inclinometer'
   }
 ]
 
@@ -454,8 +448,8 @@ async function handleSubmit() {
 }
 .ed-lineup-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 .ed-prod {
   display: flex;
@@ -617,7 +611,7 @@ async function handleSubmit() {
   .ed-q-cell { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
   .ed-q-cell:last-child { border-bottom: none; }
   .ed-metrics, .ed-form-grid { grid-template-columns: 1fr; }
-  .ed-lineup-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ed-lineup-grid { grid-template-columns: 1fr; }
   .ed-top-link { display: none; }
 }
 </style>
