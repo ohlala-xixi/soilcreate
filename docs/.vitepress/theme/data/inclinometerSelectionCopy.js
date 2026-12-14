@@ -1,7 +1,7 @@
 export const selectionCopy = {
   en: {
-    title: 'Find your inclinometer',
-    intro: 'Choose an installation layout or data requirement to see which instruments fit.',
+    title: 'Inclinometer selector',
+    intro: 'Compare a sliding probe, an in-place inclinometer (IPI) and a flexible array. Start with your installation layout or the readings you need.',
     start: 'Compare instruments',
     match: 'Suggested starting point',
     compare: 'Options to compare',
@@ -84,15 +84,15 @@ export const selectionCopy = {
       flexible: { name: 'Flexible Inclinometer', fit: 'Automated profiles in vertical boreholes, horizontal settlement lines or tunnel rings.', benefit: 'Field-assembled segments let you configure length and plan recovery where access allows.' }
     },
     preview: {
-      sliding: 'Manual borehole surveys',
-      ipi: 'Automated readings in vertical boreholes',
-      flexible: '3D profiles, settlement lines and tunnel rings'
+      sliding: 'Survey several accessible boreholes with one portable probe. Choose scheduled manual profiles for grooved casing.',
+      ipi: 'Record movement at selected depths between visits. Check the vertical casing and specify where the sensors should sit.',
+      flexible: 'Follow a 3D profile along a borehole, a horizontal settlement line or a tunnel ring. Check the route if you plan to retrieve the array.'
     },
     advantagesTitle: 'Plan your installation',
     advantages: [
-      ['Installation and handling', 'Compare portable probes, lightweight IPI rods and flexible sections assembled on site.', 'Browse instruments', '/products/'],
+      ['Borehole coverage', 'A reading at one depth tells you little about movement between sensors. Mark the depths that matter before choosing IPI spacing.', 'Review IPI spacing', '/solutions/what-is-an-in-place-inclinometer-ipi-a-practical-guide-for-geotechnical-monitoring'],
       ['Data integration', 'Check RS-485 and Modbus RTU compatibility and plan for local recording during outages.', 'Read the integration guide', '/solutions/rs485-modbus-inclinometer-register-map-compatibility'],
-      ['Procurement and acceptance', 'When requesting a quote, include your site delivery date and any calibration or pressure-test records you need.']
+      ['Flexible array quotation', 'Separate the monitored length from the cable run. Ask for a segment layout, a list of accessories and an arrival estimate.', 'Build a flexible inclinometer RFQ', '/solutions/flexible-inclinometer-specification-guide-for-geotechnical-monitoring-procurement']
     ],
     resolution: 'Displacement resolution',
     customResolution: 'custom',

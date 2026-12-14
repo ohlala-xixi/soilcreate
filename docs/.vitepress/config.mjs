@@ -245,23 +245,23 @@ export default defineConfig({
     footer: false
   },
   head: [
-    ['script', { async: '', src: 'https://www.googletagmanager.com/gtag/js?id=G-KBD5FBWBZK' }],
     [
       'script',
       {},
-      `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-KBD5FBWBZK');`
-    ],
-    [
-      'script',
-      {},
-      `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-NXV7CZGC');`
+      `(function () {
+  if (!['soilcreate.com', 'www.soilcreate.com'].includes(location.hostname)) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', 'G-KBD5FBWBZK');
+  window.dataLayer.push({'gtm.start': Date.now(), event:'gtm.js'});
+  for (const path of ['gtag/js?id=G-KBD5FBWBZK', 'gtm.js?id=GTM-NXV7CZGC']) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/' + path;
+    document.head.appendChild(script);
+  }
+})();`
     ],
     ...(isProductionBuild && geoinflowUrl ? [[
       'script',

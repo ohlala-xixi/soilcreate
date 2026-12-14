@@ -2,7 +2,7 @@
 layout: page
 schemaType: product
 title: "In-Place Inclinometer (IPI) System | SCIS-IPI-03"
-description: "SCIS-IPI-03 in-place inclinometer (IPI) sensor chain for automated borehole displacement monitoring in deep excavations, slopes, tunnels, and dams. 0.01 mm/m standard resolution, carbon-fiber rods and RS-485 integration."
+description: "Configure an in-place inclinometer (IPI) system for automated borehole monitoring. Review SCIS-IPI-03 sensor spacing, carbon-fiber rods and RS-485 integration."
 primaryKeyword: "in-place inclinometer"
 category: "Deformation Monitoring"
 subcategory: "In-Place Inclinometer"

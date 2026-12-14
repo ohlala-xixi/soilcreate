@@ -125,6 +125,8 @@ Before comparing vendor quotations for a flexible inclinometer vs a traditional 
 5. **Logger & RS-485 / Modbus RTU integration**: Whether you need SoilCreate's logger and cloud platform or plan to poll via third-party SCADA/logger (see our [RS-485 inclinometer integration guide](/solutions/rs485-modbus-inclinometer-register-map-compatibility)).
 6. **Retrieval plan**: Whether the installation allows end-of-project extraction and redeployment.
 
+If you have chosen a flexible array, [build a flexible inclinometer RFQ](/solutions/flexible-inclinometer-specification-guide-for-geotechnical-monitoring-procurement) to compare coverage, logger access and delivery on the same scope.
+
 For a project-specific recommendation across all three instrument types, review the [inclinometer selection guide](/solutions/inclinometer-selection-guide-deep-excavation-slope-dam-tunnel) or [request a tailored SCIS-FI-02 quotation](/quote).
 
 <h2 class="sc-article-orange-heading">FAQ</h2>

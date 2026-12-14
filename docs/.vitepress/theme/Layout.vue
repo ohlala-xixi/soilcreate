@@ -44,6 +44,6 @@ onUnmounted(() => {
     <Content v-else />
   </main>
   <Footer v-if="!frontmatter.minimalChrome" />
-  <FloatingInclinometerSelector v-if="!frontmatter.minimalChrome" />
+  <FloatingInclinometerSelector v-if="!frontmatter.minimalChrome && !frontmatter.worksheetLink" />
   <InquiryModal />
 </template>

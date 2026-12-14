@@ -40,6 +40,7 @@ const getPath = () => window.location.pathname + window.location.search + window
 const isSmartInquiryPage = () => {
   const path = window.location.pathname
   const normalized = path.replace(/(?:\.html|\/)$/, '')
+  if (document.getElementById('rfq-worksheet')) return false
   return normalized !== selectorRoute('en') && (
     path.startsWith('/products/') || path.startsWith('/solutions/')
   )
@@ -99,7 +100,7 @@ export const initSmartInquiryTriggers = () => {
       trigger_reason: reason,
       page_path: window.location.pathname
     })
-    openInquiry(productName)
+    openInquiry(productName, 'automatic')
     return true
   }
 

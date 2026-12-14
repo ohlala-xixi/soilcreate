@@ -170,6 +170,7 @@ onUnmounted(() => window.removeEventListener('message', focusPreviewModule))
       <div class="sc-article-kicker">{{ frontmatter.category || 'SoilCreate Insights' }}</div>
       <h1>{{ frontmatter.title }}</h1>
       <p v-if="answerFirst" class="sc-article-answer-first">{{ answerFirst }}</p>
+      <a v-if="frontmatter.worksheetLink" class="sc-worksheet-link" href="#rfq-worksheet">{{ frontmatter.worksheetLink }} ↓</a>
       <div v-if="articleMeta.length" class="sc-article-meta">
         <div v-for="([label, value]) in articleMeta" :key="label">
           <span>{{ label }}</span>
@@ -266,3 +267,7 @@ onUnmounted(() => window.removeEventListener('message', focusPreviewModule))
     </section>
   </article>
 </template>
+
+<style scoped>
+.sc-worksheet-link { display:inline-block; margin-top:16px; color:inherit; font-weight:650; text-decoration:underline; text-underline-offset:4px; }
+</style>

@@ -1,7 +1,7 @@
 ---
 layout: page
-title: Inclinometer Selector for Geotechnical Monitoring
-description: Compare portable sliding, in-place and flexible inclinometers by installation layout, survey method, reuse, water exposure and delivery needs.
+title: Inclinometer Selector | Compare Sliding, IPI and Flexible Models
+description: Choose a sliding, in-place or flexible inclinometer by casing, monitoring layout and data needs. Check your options and prepare an enquiry with your answers.
 ---
 
 <InclinometerSelector />

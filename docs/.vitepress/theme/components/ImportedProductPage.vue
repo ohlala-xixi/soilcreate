@@ -5,6 +5,7 @@ import TechnologyStack from './TechnologyStack.vue'
 import catalog from '../data/products.json'
 import { importedProducts } from '../data/importedProducts.js'
 import { productPageHtml } from '../data/productPageHtml.js'
+import { models, selectorRoute } from '../data/inclinometerSelection.js'
 import { resourceRoute } from '../data/resources.js'
 import { renderInclinometerSpecifications, specificationTableMarker } from '../data/inclinometerSpecifications.js'
 import { spanishCaseCards, spanishProductCards, spanishProductPages } from '../data/spanish.js'
@@ -22,6 +23,7 @@ const props = defineProps({
   }
 })
 
+const isInclinometer = computed(() => Object.values(models).some(model => model.id === props.product))
 const isSpanish = computed(() => props.locale === 'es')
 const item = computed(() => importedProducts[props.product])
 const spanishItem = computed(() => spanishProductPages[props.product])
@@ -341,6 +343,11 @@ const localizedRelatedSolutions = computed(() =>
         >{{ copy.downloadCenter }} <span aria-hidden="true">↗</span></a>
       </section>
 
+      <nav v-if="isInclinometer" class="sc-instrument-links" :aria-label="isSpanish ? 'Selección de inclinómetros' : 'Inclinometer selection'">
+        <a :href="selectorRoute(locale)">{{ isSpanish ? 'Comparar inclinómetros en el selector' : 'Compare models in the inclinometer selector' }} →</a>
+        <a v-if="!isSpanish && product === 'flexible-inclinometer'" href="/solutions/flexible-inclinometer-specification-guide-for-geotechnical-monitoring-procurement">Prepare a flexible inclinometer RFQ →</a>
+      </nav>
+
       <section v-if="relatedProducts.length" class="sc-section">
         <h2 class="sc-section-title">{{ copy.relatedProducts }}</h2>
         <div class="sc-related-grid">
@@ -383,6 +390,11 @@ const localizedRelatedSolutions = computed(() =>
       </section>
 
       <section class="sc-section" id="quote-form">
+        <div v-if="!isSpanish && product === 'in-place-inclinometer'" class="sc-ipi-brief">
+          <h2>What to include in your IPI enquiry</h2>
+          <p>Send the number and depth of boreholes, casing type and inside diameter, target depths or spacing, logger model and required arrival date. Mark unknowns for review.</p>
+          <p><strong>Example request</strong> — “We have three 30 m boreholes with grooved casing in Calgary. Please propose spacing around the movement zone at 12–15 m and check compatibility with our RS-485 logger. Quote the logger separately if needed.”</p>
+        </div>
         <InquiryForm :product-name="displayTitle" :locale="props.locale" />
       </section>
 
@@ -394,6 +406,12 @@ const localizedRelatedSolutions = computed(() =>
 </template>
 
 <style scoped>
+.sc-instrument-links { display:flex; gap:12px 28px; flex-wrap:wrap; margin:0 0 32px; }
+.sc-instrument-links a { color:#99401e; font-weight:650; text-decoration:underline; text-underline-offset:4px; }
+.sc-ipi-brief { margin-bottom:24px; padding:18px 22px; border-left:3px solid #d96236; background:#f5f8fa; color:#30424c; }
+.sc-ipi-brief h2 { font-size:1.25rem; font-weight:700; }
+.sc-ipi-brief p { margin:.6rem 0 0; line-height:1.6; }
+
 .sc-download-center-link {
   display: inline-flex;
   align-items: center;

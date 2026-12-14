@@ -189,7 +189,7 @@ async function reset() {
       >
         <article v-for="item in displayedInstruments" :key="item.id" class="selector-instrument">
           <div class="selector-photo">
-            <img :src="item.image" alt="" width="286" height="180" decoding="async">
+            <img :src="item.image" :alt="item.name" width="286" height="180" decoding="async">
           </div>
           <div class="selector-instrument-copy">
             <h3>
@@ -234,6 +234,24 @@ async function reset() {
       <h2 id="selector-enquiry-heading" ref="enquiryHeading" tabindex="-1">{{ copy.enquiryTitle }}</h2>
       <p v-if="enquiry.brief">{{ copy.enquiryHint }}</p>
       <ContactInquiryForm :product-name="enquiry.product" :locale="locale" :project-brief="enquiry.brief" />
+    </section>
+
+    <section v-if="locale === 'en' && isComparing" class="selector-advantages" aria-labelledby="selector-examples">
+      <h2 id="selector-examples">Which readings do you need?</h2>
+      <div class="selector-evidence">
+        <article>
+          <h3>Monthly checks across several boreholes</h3>
+          <p>Can a technician visit every casing on schedule? With grooved casing and reliable access, start with a sliding probe.</p>
+        </article>
+        <article>
+          <h3>Movement between excavation stages</h3>
+          <p>If a crew cannot return for each stage, compare fixed IPI readings at selected depths with a full flexible profile.</p>
+        </article>
+        <article>
+          <h3>Settlement along an embankment</h3>
+          <p>For a horizontal line, start with a flexible array. Mark the section you need to measure and where the cable can exit.</p>
+        </article>
+      </div>
     </section>
 
     <section class="selector-advantages" aria-labelledby="selector-advantages-heading">
