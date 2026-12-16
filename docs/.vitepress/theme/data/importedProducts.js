@@ -125,8 +125,8 @@ export const importedProducts = {
   },
   'flexible-inclinometer': {
     title: 'Flexible Inclinometer',
-    seoTitle: 'Flexible Inclinometer | SCIS-FI-02 | SoilCreate',
-    description: 'SCIS-FI-02 and SCIS-FI-02-H flexible inclinometers for 3D deformation monitoring. Segmented, recoverable, reusable hardware with +/-0.002 degree repeatability, 0.01 mm/m displacement resolution at a 1 m gauge length, and IP68 / 5 MPa protection.',
+    seoTitle: 'Flexible Inclinometer (Shape Array) | SCIS-FI-02 | SoilCreate',
+    description: 'SCIS-FI-02 flexible shape array inclinometer for 3D borehole displacement, settlement, and tunnel convergence. +/-0.002 degree repeatability, +/-0.3 mm/30 m stability, open RS-485/Modbus RTU, IP68 / 5 MPa protection, and 3,000 m+ ready stock.',
     category: 'Deformation Monitoring',
     subcategory: 'Flexible Inclinometer',
     model: 'SCIS-FI-02 · 3-Axis · Segmented & Recoverable',
@@ -169,10 +169,10 @@ export const importedProducts = {
         link: '/specs/flexible-inclinometer.pdf'
       }
     ],
-    lead: 'A spine-structure 3D deformation monitoring array for large deformation and complex installation conditions.',
+    lead: 'The SCIS-FI-02 flexible shape array inclinometer delivers 3D borehole, settlement, and tunnel convergence monitoring with ±0.002° angular repeatability (±0.3 mm / 30 m system stability), open RS-485 / Modbus RTU output, IP68 / 5 MPa waterproofing, and 3,000 m+ factory stock ready for dispatch from 3 days.',
     overviewHeading: '3D deformation, segmented and recoverable, multi-mode layout',
     overview: [
-      'The flexible inclinometer measures displacement in X, Y, and Z through a spine-structure array of rigid sensing segments and flexible joints. The product can be deployed vertically in a borehole, horizontally in a trench, or in a ring layout around a tunnel section.',
+      'Designed as a segmented shape array inclinometer, the SCIS-FI-02 measures X, Y, and Z displacement through a spine-structure chain of rigid MEMS sensing segments and flexible joints. It deploys vertically in boreholes, horizontally in embankments/trenches, or in a ring around tunnel sections, and connects directly via documented RS-485 / Modbus RTU to Campbell Scientific, Worldsensing, or custom dataloggers.',
       'Because the array is segmented, it can be assembled on site, dismantled at project end, inspected, and redeployed on the next project.'
     ],
     metrics: [

@@ -1,8 +1,8 @@
 ---
 layout: page
 schemaType: product
-title: "Flexible Inclinometer | SCIS-FI-02"
-description: "Compare the SCIS-FI-02 flexible inclinometer and Hydro Enhanced SCIS-FI-02-H for 3D borehole displacement, horizontal settlement, and tunnel convergence."
+title: "Flexible Inclinometer (Shape Array) | SCIS-FI-02"
+description: "SCIS-FI-02 flexible shape array inclinometer for 3D borehole displacement, settlement, and tunnel convergence. ±0.002° repeatability, ±0.3 mm/30 m stability, open RS-485/Modbus RTU, and 3,000 m+ ready stock."
 primaryKeyword: "flexible inclinometer"
 category: "Deformation Monitoring"
 subcategory: "Flexible Inclinometer"
@@ -19,7 +19,7 @@ specs:
 head:
   - - meta
     - name: keywords
-      content: "flexible inclinometer, modular inclinometer array, borehole displacement monitoring, flexible inclinometer for settlement monitoring, tunnel convergence monitoring, RS485 inclinometer"
+      content: "shape array inclinometer, flexible inclinometer, modular inclinometer array, borehole displacement monitoring, flexible inclinometer for settlement monitoring, tunnel convergence monitoring, RS485 Modbus inclinometer"
 ---
 
 <ImportedProductPage product="flexible-inclinometer" />

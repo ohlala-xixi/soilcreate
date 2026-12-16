@@ -44,6 +44,23 @@
     <link rel="stylesheet" crossorigin href="./assets/index-BOZHMQMC.css">
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <!-- 供不执行 JavaScript 的搜索引擎与 AI 爬虫（GPTBot/ClaudeBot/PerplexityBot）读取的静态语义内容；浏览器加载 Vue 后自动无感接管 -->
+      <main style="max-width:960px;margin:2rem auto;padding:0 1.25rem;font-family:system-ui,-apple-system,sans-serif;color:#24343e;line-height:1.6;">
+        <h1>Inclinometer CSV Plotter</h1>
+        <p>Free browser-based geotechnical engineering utility by <a href="https://soilcreate.com/">SoilCreate</a>. Compare baseline and current borehole inclinometer CSV/TSV surveys by depth, plot Axis A and Axis B displacement profiles, audit missing or duplicate readings without interpolation, and export report-ready PNG charts and CSV tables. Project files stay 100% locally in your browser.</p>
+        <h2>Core Features</h2>
+        <ul>
+          <li>100% client-side execution: survey data never leaves your device.</li>
+          <li>Supports UTF-8/UTF-16 CSV and TSV files up to 5 MiB, metres (m) or feet (ft), millimetres (mm) or inches (in), and period (1.25) or comma (1,25) decimal separators.</li>
+          <li>Strict depth matching after unit conversion with zero silent interpolation—missing readings appear as explicit trace gaps and duplicate depths are flagged and excluded.</li>
+          <li>One-click export for Axis A / Axis B PNG charts, comparison CSV, and data checks audit CSV.</li>
+        </ul>
+        <h2>Frequently Asked Questions</h2>
+        <p><strong>What CSV format is supported?</strong> Any CSV/TSV file with a header row containing depth and pre-calculated Axis A and/or Axis B displacement columns such as <code>depth_m,a_mm,b_mm</code>.</p>
+        <p><strong>Are borehole files uploaded to a server?</strong> No. All parsing, unit conversion, plotting, and exports run locally in your browser.</p>
+        <p><strong>Related tools &amp; documentation:</strong> <a href="https://soilcreate.com/products/inclinometer-selector">Inclinometer Selector</a> · <a href="https://soilcreate.com/products/deformation-monitoring/flexible-inclinometer">Flexible Inclinometer (SCIS-FI-02)</a> · <a href="https://github.com/ohlala-xixi/inclinometer-csv-plotter">Open-Source Repository on GitHub</a></p>
+      </main>
+    </div>
   </body>
 </html>

@@ -101,6 +101,12 @@ const organizationSchema = {
   url: siteUrl,
   logo: logoImage,
   email: 'sales@soilcreate.com',
+  sameAs: [
+    'https://www.linkedin.com/company/109888328',
+    'https://www.youtube.com/channel/UC80anTRbKJSR3-jUU0fbX9g/videos',
+    'https://github.com/ohlala-xixi/soilcreate-controller',
+    'https://github.com/ohlala-xixi/inclinometer-csv-plotter'
+  ],
   contactPoint: [
     {
       '@type': 'ContactPoint',
@@ -279,7 +285,7 @@ export default defineConfig({
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }]
   ],
   transformPageData(pageData) {
-    pageData.title = stripDuplicateSiteName(pageData.title)
+    pageData.title = stripDuplicateSiteName(pageData.frontmatter?.searchTitle?.trim() || pageData.title)
   },
   transformHtml(html, _id, { page, pageData }) {
     const language = languageForPage(page, pageData.frontmatter || {})
