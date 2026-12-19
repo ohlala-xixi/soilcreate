@@ -2,7 +2,8 @@
 layout: seo-article
 lang: es-ES
 title: "Pruebas de Aceptación IPI (FAT/SAT): Qué Acordar Antes del Envío"
-description: "Defina la evidencia de recepción en fábrica y sitio para inclinómetros fijos IPI antes del envío: identidad del equipo, exportación reproducible, responsabilidades y registro de excepciones."
+searchTitle: "Pruebas de aceptación FAT y SAT para IPI"
+description: "Acuerde las pruebas de aceptación de los IPI en fábrica y en obra. Verifique la identidad del equipo, la exportación de datos y el registro de incidencias."
 answerFirst: "Las pruebas de aceptación de un inclinómetro fijo (IPI) deben permitir que el equipo receptor trace un resultado acordado desde los sensores identificados, pasando por la configuración y la línea base, hasta un registro exportado reproducible. Un certificado de calibración es solo una parte, no la entrega completa."
 category: "Distribuidores y compras técnicas"
 categoryId: "distributor-procurement-insights"

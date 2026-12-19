@@ -1,6 +1,7 @@
 ---
 layout: seo-article
 title: "What Is a Geotechnical Inclinometer? A Complete Guide to Types, Uses, and Monitoring Value"
+searchTitle: "Geotechnical Inclinometer Types and Applications"
 description: "Definition of a geotechnical inclinometer, with practical comparisons of sliding, in-place, and flexible systems for deformation monitoring projects."
 answerFirst: "A geotechnical inclinometer measures lateral ground or structural displacement, usually inside a borehole or installed monitoring path. It is used to track movement in deep excavations, slopes, dams, tunnels, retaining walls, and other geotechnical risk areas."
 category: "Inclinometer Basics"

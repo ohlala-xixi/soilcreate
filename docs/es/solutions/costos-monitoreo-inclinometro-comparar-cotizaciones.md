@@ -2,6 +2,7 @@
 layout: seo-article
 lang: es-ES
 title: "Costos de Monitoreo con Inclinómetro: Compare Cotizaciones con el Mismo Alcance"
+searchTitle: "Costos de monitoreo con inclinómetro y cotizaciones"
 description: "Compare cotizaciones de inclinómetros con un alcance común, un presupuesto ejemplo a dos años y una lista de verificación de instalación, datos, visitas de campo y entrega."
 answerFirst: "Compare los costos de monitoreo con inclinómetro sobre el mismo periodo y nivel de servicio, incluyendo accesos, visitas, revisión de datos, comunicaciones y mantenimiento. Un precio menor del sensor no garantiza un menor costo total del programa."
 category: "Distribuidores y compras técnicas"

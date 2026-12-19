@@ -1,6 +1,7 @@
 ---
 layout: seo-article
 title: "Flexible Inclinometer vs Traditional Inclinometer: Engineering & Cost Comparison"
+searchTitle: "Flexible vs. Traditional Inclinometers and Costs"
 description: "Compare a flexible inclinometer with traditional manual sliding inclinometers and in-place inclinometers across geometry, reading frequency, casing needs, and lifecycle cost."
 answerFirst: "A flexible inclinometer stays installed inside a borehole, trench, or tunnel lining to reconstruct continuous 3D deformation profiles automatically, while a traditional sliding inclinometer is lowered manually through grooved casing for periodic surveys. Choose based on reading frequency, curved or horizontal layout needs, site access, and multi-project reuse."
 category: "Product Guides"

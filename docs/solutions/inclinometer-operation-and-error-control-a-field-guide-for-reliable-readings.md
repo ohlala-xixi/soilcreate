@@ -1,6 +1,7 @@
 ---
 layout: seo-article
 title: "Inclinometer Operation and Error Control: A Field Guide for Reliable Readings"
+searchTitle: "Inclinometer Operation and Error Control"
 description: "Field guide to inclinometer operation and error control, including casing checks, probe handling, baseline quality, reading repeatability, and data review."
 answerFirst: "Reliable inclinometer operation depends on consistent probe orientation, clean casing, stable baselines, careful reading intervals, and disciplined error checks. Good field practice is what turns raw displacement readings into defensible monitoring data."
 category: "Installation & Troubleshooting"

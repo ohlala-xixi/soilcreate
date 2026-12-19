@@ -1,6 +1,7 @@
 ---
 layout: seo-article
 title: "Automated Inclinometer Monitoring System: From Sensor Data to Cloud Alarms"
+searchTitle: "Automated Inclinometer Monitoring and Cloud Alarms"
 description: "How an automated inclinometer monitoring system moves from sensor readings to logger storage, cloud trends, alarms, and field response decisions."
 answerFirst: "An automated inclinometer monitoring system continuously measures subsurface lateral displacement and sends readings to a data logger or cloud platform for trend tracking and alarms. It is used when manual readings are too slow or when high-risk sites need frequent monitoring."
 category: "Automation & Monitoring Technology"

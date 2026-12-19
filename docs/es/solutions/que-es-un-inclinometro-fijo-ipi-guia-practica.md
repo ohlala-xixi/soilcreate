@@ -2,7 +2,8 @@
 layout: seo-article
 lang: es-ES
 title: "¿Qué es un Inclinómetro Fijo (IPI)? Principio de Funcionamiento, Espaciamiento y Guía de Campo"
-description: "Conozca qué es un inclinómetro fijo (IPI), cómo las cadenas de sensores reconstruyen el desplazamiento profundo en sondeos, cómo definir el espaciamiento y cuándo especificar SCIS-IPI-03."
+searchTitle: "¿Qué es un inclinómetro fijo (IPI) y cómo funciona?"
+description: "Descubra cómo una cadena de sensores mide el desplazamiento en un sondeo, cómo elegir la separación entre sensores y cuándo usar un inclinómetro fijo."
 answerFirst: "Un inclinómetro fijo (IPI) es una cadena permanente de sensores de inclinación biaxiales suspendida dentro de una tubería ranurada para medir automáticamente el desplazamiento lateral del suelo o de una estructura. Captura tendencias continuas entre visitas de campo en excavaciones, taludes, muros, túneles y presas."
 category: "Guías de productos"
 categoryId: "product-guides"

@@ -2,7 +2,8 @@
 layout: seo-article
 lang: es-ES
 title: "Sistema de Monitoreo de Túneles: Convergencia, Asentamiento de Clave y Estabilidad del Macizo Rocoso"
-description: "Guía técnica de sistemas de monitoreo de túneles: convergencia de revestimiento, asentamiento de clave, desplazamiento en sondeos, carga de sostenimiento y selección de instrumentos de excavación a operación."
+searchTitle: "Monitoreo de túneles, convergencia y asentamiento"
+description: "Elija instrumentos para medir la convergencia del túnel, el asentamiento de la clave, el movimiento del terreno y las cargas de sostenimiento durante la excavación."
 answerFirst: "Un sistema de monitoreo de túneles integra convergencia del revestimiento, asentamiento de clave, desplazamiento del terreno circundante, esfuerzos en sostenimiento y presión de agua en una sola línea de tiempo vinculada al avance del frente."
 category: "Aplicaciones de monitoreo"
 categoryId: "monitoring-applications"

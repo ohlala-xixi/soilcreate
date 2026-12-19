@@ -227,15 +227,6 @@ const articles = [
     summary: 'Verify device register maps, IEEE-754 float decoding, logger settings, and sample exports before ordering an RS-485 inclinometer package.'
   },
   {
-    title: 'Flexible Inclinometer Deep Displacement Monitoring: Reclamation & Tunnel',
-    href: '/solutions/saa-deep-borehole-monitoring-island-reclamation-rail-tunnel',
-    categoryId: 'solutions-field-notes',
-    category: 'Solutions & Field Notes',
-    image: '/images/solutions/flexible-inclinometer-deep-borehole-monitoring/slope-fi-concept.webp',
-    imageAlt: 'Concept cutaway of a flexible array installed in a slope',
-    summary: 'Two recent deep-borehole FI projects: original A-axis profiles from island reclamation and two high-speed railway tunnel monitoring holes.'
-  },
-  {
     title: 'Slope Monitoring System: Linking Deep Displacement, Rainfall & Groundwater for Landslide Warning',
     href: '/solutions/slope-monitoring-system-how-deep-displacement-rainfall-and-groundwater-work-together',
     categoryId: 'monitoring-applications',

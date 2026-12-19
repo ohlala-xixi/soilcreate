@@ -1,6 +1,7 @@
 ---
 layout: seo-article
 title: "What Is a 3D Flexible Displacement Array? A Practical Guide"
+searchTitle: "What Is a 3D Flexible Displacement Array?"
 description: "Practical definition of a 3D flexible displacement array or flexible inclinometer, including how sensing segments reconstruct deformation shape in geotechnical monitoring."
 answerFirst: "A 3D flexible displacement array, often called a flexible inclinometer, is a chain of connected sensing segments that reconstructs deformation shape in three dimensions. It is used for slopes, embankments, retaining walls, tunnels, dams, and boreholes that need segmented displacement profiles."
 category: "Inclinometer Basics"

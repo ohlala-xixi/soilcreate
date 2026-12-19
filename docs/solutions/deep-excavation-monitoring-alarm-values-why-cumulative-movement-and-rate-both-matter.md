@@ -1,6 +1,7 @@
 ---
 layout: seo-article
 title: "Deep Excavation Monitoring Alarm Values: Why Cumulative Movement and Rate Both Matter"
+searchTitle: "Deep Excavation Alarms for Movement and Rate"
 description: "Deep excavation alarm guide explaining why cumulative movement and displacement rate must be reviewed together before warning escalation."
 answerFirst: "Deep excavation monitoring alarm values should consider both cumulative movement and movement rate. Total displacement shows how far the structure has moved, while rate reveals whether the condition is becoming more dangerous."
 category: "Data, Alarms & Risk Warning"

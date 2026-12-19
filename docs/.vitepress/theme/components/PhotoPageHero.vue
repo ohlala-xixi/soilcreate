@@ -8,7 +8,7 @@ defineProps({
 
 <template>
   <header class="sc-photo-page-hero">
-    <img class="sc-photo-page-hero-image" :src="image" alt="" fetchpriority="high" decoding="async">
+    <img class="sc-photo-page-hero-image" :src="image" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
     <div class="sc-photo-page-hero-content">
       <h1>{{ title }}</h1>
       <div class="sc-heading-line"></div>

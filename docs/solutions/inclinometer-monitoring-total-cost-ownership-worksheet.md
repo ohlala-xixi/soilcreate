@@ -1,6 +1,7 @@
 ---
 layout: seo-article
 title: "Inclinometer Monitoring Costs: Compare Quotations on the Same Scope"
+searchTitle: "Inclinometer Monitoring Costs and Quote Comparison"
 description: "Compare inclinometer quotations using a common scope, a two-year worked budget and a checklist for installation, data service, field visits and handover."
 answerFirst: "Compare inclinometer monitoring costs over the same period and required service, including access, visits, review, communications and maintenance. A lower sensor price does not necessarily produce a lower program cost."
 category: "Distributor & Procurement Insights"

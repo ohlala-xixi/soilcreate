@@ -2,7 +2,8 @@
 layout: seo-article
 lang: es-ES
 title: "Plan de Monitoreo de Excavaciones Profundas: Desplazamiento Horizontal, Puntales, Asentamiento y Agua Subterránea"
-description: "Guía técnica para diseñar un plan de monitoreo de excavaciones profundas: qué parámetros medir, cómo ubicar inclinómetros in situ (SCIS-IPI-03) e inclinómetros flexibles (SCIS-FI-02), frecuencias de lectura y umbrales de alarma por valor acumulado y velocidad."
+searchTitle: "Plan de monitoreo de excavaciones profundas"
+description: "Defina dónde instalar inclinómetros fijos o flexibles en una excavación profunda, con qué frecuencia medir y cómo fijar alertas por desplazamiento y velocidad."
 answerFirst: "Un plan de monitoreo de excavaciones profundas confiable combina el perfil de desplazamiento horizontal en profundidad (con inclinómetros in situ SCIS-IPI-03 o inclinómetro flexible SCIS-FI-02) con fuerza en puntales o anclajes, asentamiento de edificaciones vecinas y nivel freático, evaluando siempre dos umbrales: valor acumulado y tasa diaria de movimiento."
 category: "Aplicaciones de monitoreo"
 categoryId: "monitoring-applications"

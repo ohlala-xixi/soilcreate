@@ -2,7 +2,8 @@
 layout: seo-article
 lang: es-ES
 title: "Sistema de Monitoreo de Taludes: Desplazamiento Profundo, Lluvia y Agua Subterránea para Alerta de Deslizamientos"
-description: "Guía geotécnica de sistemas de monitoreo de taludes: cómo integrar inclinómetros en sondeo (IPI y inclinómetro flexible), estaciones GNSS superficiales, piezómetros y pluviómetros para detectar superficies de corte."
+searchTitle: "Monitoreo de taludes y alerta de deslizamientos"
+description: "Combine datos de inclinómetros en sondeos, estaciones GNSS, piezómetros y pluviómetros para localizar zonas de deslizamiento y seguir el movimiento del talud."
 answerFirst: "Un sistema eficaz de monitoreo de taludes correlaciona el desplazamiento profundo en la zona de corte (IPI o inclinómetro flexible) con el movimiento superficial GNSS, la presión de poros y la intensidad de lluvia para distinguir fluencia estacional de una inestabilidad acelerada."
 category: "Aplicaciones de monitoreo"
 categoryId: "monitoring-applications"

@@ -1,6 +1,7 @@
 ---
 layout: seo-article
 title: "Automated Inclinometer Installation Troubleshooting: Common Field Errors and Fixes"
+searchTitle: "Automated Inclinometer Installation Troubleshooting"
 description: "Field troubleshooting guide for automated inclinometer installation errors, including casing, orientation, cable protection, logger channels, baseline, and data checks."
 answerFirst: "Automated inclinometer installation troubleshooting starts by checking sensor orientation, casing condition, cable protection, logger channels, power, communication, and baseline readings. Most field errors can be reduced when installation records and data checks are completed before alarms are trusted."
 category: "Installation & Troubleshooting"

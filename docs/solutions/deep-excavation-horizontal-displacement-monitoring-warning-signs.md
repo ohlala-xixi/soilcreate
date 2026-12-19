@@ -1,11 +1,12 @@
 ---
 layout: seo-article
 title: "Deep Excavation Horizontal Displacement Monitoring: 5 Warning Signs Before Failure"
+searchTitle: "5 Warning Signs of Deep Excavation Wall Movement"
 description: "Five warning signs in deep excavation horizontal displacement monitoring, from accelerating wall movement to abnormal depth profiles and linked site changes."
 answerFirst: "Deep excavation horizontal displacement monitoring identifies early warning signs such as accelerating wall movement, abnormal depth profiles, sudden rate changes, and displacement linked with groundwater or support changes. These signals help teams respond before deformation becomes unstable."
 category: "Data, Alarms & Risk Warning"
 categoryId: "data-alarms-risk-warning"
-primaryKeyword: "deep excavation horizontal displacement monitoring"
+primaryKeyword: "deep excavation wall movement warning signs"
 readingTime: "8 min read"
 updated: "2026-09-08"
 image: "/images/shared/hero/bridge-infrastructure-hero.jpg"

@@ -1,6 +1,7 @@
 ---
 layout: seo-article
 title: "Deep Excavation Collapse Case Study: What Monitoring Failure Teaches Contractors"
+searchTitle: "Deep Excavation Collapse Case Study for Contractors"
 description: "A deep excavation collapse case study focused on weak baselines, ignored trends, alarm response gaps, and what contractors can improve before risk escalates."
 answerFirst: "A deep excavation collapse case study helps contractors understand how missing alarms, weak baselines, ignored displacement trends, or poor response plans can turn monitoring data into a late warning. The practical lesson is to connect readings with action before movement becomes critical."
 category: "Case Studies & Field Notes"

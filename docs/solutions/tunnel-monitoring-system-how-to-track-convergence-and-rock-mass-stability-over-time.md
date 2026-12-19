@@ -1,7 +1,8 @@
 ---
 layout: seo-article
 title: "Tunnel Monitoring System: Tracking Convergence, Crown Settlement & Surrounding Ground Stability"
-description: "Engineering guide to tunnel monitoring systems covering lining convergence, crown settlement, borehole ground movement, support stress, and instrument selection from excavation to operation."
+searchTitle: "Tunnel Monitoring for Convergence and Rock Movement"
+description: "Choose instruments to monitor tunnel lining convergence, crown settlement, ground displacement and support loads from excavation through operation."
 answerFirst: "A tunnel monitoring system combines lining convergence, crown settlement, surrounding ground displacement, support load, and groundwater measurements along a shared excavation timeline. Linking lining deformation with deep borehole profiles helps engineers verify whether ground response is stabilizing after support installation."
 category: "Monitoring Applications"
 categoryId: "monitoring-applications"

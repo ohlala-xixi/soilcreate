@@ -2,7 +2,8 @@
 layout: seo-article
 lang: es-ES
 title: "Integración de Inclinómetros RS485: Decodifique Una Respuesta Antes de Conectar el Sistema"
-description: "Verifique el mapa de registros, ajustes del registrador y exportación de ejemplo antes de ordenar. Use un ejemplo documentado de punto flotante IEEE-754 para definir una prueba de compatibilidad."
+searchTitle: "Inclinómetros RS485 y Modbus, prueba de integración"
+description: "Antes de comprar, compruebe el mapa de registros, la configuración del registrador y la exportación de datos con un ejemplo de decodificación IEEE 754."
 answerFirst: "Inicie la integración de un inclinómetro RS485 con un mapa de registros versionado y una respuesta decodificada de forma independiente. RS485 define la interfaz eléctrica; no especifica el protocolo, el formato numérico ni el significado del valor devuelto."
 category: "Automatización y tecnología de monitoreo"
 categoryId: "automation-monitoring-technology"

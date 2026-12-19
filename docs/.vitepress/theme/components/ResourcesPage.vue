@@ -98,7 +98,7 @@ const videoSections = computed(() => [
     <div v-else class="sc-resources-inner sc-resources-body sc-media-library">
       <a class="sc-linkedin-banner" :href="mediaChannels.linkedIn" target="_blank" rel="noopener noreferrer">
         <span class="sc-linkedin-logo">
-          <img src="/images/logo/soilcreate-icon.png" alt="" width="38" height="38" decoding="async">
+          <img src="/images/logo/soilcreate-icon.png" alt="" aria-hidden="true" width="38" height="38" decoding="async">
         </span>
         <span class="sc-linkedin-title">{{ copy.linkedInTitle }}</span>
         <span class="sc-linkedin-action">{{ copy.linkedInAction }} <span aria-hidden="true">↗</span></span>
@@ -109,7 +109,7 @@ const videoSections = computed(() => [
           <li v-for="video in youtubeVideos[section.id]" :key="video.id">
             <a class="sc-video-card" :href="'https://www.youtube.com/watch?v=' + video.id" target="_blank" rel="noopener noreferrer">
               <span class="sc-video-photo">
-                <img :src="video.image" alt="" width="320" height="240" loading="lazy" decoding="async">
+                <img :src="video.image" alt="" aria-hidden="true" width="320" height="240" loading="lazy" decoding="async">
               </span>
               <span class="sc-video-caption">
                 <strong>{{ video.title[locale] }}</strong>

@@ -1,6 +1,7 @@
 ---
 layout: seo-article
 title: "Flexible Inclinometer Specifications and RFQ Checklist"
+searchTitle: "Flexible Inclinometer Specs and RFQ Checklist"
 description: "Build a flexible inclinometer RFQ for a borehole, settlement line or tunnel ring. Compare segment spacing, casing, logger access, recovery and delivery."
 answerFirst: "Two quotes for the same length of flexible inclinometer can cover different parts of your project. Give each supplier the same drawing, identify where you need readings and ask for an itemized quote. Use the worksheet below to prepare your request."
 category: "Distributor & Procurement Insights"

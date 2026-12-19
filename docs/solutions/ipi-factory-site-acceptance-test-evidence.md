@@ -1,6 +1,7 @@
 ---
 layout: seo-article
 title: "IPI Acceptance Testing: What to Agree Before Shipment"
+searchTitle: "IPI Acceptance Testing Before Shipment"
 description: "Define IPI factory and site handover evidence before shipment: equipment identity, a reproducible export, responsibilities and an exception closeout record."
 answerFirst: "IPI acceptance testing should leave the receiving team able to trace an agreed result from identified sensors through configuration and baseline to an exported record. A calibration certificate is one part of that evidence, not the complete handover."
 category: "Distributor & Procurement Insights"

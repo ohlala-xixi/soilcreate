@@ -1,7 +1,8 @@
 ---
 layout: seo-article
 title: "Slope Monitoring System: Linking Deep Displacement, Rainfall & Groundwater for Landslide Warning"
-description: "Geotechnical guide to slope monitoring systems: how deep borehole inclinometers (IPI and flexible inclinometer), GNSS surface stations, piezometers, and rain gauges work together to detect landslide slip zones."
+searchTitle: "Slope Monitoring Systems for Landslide Warnings"
+description: "Combine borehole inclinometer readings with surface GNSS data, pore water pressure and rainfall to locate slip zones and track slope movement."
 answerFirst: "An effective slope monitoring system correlates subsurface shear-zone displacement (in-place inclinometers or flexible inclinometer arrays) with surface GNSS movement, pore-water pressure, and rainfall intensity. Tracking displacement rate alongside groundwater rise separates seasonal creep from accelerating landslide instability."
 category: "Monitoring Applications"
 categoryId: "monitoring-applications"

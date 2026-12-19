@@ -2,7 +2,8 @@
 layout: seo-article
 lang: es-ES
 title: "Sistema de Monitoreo de Salud Estructural de Puentes: Estructura y Cimentación de Obra a Operación"
-description: "Guía práctica de monitoreo de puentes: inclinación de pilas, desplazamiento lateral en estribos, asentamiento de terraplenes de acceso, deformación, vibración y adquisición automatizada."
+searchTitle: "Monitoreo de la salud estructural de puentes"
+description: "Planifique el monitoreo de un puente desde la construcción hasta la operación. Mida la inclinación de pilas, el desplazamiento de estribos, la deformación y la vibración."
 answerFirst: "Un sistema de monitoreo de salud estructural de puentes combina sensores de superestructura (deformación, vibración, flecha, temperatura) con monitoreo geotécnico de subestructura (inclinación de pilas, desplazamiento lateral en estribos y asentamiento de accesos)."
 category: "Aplicaciones de monitoreo"
 categoryId: "monitoring-applications"

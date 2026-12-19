@@ -1,6 +1,7 @@
 ---
 layout: seo-article
 title: "Inclinometer Selection Guide for Excavation, Slope, Dam, and Tunnel Projects"
+searchTitle: "Inclinometer Selection by Project Type"
 description: "A technical inclinometer selection guide for matching instrument type to deformation risk, borehole depth, reading frequency, site access, and project reporting needs."
 answerFirst: "An inclinometer selection guide helps match the instrument type to site risk, monitoring depth, reading frequency, and access conditions. Sliding inclinometers, in-place inclinometers, and flexible arrays each fit different excavation, slope, dam, and tunnel monitoring needs."
 category: "Product Guides"

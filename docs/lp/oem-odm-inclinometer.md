@@ -1,6 +1,7 @@
 ---
 layout: page
 minimalChrome: true
+indexingIntent: exclude
 noindex: true
 sitemap: false
 title: OEM & ODM Inclinometer Manufacturing Partner | SoilCreate

@@ -1,6 +1,7 @@
 ---
 layout: seo-article
 title: "Dam Safety Monitoring System: How Seepage, Deformation, Rainfall, and Water Level Work Together"
+searchTitle: "Dam Safety Monitoring for Seepage and Deformation"
 description: "Dam safety monitoring guide for linking seepage, deformation, rainfall, reservoir level, and internal movement data into a defensible review workflow."
 answerFirst: "A dam safety monitoring system combines deformation, seepage, rainfall, water level, and structural response data to detect abnormal behavior early. The goal is to understand trends and support timely engineering decisions before risk develops."
 category: "Monitoring Applications"

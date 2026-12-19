@@ -1,11 +1,12 @@
 ---
 layout: seo-article
 title: "Deep Excavation Horizontal Displacement Monitoring: How to Link Strut Force, Settlement, and Groundwater Data"
+searchTitle: "Deep Excavations, Strut Loads and Wall Movement"
 description: "How to interpret deep excavation horizontal displacement monitoring together with strut force, settlement, groundwater, and construction stages."
 answerFirst: "Deep excavation horizontal displacement monitoring is most useful when wall movement is reviewed together with strut force, settlement, and groundwater data. A single displacement curve rarely explains the full behavior of an excavation support system."
 category: "Data, Alarms & Risk Warning"
 categoryId: "data-alarms-risk-warning"
-primaryKeyword: "deep excavation horizontal displacement monitoring"
+primaryKeyword: "deep excavation strut force and wall displacement monitoring"
 readingTime: "8 min read"
 updated: "2026-09-08"
 image: "/images/shared/hero/bridge-infrastructure-hero.jpg"

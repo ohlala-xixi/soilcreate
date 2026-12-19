@@ -1,7 +1,8 @@
 ---
 layout: seo-article
 title: "Bridge Health Monitoring System: Structural & Foundation Measurements from Construction to Operation"
-description: "Practical guide to bridge health monitoring systems covering pier tilt, abutment lateral ground movement, approach embankment settlement, strain, vibration, and automated data acquisition."
+searchTitle: "Bridge Health Monitoring for Piers and Abutments"
+description: "Plan bridge monitoring from construction through operation. Track pier tilt, abutment movement, approach settlement, strain and vibration."
 answerFirst: "A bridge health monitoring system combines superstructure sensors (strain, vibration, deflection, temperature) with substructure and geotechnical monitoring (pier tilt, abutment lateral displacement, and approach settlement). Separating thermal cycles from permanent foundation movement is essential for actionable structural alarms."
 category: "Monitoring Applications"
 categoryId: "monitoring-applications"

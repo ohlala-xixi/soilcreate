@@ -1,6 +1,7 @@
 ---
 layout: seo-article
 title: "SoilCreate Inclinometer Selection Guide for RFQ and Project Configuration"
+searchTitle: "Inclinometer Configuration and RFQ Guide"
 description: "A SoilCreate procurement guide for configuring manual sliding inclinometers, in-place inclinometers, and flexible displacement arrays before RFQ or distributor quotation."
 answerFirst: "The SoilCreate inclinometer selection guide helps buyers turn project requirements into a clear RFQ. It compares SoilCreate manual sliding inclinometers, in-place inclinometers, and flexible displacement arrays by monitoring objective, depth, frequency, access, data output, and support needs."
 category: "Product Guides"

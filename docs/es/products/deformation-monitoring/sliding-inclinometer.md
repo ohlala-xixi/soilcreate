@@ -1,5 +1,6 @@
 ---
 title: Inclinómetro deslizante portátil para mediciones manuales en sondeos
+searchTitle: "Inclinómetro deslizante portátil para sondeos"
 description: Compare los inclinómetros deslizantes Bluetooth SCIS-SI-01-A y SCIS-SI-01-B para campañas manuales en sondeos con lecturas A0/A180.
 lang: es-ES
 schemaType: product

@@ -1,6 +1,7 @@
 ---
 title: "Inclinómetros in Situ (IPI) / Inclinómetro Fijo | SCIS-IPI-03"
-description: "Cadena de inclinómetros in situ (inclinómetro fijo IPI) SCIS-IPI-03 para monitoreo automatizado 24/7 de desplazamiento en sondeos de excavaciones profundas, taludes, túneles y presas. Resolución de 0,01 mm/m, varillas de fibra de carbono y bus RS-485 abierto."
+searchTitle: "Inclinómetro fijo in situ (IPI) SCIS-IPI-03"
+description: "El inclinómetro fijo SCIS-IPI-03 mide desplazamientos en sondeos las 24 horas. Consulte su resolución de 0,01 mm/m, varillas de fibra de carbono y conexión RS-485."
 primaryKeyword: "inclinómetros in situ"
 lang: es-ES
 schemaType: product

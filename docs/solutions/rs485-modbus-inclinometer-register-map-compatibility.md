@@ -1,6 +1,7 @@
 ---
 layout: seo-article
 title: "RS485 Inclinometer Integration: Decode One Response Before Connecting the System"
+searchTitle: "RS485 Inclinometer Integration and Data Decoding"
 description: "Check the device register map, logger settings and sample export before ordering. Use a documented float example to define an inclinometer compatibility trial."
 answerFirst: "Start RS485 inclinometer integration with a versioned device register map and one decoded response. RS485 identifies an electrical interface; it does not specify the protocol, numeric format or meaning of the returned value."
 category: "Automation & Monitoring Technology"

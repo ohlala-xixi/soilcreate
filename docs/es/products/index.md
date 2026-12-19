@@ -1,6 +1,7 @@
 ---
 title: Productos de monitoreo geotecnico e inclinometros
-description: "Catalogo SoilCreate en espanol: In-Place Inclinometer IPI, matriz de inclinómetros flexibles inclinómetro flexible, Portable Sliding Inclinometer, GNSS, tiltmeter, sensores VW y data loggers."
+searchTitle: "Instrumentos de monitoreo geotécnico"
+description: "Explore inclinómetros fijos, flexibles y deslizantes, estaciones GNSS, sensores de cuerda vibrante y registradores de datos para monitoreo geotécnico."
 lang: es-ES
 ogImage: /images/home/soilcreate-monitoring-instruments-hero.jpg
 ---

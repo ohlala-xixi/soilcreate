@@ -2,6 +2,7 @@
 layout: seo-article
 lang: es-ES
 title: "Inclinómetro Flexible vs Inclinómetro Tradicional: Comparativa Técnica y de Costos"
+searchTitle: "Inclinómetros flexibles y tradicionales, costos"
 description: "Compare un inclinómetro flexible con inclinómetros deslizantes manuales e inclinómetros fijos (IPI) en geometría, frecuencia de lectura, tubería y costo de ciclo de vida."
 answerFirst: "Un inclinómetro flexible permanece instalado dentro de un sondeo, zanja o revestimiento de túnel para reconstruir perfiles 3D automáticamente, mientras que un inclinómetro deslizante tradicional se desciende manualmente en tubería ranurada para campañas periódicas. La elección depende de la frecuencia de lectura, trazados horizontales o curvos, acceso en obra y reutilización."
 category: "Guías de productos"

@@ -1,6 +1,7 @@
 ---
 layout: seo-article
 title: "Open-Pit Mine Slope Monitoring: How Automation Reduces Inspection Blind Spots"
+searchTitle: "Automated Slope Monitoring in Open-Pit Mines"
 description: "Open-pit mine slope monitoring guide explaining how automated displacement, groundwater, rainfall, and surface movement data reduce inspection blind spots."
 answerFirst: "Open-pit mine slope monitoring uses displacement, groundwater, rainfall, and surface movement data to detect slope instability earlier. Automation reduces inspection blind spots by collecting frequent readings from areas that are difficult or risky to access manually."
 category: "Monitoring Applications"

@@ -2,6 +2,7 @@
 layout: page
 schemaType: product
 title: "Portable Inclinometer System | Digital Inclinometer Probe"
+searchTitle: "Portable Inclinometer System | Digital Inclinometer Probe"
 description: "Compare the SCIS-SI-01-A and B portable inclinometer system options. Choose a digital inclinometer probe for manual borehole surveys and Bluetooth data capture."
 category: "Deformation Monitoring"
 subcategory: "Portable Sliding Inclinometer"
