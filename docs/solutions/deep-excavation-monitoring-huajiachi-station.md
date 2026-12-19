@@ -266,7 +266,7 @@ This makes it useful for:
 - Projects near buildings and utilities
 - Sites requiring automated deformation warning
 
-The choice between manual inclinometers and IPI systems depends on project requirements, but continuous monitoring can provide additional value where rapid deformation is possible.
+At Huajiachi Station, the IPI chain recorded lateral movement at depth. For a different excavation where the team also needs to track settlement along a horizontal line behind the wall, a [flexible inclinometer array](/products/deformation-monitoring/flexible-inclinometer) can follow that line. The two layouts answer different questions about where the ground is moving.
 
 ## What This Case Demonstrates
 

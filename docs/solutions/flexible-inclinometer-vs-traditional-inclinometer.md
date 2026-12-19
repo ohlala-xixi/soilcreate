@@ -72,7 +72,7 @@ faqs:
 When geotechnical engineers search **flexible array vs inclinometer** or **flexible inclinometer vs traditional inclinometer**, they are usually weighing two fundamentally different ways of capturing subsurface movement:
 
 - A **traditional sliding inclinometer** (such as the [SoilCreate SCIS portable inclinometer](/products/deformation-monitoring/sliding-inclinometer)) is a single precision probe lowered manually down a vertical four-groove casing on a metered cable. Every survey requires an operator on site to run A0 and A180 passes at 0.5 m steps.
-- A **flexible inclinometer** (such as the [SoilCreate SCIS-FI-02](/products/deformation-monitoring/flexible-inclinometer)) is a continuous spine of rigid 3-axis MEMS sensing segments connected by flexible joints. Installed once and connected to a data logger over RS-485, it reconstructs the full 3D shape automatically on a configured schedule—vertically in a borehole, horizontally in an embankment trench, or circumferentially along a tunnel lining.
+- A **flexible inclinometer** stays in place between readings. In a [shape array inclinometer](/products/deformation-monitoring/flexible-inclinometer) such as the SoilCreate SCIS-FI-02, flexible joints connect rigid segments containing three-axis MEMS sensors. An RS-485 logger collects readings on a schedule, so the team can compare profiles along a borehole, an embankment trench or a tunnel lining without sending an operator back for each survey.
 
 A third option—the [in-place inclinometer (IPI)](/products/deformation-monitoring/in-place-inclinometer)—sits between them: automated like a flexible inclinometer, but built from rigid rods mounted inside vertical grooved casing.
 

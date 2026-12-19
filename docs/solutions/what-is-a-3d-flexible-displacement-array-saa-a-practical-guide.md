@@ -58,6 +58,8 @@ faqs:
 
 A **3D flexible displacement array**, often called a flexible inclinometer, is a connected chain of sensing segments that reconstructs a three-dimensional deformation profile from installed measurement points. It is used where the shape of movement matters along a borehole, slope, embankment, retaining structure, tunnel, or settlement line.
 
+For example, a [shape array inclinometer](/products/deformation-monitoring/flexible-inclinometer) installed along a tunnel lining records the tilt of each segment. Comparing the reconstructed profile with the installation baseline shows where the lining has changed shape.
+
 ## Why This Topic Matters on Site
 
 Most bad monitoring decisions start before the first alarm. The baseline is weak, the field note is missing, or the alarm rule was copied from another project without enough thought.
