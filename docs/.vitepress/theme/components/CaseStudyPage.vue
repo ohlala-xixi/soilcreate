@@ -164,13 +164,40 @@ const articles = [
     summary: 'A buyer-friendly checklist for accuracy, range, temperature stability, communication, installation, and long-term service.'
   },
   {
-    title: 'ShapeArray (SAA) Alternative & Compatibility Guide: Open Modbus vs Proprietary Loggers',
+    title: 'Modular Shape Array Inclinometer & Compatibility Guide: Open Modbus vs Proprietary Loggers',
     href: '/solutions/shapearray-alternative-compatibility-guide',
     categoryId: 'product-guides',
     category: 'Product Guides',
     image: '/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg',
     imageAlt: 'SoilCreate SCIS-FI-02 modular flexible shape array inclinometer with stainless-steel segments',
-    summary: 'Compare modular RS-485/Modbus flexible inclinometer arrays against proprietary ShapeArray systems and rigid IPI strings.'
+    summary: 'Compare modular RS-485/Modbus flexible shape array inclinometers against proprietary fixed-length arrays and rigid IPI strings.'
+  },
+  {
+    title: 'A0 / A180 Checksum & Bias Shift: Step-by-Step Portable Inclinometer Survey Guide',
+    href: '/solutions/portable-inclinometer-a0-a180-checksum-field-guide',
+    categoryId: 'installation-troubleshooting',
+    category: 'Installation & Troubleshooting',
+    image: '/images/products/sliding-inclinometer/high-precision-sliding-inclinometer-product.jpg',
+    imageAlt: 'SoilCreate SCIS-SI-01 Bluetooth portable sliding inclinometer probe and cable reel',
+    summary: 'Run A0 and A180 borehole passes, verify field checksums, diagnose bias shift vs casing error, and plot CSV profiles free online.'
+  },
+  {
+    title: 'IPI String Gauge Length & Spacing Design Guide (0.5 m / 1 m / 2 m / 3 m)',
+    href: '/solutions/ipi-string-gauge-length-spacing-design-guide',
+    categoryId: 'product-guides',
+    category: 'Product Guides',
+    image: '/images/products/in-place-inclinometer/in-place-inclinometer-ipi-product.jpg',
+    imageAlt: 'SoilCreate SCIS-IPI-03 automated in-place inclinometer sensor chain with carbon-fiber rods',
+    summary: 'Design zoned IPI sensor spacing across shear zones, check 120 g/m carbon-fiber rod handling, and size single-bus RS-485 Modbus strings.'
+  },
+  {
+    title: 'Flexible Inclinometer vs. In-Place Inclinometer (IPI): 3-Year TCO, Accuracy & Field Selection',
+    href: '/solutions/flexible-inclinometer-vs-in-place-inclinometer-tco-accuracy',
+    categoryId: 'product-guides',
+    category: 'Product Guides',
+    image: '/images/products/in-place-inclinometer/in-place-inclinometer-bundle.jpg',
+    imageAlt: 'SoilCreate automated inclinometer hardware comparison for multi-year geotechnical monitoring TCO',
+    summary: 'Compare SCIS-FI-02 flexible arrays and SCIS-IPI-03 sensor chains across 3-year TCO, accuracy, shear survival, and project reuse.'
   },
   {
     title: 'Flexible Inclinometer vs Traditional Inclinometer: Engineering & Cost Comparison',

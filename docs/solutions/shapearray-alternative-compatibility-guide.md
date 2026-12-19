@@ -1,12 +1,12 @@
 ---
 layout: seo-article
-title: "ShapeArray (SAA) Alternative & Compatibility Guide: Open Modbus vs Proprietary Loggers"
-searchTitle: "ShapeArray Alternative: Open Modbus Flexible Inclinometer"
-description: "Compare flexible shape array inclinometer alternatives for deep boreholes, settlement, and tunnel convergence. Review SCIS-FI-02 (±0.002° repeatability, IP68 5 MPa, RS-485 Modbus RTU)."
-answerFirst: "A practical ShapeArray (SAA) alternative for automated 3D subsurface monitoring is a modular flexible inclinometer array with open RS-485 / Modbus RTU output, such as the SoilCreate SCIS-FI-02. It provides ±0.002° angular repeatability, better than ±0.3 mm / 30 m system stability, IP68 / 5 MPa water-pressure protection (8 MPa option), and field-assembled 0.3 / 0.5 / 1 m segments up to 128 nodes per cable without proprietary logger lock-in."
+title: "Modular Shape Array Inclinometer & Compatibility Guide: Open Modbus vs Proprietary Loggers"
+searchTitle: "Open Modbus Shape Array Inclinometer Compatibility Guide"
+description: "Compare modular flexible shape array inclinometers against proprietary fixed-length arrays for deep boreholes, settlement, and tunnel convergence. Review SCIS-FI-02 specs."
+answerFirst: "For automated 3D subsurface monitoring without proprietary logger lock-in, a modular flexible shape array inclinometer with open RS-485 / Modbus RTU output—such as the SoilCreate SCIS-FI-02—delivers ±0.002° angular repeatability, better than ±0.3 mm / 30 m system stability, IP68 / 5 MPa water-pressure protection (8 MPa option), and field-assembled 0.3 / 0.5 / 1 m segments up to 128 nodes per cable."
 category: "Product Guides"
 categoryId: "product-guides"
-primaryKeyword: "ShapeArray alternative"
+primaryKeyword: "shape array inclinometer"
 readingTime: "7 min read"
 published: "2026-12-19"
 updated: "2026-12-19"
@@ -15,9 +15,9 @@ imageAlt: "SoilCreate SCIS-FI-02 modular flexible shape array inclinometer with 
 head:
   - - meta
     - name: keywords
-      content: "ShapeArray alternative, shape array inclinometer, flexible inclinometer, RS485 Modbus inclinometer, SAA inclinometer comparison, modular inclinometer array"
+      content: "shape array inclinometer, flexible inclinometer, modular inclinometer array, RS485 Modbus inclinometer, open protocol inclinometer array"
 takeaways:
-  - "Open RS-485 / Modbus RTU with AutoID lets SCIS-FI-02 connect directly to Campbell Scientific loggers, industrial PLCs, or third-party cloud platforms without vendor lock-in."
+  - "Open RS-485 / Modbus RTU with AutoID lets SCIS-FI-02 connect directly to third-party RS-485 dataloggers, industrial PLCs, or cloud gateways without vendor lock-in."
   - "Field-assembled 0.3 / 0.5 / 1 m segments let contractors adjust active length on site, recover hardware after excavation, and redeploy across future projects."
   - "Verified SCIS-FI-02 hardware specs include ±0.002° angular repeatability, ±0.3 mm / 30 m stability, 0–360° range, Rmin ≥ 0.3 m bend radius, and IP68 / 5 MPa protection (8 MPa option)."
   - "With 3,000 m+ ready stock, modular flexible arrays remove the 4–8 week factory bottleneck common on urgent urban excavation and landslide jobs."
@@ -56,30 +56,30 @@ relatedArticles:
     category: "Product Guides"
     summary: "Understand segment geometry, reference ends, and 3D deformation reconstruction in deep boreholes."
 faqs:
-  - question: "Can SCIS-FI-02 replace a Measurand ShapeArray inside an existing 70 mm inclinometer casing?"
+  - question: "Can SCIS-FI-02 be installed inside an existing 70 mm inclinometer casing?"
     answer: "Yes. With an 18 mm body diameter (25 mm max / 29 mm splice diameter), SCIS-FI-02 fits inside standard 70 mm grooved ABS/PVC inclinometer casings as well as smaller dedicated PVC conduits using centered installation kits."
   - question: "Does a flexible shape array inclinometer require a proprietary SoilCreate data logger?"
-    answer: "No. While SoilCreate supplies paired 4G/cloud loggers, SCIS-FI-02 communicates over standard RS-485 Modbus RTU (up to 128 segments per cable with AutoID), allowing direct connection to Campbell Scientific loggers, industrial PLCs, or third-party gateways."
+    answer: "No. While SoilCreate supplies paired 4G/cloud loggers, SCIS-FI-02 communicates over standard RS-485 Modbus RTU (up to 128 segments per cable with AutoID), allowing direct connection to third-party RS-485 dataloggers, industrial PLCs, or standard telemetry gateways."
   - question: "How does field assembly improve project flexibility compared with fixed-length arrays?"
     answer: "Because SCIS-FI-02 uses modular 0.3 m, 0.5 m, or 1 m segments assembled on site, crews can adjust active length if borehole depth changes, replace an individual damaged segment, and recover the array for future projects."
-  - question: "When should I choose an In-Place Inclinometer (IPI) instead of a ShapeArray alternative?"
+  - question: "When should I choose an In-Place Inclinometer (IPI) instead of a flexible shape array inclinometer?"
     answer: "Choose an IPI string such as SCIS-IPI-03 when monitoring small-to-moderate lateral movement in straight vertical boreholes where zoned spacing (1–3 m) and 120 g/m carbon-fiber rods reduce initial hardware cost. Choose a flexible array when you need continuous coverage, horizontal settlement, or tunnel convergence rings."
 ---
 
-## Why Engineering Teams Evaluate a ShapeArray Alternative
+## Why Engineering Teams Evaluate Open-Protocol Shape Array Inclinometers
 
-ShapeArray instruments (originally developed by Measurand and now consolidated under Orica Digital Solutions) proved that continuous MEMS tilt arrays can replace labor-intensive manual surveys in deep excavations, landslides, embankments, and tunnel linings. In practice, geotechnical contractors and system integrators routinely evaluate a [shape array inclinometer](/products/deformation-monitoring/flexible-inclinometer) alternative for four operational reasons:
+Continuous MEMS tilt arrays have proven that automated 3D profiling can replace labor-intensive manual surveys in deep excavations, landslides, embankments, and tunnel linings. In practice, geotechnical contractors and system integrators routinely evaluate a modular [shape array inclinometer](/products/deformation-monitoring/flexible-inclinometer) with open protocols for four operational reasons:
 
-1. **Proprietary Logger & Software Lock-In:** Many monitoring networks already standardize on Campbell Scientific dataloggers, industrial PLCs, or existing cloud SCADA dashboards. Adding vendor-locked gateways increases integration overhead and recurring software costs.
+1. **Proprietary Logger & Software Lock-In:** Many monitoring networks already standardize on third-party RS-485 dataloggers, industrial PLCs, or existing cloud SCADA dashboards. Adding vendor-locked gateways increases integration overhead and recurring software costs.
 2. **Fixed Factory Length vs. Changing Borehole Depths:** When ground conditions stop drilling 5 m short—or require an extra 5 m into bedrock—factory-sealed fixed-length arrays are difficult to adapt on site.
 3. **Urgent Mobilization Lead Times:** Urban deep excavations and active landslide remediations rarely accommodate 4–8 week factory build schedules.
 4. **Multi-Project Reusability:** Contractors running sequential metro stations or foundation pits need modular hardware that can be recovered, re-segmented, and redeployed cleanly.
 
-## Side-by-Side Comparison: SCIS-FI-02 vs. Conventional ShapeArray & Rigid IPI
+## Side-by-Side Comparison: SCIS-FI-02 vs. Conventional Fixed-Length Arrays & Rigid IPI
 
-The table below compares verified specifications of the [SoilCreate SCIS-FI-02 flexible inclinometer](/products/deformation-monitoring/flexible-inclinometer) against conventional fixed-length shape arrays and traditional rigid in-place inclinometer (IPI) strings.
+The table below compares verified specifications of the [SoilCreate SCIS-FI-02 flexible inclinometer](/products/deformation-monitoring/flexible-inclinometer) against conventional fixed-length shape-array systems and traditional rigid in-place inclinometer (IPI) strings.
 
-| Engineering Parameter | SoilCreate SCIS-FI-02 (Modular Flexible Array) | Conventional Fixed-Length ShapeArray | Traditional Rigid IPI String |
+| Engineering Parameter | SoilCreate SCIS-FI-02 (Modular Flexible Array) | Conventional Fixed-Length Shape Array | Traditional Rigid IPI String |
 |---|---|---|---|
 | **Sensing Architecture** | 1 MEMS accelerometer per segment; 3D (X, Y, Z) | Continuous MEMS tilt segments | Discrete biaxial MEMS probes on rods |
 | **Segment / Gauge Length** | **0.3 m / 0.5 m / 1.0 m** (field-assembled, adjustable) | 0.25 m / 0.5 m (factory-sealed fixed length) | 0.5 m – 3.0 m fixed spacing |
@@ -101,7 +101,7 @@ For telemetry integrators, the largest hidden cost of a closed array system is d
 
 - **Solar-Friendly Power Budget:** Runs on **12–24 V DC** at typically **3.2 mA per segment at 12 V**, keeping remote solar-battery stations compact.
 - **High-Rate Acquisition:** Supports up to **10 kHz** internal sensor sampling and up to **1 Hz** online transmission when paired with a 4G/cloud logger or third-party RTU.
-- **Direct Raw-Data Interface:** Pull segment inclination and 3D coordinates directly into Campbell Scientific dataloggers, industrial PLCs, or proprietary monitoring platforms with zero recurring per-sensor license fees.
+- **Direct Raw-Data Interface:** Pull segment inclination and 3D coordinates directly into third-party RS-485 dataloggers, industrial PLCs, or proprietary monitoring platforms with zero recurring per-sensor license fees.
 
 Before site mobilization, verify register addresses, byte order, and shielding practices in our [RS-485 / Modbus Inclinometer Integration Guide](/solutions/rs485-modbus-inclinometer-register-map-compatibility).
 
