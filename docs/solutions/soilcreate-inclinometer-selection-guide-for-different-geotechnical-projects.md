@@ -55,7 +55,7 @@ faqs:
 ---
 ## Definition
 
-The **SoilCreate inclinometer selection guide** is an RFQ preparation guide. It helps contractors, monitoring service companies, and distributors describe the project clearly enough for SoilCreate to recommend a practical package: manual sliding inclinometer, in-place inclinometer, flexible displacement array, or a combined configuration.
+The **SoilCreate inclinometer selection guide** is an RFQ preparation guide. It helps contractors, monitoring service companies, and distributors describe the project clearly enough for SoilCreate to recommend a practical package: [portable sliding inclinometer kit](/products/deformation-monitoring/sliding-inclinometer), in-place inclinometer, flexible displacement array, or a combined configuration.
 
 For a brand-neutral technical comparison of instrument types, see the [inclinometer selection guide for excavation, slope, dam, and tunnel projects](/solutions/inclinometer-selection-guide-deep-excavation-slope-dam-tunnel). This page focuses on SoilCreate quotation inputs and package configuration.
 

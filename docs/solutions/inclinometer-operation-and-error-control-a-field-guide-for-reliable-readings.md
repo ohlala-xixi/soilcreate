@@ -57,6 +57,8 @@ faqs:
 
 **Inclinometer operation and error control** is the field discipline that keeps inclinometer readings repeatable. It covers probe orientation, casing condition, reading interval, A0/A180 checks, baseline quality, field notes, and review of suspicious data.
 
+With a [digital inclinometer probe](/products/deformation-monitoring/sliding-inclinometer), pair the A0 and A180 readings at each marked depth. A mismatch in depth can look like a change in ground movement when you compare two surveys.
+
 ## Why This Topic Matters on Site
 
 Most bad monitoring decisions start before the first alarm. The baseline is weak, the field note is missing, or the alarm rule was copied from another project without enough thought.

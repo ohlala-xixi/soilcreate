@@ -57,6 +57,8 @@ faqs:
 
 A **geotechnical inclinometer** measures lateral displacement in soil, rock, or structures, commonly through casing, boreholes, or installed sensor paths. It is used to monitor deformation in deep excavations, slopes, dams, tunnels, retaining walls, and similar geotechnical risk areas.
 
+For periodic checks across several accessible boreholes, one [portable inclinometer system](/products/deformation-monitoring/sliding-inclinometer) can serve the entire route. The operator moves the probe between casings and compares each profile with the baseline for that hole.
+
 ## Why This Topic Matters on Site
 
 Most bad monitoring decisions start before the first alarm. The baseline is weak, the field note is missing, or the alarm rule was copied from another project without enough thought.

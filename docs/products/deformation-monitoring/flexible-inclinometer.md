@@ -1,8 +1,8 @@
 ---
 layout: page
 schemaType: product
-title: "Flexible Inclinometer (Shape Array) | SCIS-FI-02"
-description: "SCIS-FI-02 flexible shape array inclinometer for 3D borehole displacement, settlement, and tunnel convergence. ±0.002° repeatability, ±0.3 mm/30 m stability, open RS-485/Modbus RTU, and 3,000 m+ ready stock."
+title: "Flexible Inclinometer | Shape Array Inclinometer SCIS-FI-02"
+description: "Compare the SCIS-FI-02 flexible inclinometer with a fixed IPI. Review shape array inclinometer segment lengths, installation geometry and 3D displacement output."
 primaryKeyword: "flexible inclinometer"
 category: "Deformation Monitoring"
 subcategory: "Flexible Inclinometer"

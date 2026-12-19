@@ -65,6 +65,8 @@ faqs:
 
 Compare inclinometer monitoring costs over the same period and required service, including access, visits, review, communications and maintenance. A lower sensor price does not necessarily produce a lower program cost.
 
+For a [sliding inclinometer survey system](/products/deformation-monitoring/sliding-inclinometer), price the shared probe and reel once, then count the visits, travel time and data checks for every borehole. That separates the initial equipment cost from the cost of each monitoring round.
+
 Before opening the quotations, write down the job: how many locations, for how long, what observations must be available, how late they may arrive and who reviews them. A monthly manual survey and an automated series are different services. Compare cost only after checking which options meet the requirement.
 
 ## Start With a Two-Year Budget, Not a Payback Claim

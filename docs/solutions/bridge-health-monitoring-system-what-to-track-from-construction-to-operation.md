@@ -70,6 +70,8 @@ faqs:
 
 Most bridge instrumentation plans focus heavily on the superstructure—deck deflection, girder strain, cable tension, and traffic vibration. Yet across highway and rail networks, a large share of costly maintenance problems begin below the bearings: **approach embankment settlement, lateral soil squeeze behind abutments, riverbank scour, and gradual pier rotation**.
 
+At a bridge approach, a [portable sliding inclinometer](/products/deformation-monitoring/sliding-inclinometer) can track lateral movement in a grooved borehole over successive visits. Pair the depth profile with a level survey of the approach slab to distinguish sideways movement from settlement.
+
 An **automated bridge health monitoring system** delivers the clearest engineering value when structural measurements and geotechnical foundation measurements share one synchronized clock and baseline.
 
 <h2 class="sc-article-orange-heading">Bridge Monitoring Architecture: Superstructure vs Substructure</h2>

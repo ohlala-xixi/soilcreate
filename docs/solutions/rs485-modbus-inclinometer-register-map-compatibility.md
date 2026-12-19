@@ -65,6 +65,8 @@ faqs:
 
 Start RS485 inclinometer integration with a versioned device register map and one decoded response. RS485 identifies an electrical interface; it does not specify the protocol, numeric format or meaning of the returned value.
 
+A [Bluetooth borehole inclinometer probe](/products/deformation-monitoring/sliding-inclinometer) follows a different data path. For manual surveys, ask for an app export with depth, orientation and timestamps. For a fixed RS-485 chain, ask for a decoded logger response.
+
 "The logger supports RS485" leaves the integration unfinished. A successful connection must turn the returned bytes into the right quantity, with the right unit and the right installed sensor identity.
 
 ## A Real Document Example: Two Registers Make One Value

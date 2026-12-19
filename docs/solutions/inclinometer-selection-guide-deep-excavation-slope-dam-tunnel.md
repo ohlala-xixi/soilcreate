@@ -67,7 +67,7 @@ faqs:
 ---
 ## Definition
 
-An **inclinometer selection guide** helps a project team decide whether a manual sliding inclinometer, an in-place inclinometer, or a flexible displacement array is the right way to measure subsurface deformation. The answer depends on the expected movement mechanism, the depth and shape of the deformation zone, the required reading frequency, and whether field crews can access the borehole safely throughout the project.
+An **inclinometer selection guide** helps a project team decide whether a [manual sliding inclinometer](/products/deformation-monitoring/sliding-inclinometer), an in-place inclinometer, or a flexible displacement array is the right way to measure subsurface deformation. The answer depends on the expected movement mechanism, the depth and shape of the deformation zone, the required reading frequency, and whether field crews can access the borehole safely throughout the project.
 
 ## Start With the Risk Mechanism
 

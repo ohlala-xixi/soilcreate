@@ -1,8 +1,8 @@
 ---
 layout: page
 schemaType: product
-title: "Portable Sliding Inclinometer for Manual Borehole Surveys"
-description: "Compare SCIS-SI-01-A and SCIS-SI-01-B Bluetooth sliding inclinometers for manual borehole surveys, A0/A180 readings, and horizontal displacement profiles."
+title: "Portable Inclinometer System | Digital Inclinometer Probe"
+description: "Compare the SCIS-SI-01-A and B portable inclinometer system options. Choose a digital inclinometer probe for manual borehole surveys and Bluetooth data capture."
 category: "Deformation Monitoring"
 subcategory: "Portable Sliding Inclinometer"
 model: "SCIS-SI-01-A / SCIS-SI-01-B"
@@ -18,7 +18,7 @@ specs:
 head:
   - - meta
     - name: keywords
-      content: "portable sliding inclinometer, manual borehole inclinometer survey, Bluetooth inclinometer probe, sliding inclinometer A0 A180 readings, portable inclinometer system, deep horizontal displacement profile"
+      content: "digital inclinometer probe, portable sliding inclinometer, manual borehole inclinometer survey, Bluetooth inclinometer probe, sliding inclinometer A0 A180 readings, portable inclinometer system, deep horizontal displacement profile"
 ---
 
 <ImportedProductPage product="sliding-inclinometer" />

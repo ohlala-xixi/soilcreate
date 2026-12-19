@@ -65,6 +65,8 @@ faqs:
 
 IPI acceptance testing should leave the receiving team able to trace an agreed result from identified sensors through configuration and baseline to an exported record. A calibration certificate is one part of that evidence, not the complete handover.
 
+If site acceptance includes a comparison with a [manual borehole inclinometer](/products/deformation-monitoring/sliding-inclinometer), record a baseline before the fixed chain occupies the casing. Agree on common depth intervals, axis directions and a time window for the comparison.
+
 Start the handover discussion with a practical question: if the supplier leaves tomorrow, can the receiving team reproduce one of today's reported curves from the files it has received?
 
 To do that, it needs more than a screenshot. It needs the observation file, channel-to-position mapping, approved baseline and conversion settings. Any missing link becomes a specific handover item rather than a vague request for "more documentation".
