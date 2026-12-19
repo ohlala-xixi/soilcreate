@@ -164,6 +164,15 @@ const articles = [
     summary: 'A buyer-friendly checklist for accuracy, range, temperature stability, communication, installation, and long-term service.'
   },
   {
+    title: 'ShapeArray (SAA) Alternative & Compatibility Guide: Open Modbus vs Proprietary Loggers',
+    href: '/solutions/shapearray-alternative-compatibility-guide',
+    categoryId: 'product-guides',
+    category: 'Product Guides',
+    image: '/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg',
+    imageAlt: 'SoilCreate SCIS-FI-02 modular flexible shape array inclinometer with stainless-steel segments',
+    summary: 'Compare modular RS-485/Modbus flexible inclinometer arrays against proprietary ShapeArray systems and rigid IPI strings.'
+  },
+  {
     title: 'Flexible Inclinometer vs Traditional Inclinometer: Engineering & Cost Comparison',
     href: '/solutions/flexible-inclinometer-vs-traditional-inclinometer',
     categoryId: 'product-guides',
@@ -291,6 +300,15 @@ const spanishSolutionArticles = [
     image: '/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg',
     imageAlt: 'Segmentos del inclinómetro flexible SCIS-FI-02 de SoilCreate',
     summary: 'Compare matrices de inclinómetros flexibles, cadenas IPI y sondas deslizantes manuales por geometría, tubería, frecuencia de lectura y costo de ciclo de vida.'
+  },
+  {
+    title: 'Guía Práctica de Inclinómetro Portátil Deslizante: Lecturas A0/A180, Checksum y Control de Errores',
+    href: '/es/solutions/guia-practica-inclinometro-portatil-deslizante-a0-a180',
+    categoryId: 'product-guides',
+    category: 'Guías de productos',
+    image: '/images/products/sliding-inclinometer/high-precision-sliding-inclinometer-product.jpg',
+    imageAlt: 'Inclinómetro portátil deslizante Bluetooth SCIS-SI-01 de SoilCreate',
+    summary: 'Procedimiento paso a paso para lecturas A0/A180, diagnóstico de checksum, tabla de errores en campo y graficado CSV gratuito.'
   },
   {
     title: '¿Qué es un Inclinómetro Fijo (IPI)? Principio de Funcionamiento, Espaciamiento y Guía de Campo',
