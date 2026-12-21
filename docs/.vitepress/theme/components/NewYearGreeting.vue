@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 
 const { lang } = useData()
@@ -7,8 +7,11 @@ const spanish = computed(() => lang.value.startsWith('es'))
 const dialog = ref(null)
 const loadGreeting = ref(false)
 const storageKey = 'soilcreate-new-year-2027-seen'
+const endsAt = Date.parse('2027-01-06T00:00:00+08:00')
+let expiryTimer
 
 onMounted(() => {
+  if (Date.now() >= endsAt) return
   try {
     if (window.sessionStorage.getItem(storageKey)) return
   } catch {
@@ -17,12 +20,34 @@ onMounted(() => {
   loadGreeting.value = true
 })
 
+onUnmounted(clearExpiryTimer)
+
+function clearExpiryTimer() {
+  window.clearTimeout(expiryTimer)
+}
+
+function closeAtExpiry() {
+  const remaining = endsAt - Date.now()
+  if (remaining > 0) {
+    // Browsers limit the delay for one timer to a signed 32-bit integer.
+    expiryTimer = window.setTimeout(closeAtExpiry, Math.min(remaining, 2_147_483_647))
+  } else {
+    dialog.value?.close()
+    loadGreeting.value = false
+  }
+}
+
 function showGreeting() {
+  if (Date.now() >= endsAt) {
+    loadGreeting.value = false
+    return
+  }
   const element = dialog.value
   if (!element || typeof element.showModal !== 'function') return
   if (document.documentElement.classList.contains('sc-modal-open')) return
 
   element.showModal()
+  closeAtExpiry()
   try {
     window.sessionStorage.setItem(storageKey, '1')
   } catch {
@@ -42,6 +67,7 @@ function dismissOnBackdrop(event) {
     class="sc-new-year-greeting"
     :aria-label="spanish ? 'Saludo de Año Nuevo de SoilCreate' : 'SoilCreate New Year greeting'"
     @click.stop="dismissOnBackdrop"
+    @close="clearExpiryTimer"
   >
     <img
       :src="withBase('/images/seasonal/happy-new-year-2027.jpg')"
