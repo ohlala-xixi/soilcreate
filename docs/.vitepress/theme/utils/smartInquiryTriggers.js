@@ -93,6 +93,7 @@ export const initSmartInquiryTriggers = () => {
 
   const triggerAutoInquiry = (reason, productName = 'Engineering Consultation') => {
     if (disposed || autoOpened || !isSmartInquiryPage() || hasAutoInquiryBlocked()) return false
+    if (document.querySelector('.sc-new-year-greeting[open]')) return false
 
     autoOpened = true
     resetDeadClicks()

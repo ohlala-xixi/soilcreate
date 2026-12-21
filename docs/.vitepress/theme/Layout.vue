@@ -7,6 +7,7 @@ import CaseStudyLayout from './components/CaseStudyLayout.vue'
 import SeoArticleLayout from './components/SeoArticleLayout.vue'
 import InquiryModal from './components/InquiryModal.vue'
 import FloatingInclinometerSelector from './components/FloatingInclinometerSelector.vue'
+import NewYearGreeting from './components/NewYearGreeting.vue'
 import { onMounted, onUnmounted } from 'vue'
 import { openInquiry } from './utils/inquiry.js'
 import { initSmartInquiryTriggers } from './utils/smartInquiryTriggers.js'
@@ -46,4 +47,5 @@ onUnmounted(() => {
   <Footer v-if="!frontmatter.minimalChrome" />
   <FloatingInclinometerSelector v-if="!frontmatter.minimalChrome && !frontmatter.worksheetLink" />
   <InquiryModal />
+  <NewYearGreeting />
 </template>
