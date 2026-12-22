@@ -157,5 +157,25 @@ export const youtubeVideos = {
       }
     }
   ],
+  'software-demos': [
+    {
+      id: '9vxMiAKMZOc',
+      image: '/images/products/sliding-inclinometer/sliding-inclinometer-blue-reel.jpg',
+      title: {
+        en: 'Mobile App Demo',
+        es: 'Demostración de la aplicación móvil'
+      },
+      topic: 'videoSlidingInclinometer'
+    },
+    {
+      id: '41aI6sIlqJ4',
+      image: '/images/products/sliding-inclinometer/sliding-inclinometer-blue-reel.jpg',
+      title: {
+        en: 'Monitoring Platform Demo',
+        es: 'Demostración de la plataforma de monitoreo'
+      },
+      topic: 'videoSlidingInclinometer'
+    }
+  ],
   'company-product-videos': []
 }

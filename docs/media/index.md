@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Media & Video"
-description: "Find equipment how-to videos, company and product introductions, and SoilCreate’s official YouTube and LinkedIn pages."
+description: "Watch equipment how-to videos, SoilCreate product introductions and demos of the sliding inclinometer mobile app and monitoring platform."
 ---
 
 <ResourcesPage page="media" />

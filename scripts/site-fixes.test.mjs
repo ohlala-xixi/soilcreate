@@ -145,7 +145,9 @@ test('resource pages offer branded downloads and a bilingual inline media list',
     assert.ok(media.includes('https://www.youtube.com/channel/UC80anTRbKJSR3-jUU0fbX9g/videos'))
     assert.ok(media.includes('id="how-to-videos"'))
     assert.ok(media.includes('id="company-product-videos"'))
-    const howTo = media.slice(media.indexOf('id="how-to-videos"'), media.indexOf('id="company-product-videos"'))
+    const softwareDemosStart = media.indexOf('id="software-demos"')
+    assert.ok(softwareDemosStart > media.indexOf('id="how-to-videos"'))
+    const howTo = media.slice(media.indexOf('id="how-to-videos"'), softwareDemosStart)
     const videoTitles = prefix
       ? ['Inclinómetro SmartWinch', 'Inclinómetro fijo (IPI)', 'Inclinómetro deslizante', 'Inclinómetro flexible']
       : ['SmartWinch Inclinometer', 'In-Place Inclinometer (IPI)', 'Sliding Inclinometer', 'Flexible Inclinometer']
@@ -158,6 +160,17 @@ test('resource pages offer branded downloads and a bilingual inline media list',
     const images = [...howTo.matchAll(/<img\s+src="([^"]+)"/g)].map(([, path]) => path)
     assert.equal(new Set(images).size, 4)
     for (const image of images) assert.ok(existsSync(new URL(`../docs/.vitepress/dist${image}`, import.meta.url)), image)
+    const softwareDemos = media.slice(softwareDemosStart, media.indexOf('id="company-product-videos"'))
+    assert.ok(softwareDemos.includes(prefix ? 'Demostraciones de software' : 'Software Demos'))
+    assert.equal([...softwareDemos.matchAll(/<a class="sc-video-card"/g)].length, 2)
+    for (const [id, title] of [
+      ['9vxMiAKMZOc', prefix ? 'Demostración de la aplicación móvil' : 'Mobile App Demo'],
+      ['41aI6sIlqJ4', prefix ? 'Demostración de la plataforma de monitoreo' : 'Monitoring Platform Demo']
+    ]) {
+      const card = [...softwareDemos.matchAll(/<a class="sc-video-card"[\s\S]*?<\/a>/g)]
+        .find(([html]) => html.includes(`href="https://www.youtube.com/watch?v=${id}"`))
+      assert.ok(card?.[0].includes(title), id)
+    }
     assert.ok(media.includes(prefix ? 'Medios y videos' : 'Media &amp; Video'))
     assert.ok(!media.includes(`href="${prefix}/downloads/#user-manuals"`))
     assert.ok(media.includes('class="sc-linkedin-logo"'))

@@ -12,7 +12,7 @@ const copy = computed(() => props.locale === 'es' ? {
   downloads: 'Centro de descargas',
   media: mediaPageNames.es,
   downloadsIntro: 'Folletos, guías de selección, manuales de usuario y protocolos de SoilCreate.',
-  mediaIntro: 'Videos de uso de los equipos y presentaciones de SoilCreate y sus productos.',
+  mediaIntro: 'Videos de uso de los equipos, demostraciones de software y presentaciones de SoilCreate y sus productos.',
   productDocuments: 'Folletos y guías',
   userManuals: 'Manuales de usuario',
   protocols: 'Protocolos de comunicación',
@@ -20,10 +20,12 @@ const copy = computed(() => props.locale === 'es' ? {
   watchOnYouTube: 'Ver en YouTube',
   videoInstallation: 'Instalación y operación',
   videoIntroduction: 'Introducción y operación',
+  videoSlidingInclinometer: 'Inclinómetro deslizante',
   channel: 'Ver canal de YouTube',
   linkedInTitle: 'SoilCreate en LinkedIn',
   linkedInAction: 'Visitar página',
   howToVideos: 'Videos de uso',
+  softwareDemos: 'Demostraciones de software',
   companyVideos: 'Presentaciones de la empresa y los productos',
   noVideos: 'Aún no hay videos en esta sección.',
   navigation: 'Recursos de SoilCreate'
@@ -31,7 +33,7 @@ const copy = computed(() => props.locale === 'es' ? {
   downloads: 'Download Center',
   media: mediaPageNames.en,
   downloadsIntro: 'Brochures, selection guides, user manuals and protocols for SoilCreate instruments.',
-  mediaIntro: 'Equipment how-to videos and introductions to SoilCreate and its products.',
+  mediaIntro: 'Equipment how-to videos, software demos and introductions to SoilCreate and its products.',
   productDocuments: 'Brochures & guides',
   userManuals: 'User manuals',
   protocols: 'Communication protocols',
@@ -39,10 +41,12 @@ const copy = computed(() => props.locale === 'es' ? {
   watchOnYouTube: 'Watch on YouTube',
   videoInstallation: 'Installation and operation',
   videoIntroduction: 'Introduction and operation',
+  videoSlidingInclinometer: 'Sliding Inclinometer',
   channel: 'View YouTube channel',
   linkedInTitle: 'SoilCreate on LinkedIn',
   linkedInAction: 'Visit company page',
   howToVideos: 'How-to Videos',
+  softwareDemos: 'Software Demos',
   companyVideos: 'Company & Product Videos',
   noVideos: 'No videos are available in this section yet.',
   navigation: 'SoilCreate resources'
@@ -55,6 +59,7 @@ const resources = computed(() => [
 ])
 const videoSections = computed(() => [
   { id: 'how-to-videos', title: copy.value.howToVideos },
+  { id: 'software-demos', title: copy.value.softwareDemos },
   { id: 'company-product-videos', title: copy.value.companyVideos }
 ])
 </script>
