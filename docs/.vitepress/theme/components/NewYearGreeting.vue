@@ -7,7 +7,7 @@ const spanish = computed(() => lang.value.startsWith('es'))
 const dialog = ref(null)
 const loadGreeting = ref(false)
 const storageKey = 'soilcreate-new-year-2027-seen'
-const endsAt = Date.parse('2027-01-06T00:00:00+08:00')
+const endsAt = Date.parse('2027-02-01T00:00:00+08:00')
 let expiryTimer
 
 onMounted(() => {
