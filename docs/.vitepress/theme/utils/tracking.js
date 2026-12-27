@@ -10,7 +10,7 @@ const attemptTracking = (send) => {
 }
 
 export const trackEvent = (eventName, eventParams = {}) => {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined' || window.scLocalPreview) return
 
   attemptTracking(() => {
     if (typeof window.gtag === 'function') {

@@ -1,8 +1,8 @@
 ---
 layout: page
 schemaType: product
-title: "Flexible Inclinometer | Shape Array Inclinometer SCIS-FI-02"
-description: "Compare the SCIS-FI-02 flexible inclinometer with a fixed IPI. Review shape array inclinometer segment lengths, installation geometry and 3D displacement output."
+title: "Flexible Inclinometer for 3D Monitoring | SCIS-FI-02"
+description: "Compare 0.3, 0.5 and 1 m segments for boreholes, settlement lines or tunnel rings. Check recovery access and request a project-specific layout."
 primaryKeyword: "flexible inclinometer"
 category: "Deformation Monitoring"
 subcategory: "Flexible Inclinometer"

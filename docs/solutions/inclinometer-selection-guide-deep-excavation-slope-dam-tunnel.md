@@ -66,6 +66,8 @@ faqs:
   - question: "What information should be prepared before requesting a recommendation?"
     answer: "Prepare the project type, expected deformation mechanism, borehole depth, access limits, reading frequency, alarm needs, data export format, and any existing casing condition."
 ---
+New to these instruments? Start with [what a geotechnical inclinometer measures](/solutions/what-is-a-geotechnical-inclinometer-types-uses-monitoring-value), then [compare the three instruments for your project](/products/inclinometer-selector).
+
 ## Definition
 
 An **inclinometer selection guide** helps a project team decide whether a [manual sliding inclinometer](/products/deformation-monitoring/sliding-inclinometer), an in-place inclinometer, or a flexible displacement array is the right way to measure subsurface deformation. The answer depends on the expected movement mechanism, the depth and shape of the deformation zone, the required reading frequency, and whether field crews can access the borehole safely throughout the project.

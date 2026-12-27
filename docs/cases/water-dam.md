@@ -1,6 +1,6 @@
 ---
-title: "Water Conservancy and Dam Monitoring Cases"
-description: "SoilCreate dam and water conservancy monitoring cases with ultra-deep inclinometer, GNSS, piezometer, vibrating-wire sensors and cloud warning."
+title: "Dam Monitoring Cases | Seepage & Displacement"
+description: "See how dam projects compare borehole displacement, GNSS movement and piezometer readings with reservoir levels and rainfall."
 ogImage: "/images/case/deep-foundation-pit/deep-foundation-pit-hero.jpg"
 ---
 

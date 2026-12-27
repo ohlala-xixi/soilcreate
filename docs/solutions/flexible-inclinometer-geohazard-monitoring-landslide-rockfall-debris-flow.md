@@ -67,7 +67,7 @@ Geohazards—including landslides, rockfalls, and debris flows—combine sudden 
 2. **Real-Time Early-Warning Demands:** Precursor movement often starts as millimeter-scale creep before accelerating exponentially after heavy rain—requiring continuous, high-frequency capture rather than monthly manual visits.
 3. **Harsh Mountain Environments:** High humidity, freeze–thaw cycles, groundwater head, and construction or seismic vibration demand rugged, sealed hardware.
 
-A modular 3D [flexible inclinometer (shape array, SCIS-FI-02)](/products/deformation-monitoring/flexible-inclinometer) addresses all three challenges directly:
+A modular 3D [flexible inclinometer (SCIS-FI-02)](/products/deformation-monitoring/flexible-inclinometer) addresses all three challenges directly:
 
 - **Precision 3D MEMS Sensing:** `±0.002°` angular repeatability, `0.01 mm/m` standard displacement resolution (`0.005 mm/m` custom), and better than `±0.3 mm / 30 m` system stability across **`−40 °C to +60 °C`** with **IP68 / 5 MPa** water-pressure protection (`8 MPa` project option).
 - **High-Rate Dynamic Capture:** Internal MEMS sampling up to **10 kHz** with online telemetry up to **1 Hz** over open **RS-485 / Modbus RTU** (up to 128 segments per cable with AutoID), enabling synchronized analysis of vibration events and structural deformation.

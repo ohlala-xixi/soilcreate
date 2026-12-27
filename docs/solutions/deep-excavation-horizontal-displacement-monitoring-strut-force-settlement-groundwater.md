@@ -54,6 +54,8 @@ faqs:
   - question: "How can SoilCreate fit into this workflow?"
     answer: "SoilCreate can support a practical monitoring package that combines field instruments, data collection, cloud reporting, and distributor support."
 ---
+For the project review, compare [how cumulative movement and movement rate differ](/solutions/deep-excavation-monitoring-alarm-values-why-cumulative-movement-and-rate-both-matter) with the [excavation case study on gaps in monitoring records](/solutions/deep-excavation-collapse-case-study-what-monitoring-failure-teaches-contractors).
+
 ## Definition
 
 **Deep excavation horizontal displacement monitoring** measures lateral movement of retaining walls or surrounding ground. On deep excavations, the readings are most useful when compared with strut force, settlement, groundwater, rainfall, and excavation-stage records.

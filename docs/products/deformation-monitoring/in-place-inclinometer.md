@@ -2,7 +2,7 @@
 layout: page
 schemaType: product
 title: "In-Place Inclinometer (IPI) | RS-485 & Modbus RTU"
-description: "Configure an SCIS-IPI-03 in-place inclinometer for automated borehole monitoring. Check sensor spacing, RS-485 wiring and Modbus RTU logger compatibility."
+description: "Select sensor spacing for the SCIS-IPI-03 in-place inclinometer. Check RS-485 wiring, Modbus RTU registers and data logger integration before ordering."
 primaryKeyword: "in-place inclinometer"
 category: "Deformation Monitoring"
 subcategory: "In-Place Inclinometer"

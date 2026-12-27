@@ -69,6 +69,8 @@ faqs:
     answer: "Elija inclinómetro flexible para perfiles horizontales de asentamiento, anillos de convergencia en túneles, cobertura continua segmento a segmento o reutilización multiproyecto. Elija IPI para monitorear con alta resolución desplazamientos pequeños a moderados en sondeos verticales rectos."
 ---
 
+Si ya dispone de tubería ranurada y puede visitar cada sondeo, consulte la [guía de lecturas A0 y A180 para inclinómetros deslizantes](/es/solutions/guia-practica-inclinometro-portatil-deslizante-a0-a180) antes de elegir una instalación permanente.
+
 ## Diferencia esencial: Inclinómetro flexible frente al inclinómetro tradicional
 
 Al evaluar **inclinómetro flexible vs inclinómetro tradicional**, los equipos de ingeniería geotécnica comparan dos formas distintas de obtener la deformación del terreno:

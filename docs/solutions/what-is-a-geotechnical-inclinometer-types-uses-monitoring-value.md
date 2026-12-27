@@ -54,6 +54,8 @@ faqs:
   - question: "How can SoilCreate fit into this workflow?"
     answer: "SoilCreate can support a practical monitoring package that combines field instruments, data collection, cloud reporting, and distributor support."
 ---
+Start with the [project-based inclinometer selection guide](/solutions/inclinometer-selection-guide-deep-excavation-slope-dam-tunnel). For a curved or horizontal measurement path, see [how a flexible displacement array follows the profile](/solutions/what-is-a-3d-flexible-displacement-array-saa-a-practical-guide).
+
 ## Definition
 
 A **geotechnical inclinometer** measures lateral displacement in soil, rock, or structures, commonly through casing, boreholes, or installed sensor paths. It is used to monitor deformation in deep excavations, slopes, dams, tunnels, retaining walls, and similar geotechnical risk areas.

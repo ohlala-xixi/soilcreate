@@ -1,7 +1,7 @@
 ---
 layout: page
-title: "Hydrostatic Level Gauge | SoilCreate"
-description: "Hydrostatic level gauge for high-resolution settlement monitoring with RS485 output for structures, foundation pits, dams, bridges, and metro projects."
+title: "Hydrostatic Level Gauge for Settlement Monitoring"
+description: "Compare elevation changes along a bridge, tunnel or foundation with connected hydrostatic gauges. Review RS-485 output and installation requirements."
 head:
   - - meta
     - name: keywords

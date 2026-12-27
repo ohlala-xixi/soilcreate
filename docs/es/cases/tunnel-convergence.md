@@ -1,6 +1,6 @@
 ---
-title: "Casos de monitoreo de convergencia de túneles"
-description: "Monitoreo de convergencia de túneles con arreglos flexibles de inclinometros, laser rangefinder, asentamiento, dispositivos edge y alarmas en la nube."
+title: "Convergencia de túneles | Casos de monitoreo"
+description: "Consulte proyectos en Qingdao, Shanghái y Zhuhai. Compare el perfil del revestimiento con distancias medidas por láser y registros de asentamiento."
 ogImage: "/images/products/flexible-inclinometer/flexible-inclinometer-convergence-monitoring.svg"
 ---
 

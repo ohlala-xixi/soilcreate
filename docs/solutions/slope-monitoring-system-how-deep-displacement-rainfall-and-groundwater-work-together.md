@@ -67,6 +67,8 @@ faqs:
     answer: "The borehole must extend completely through the deepest potential slip surface and anchor cleanly into stable underlying bedrock or firm stratum so the bottom of the casing serves as a fixed zero-displacement reference."
 ---
 
+For a working mine, compare the [open-pit monitoring workflow](/solutions/open-pit-mine-slope-monitoring-how-automation-reduces-inspection-blind-spots) with the [slope monitoring case studies](/cases/slope-landslide). The first covers reading intervals and access. The cases show how field teams combine surface and subsurface measurements.
+
 ## Why Effective Slope Monitoring Combines Four Data Streams
 
 Most slope failures do not appear without warning—but the warning signs rarely live in a single sensor. A surface tension crack tells you movement is already visible; a rain gauge tells you water is entering the slope; a piezometer tells you pore pressure is climbing; and a borehole inclinometer tells you **at what exact depth the ground is shearing and how fast**.

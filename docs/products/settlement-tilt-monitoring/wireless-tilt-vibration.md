@@ -1,7 +1,7 @@
 ---
 layout: page
-title: "Wireless Tilt, Temperature and Vibration Sensor | SoilCreate"
-description: "Wireless tilt, temperature, and vibration sensor with FFT extraction, NB-IoT / 4G upload, and IP68 housing for structural safety monitoring."
+title: "Wireless Tilt & Vibration Sensor | NB-IoT and 4G"
+description: "Monitor tilt, temperature and vibration with one wireless sensor. Review FFT output, NB-IoT and 4G communication options and enclosure protection."
 head:
   - - meta
     - name: keywords

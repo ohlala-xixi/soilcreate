@@ -1,14 +1,14 @@
 ---
 layout: seo-article
 title: "Flexible Inclinometer Specifications and RFQ Checklist"
-searchTitle: "Flexible Inclinometer Specs and RFQ Checklist"
-description: "Build a flexible inclinometer RFQ for a borehole, settlement line or tunnel ring. Compare segment spacing, casing, logger access, recovery and delivery."
+searchTitle: "Flexible Inclinometer RFQ | 30 m Example & Checklist"
+description: "Use a 30 m monitoring line and a separate 12 m cable run to compare supplier quotes. Fill in a free RFQ worksheet for your own project."
 answerFirst: "Two quotes for the same length of flexible inclinometer can cover different parts of your project. Give each supplier the same drawing, identify where you need readings and ask for an itemized quote. Use the worksheet below to prepare your request."
 category: "Distributor & Procurement Insights"
 categoryId: "distributor-procurement-insights"
 primaryKeyword: "flexible inclinometer specifications"
 readingTime: "3 min read"
-updated: "2026-12-15"
+updated: "2026-12-28"
 image: "/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg"
 imageAlt: "Flexible inclinometer with sensing segments joined by flexible joints"
 coverFit: contain
@@ -59,6 +59,17 @@ Enter what you know. Blank fields appear as “To confirm” in your request. Co
 Suppose a contractor needs **30 m of settlement monitoring** beneath an embankment. The logger sits another **12 m** beyond the end of the monitored line. A quote that lists only “30 m system” leaves two questions open. How much of the route contains sensing segments? Does the price include the connection to the logger?
 
 Ask both suppliers for a sketch showing the first and last sensing points, segment lengths, cable route and connectors. In this example the 12 m cable route is a separate item. If one section crosses a transition between fill and a rigid structure, mark that location so the project engineer can review the proposed spacing there.
+
+### Example line items for a comparable quotation
+
+| Quote line | Quantity in this example | Supplier to confirm |
+| --- | --- | --- |
+| Instrumented length | 30 m | Number of sensing segments and any gaps at joints |
+| Connection to logger | 12 m route | Actual cable allowance, terminations and any extension |
+| Data integration | One existing logger | Interface, register list and a decoded test file |
+| Removal after monitoring | To be confirmed | Accessible end, extraction method and parts left in place |
+
+If the route curves around a tunnel, use the [tunnel convergence cases](/cases/tunnel-convergence) to identify what to show on a section drawing and specify which parts must remain accessible. A single overall cable length cannot describe that layout.
 
 ## Specify the layout before choosing a model
 

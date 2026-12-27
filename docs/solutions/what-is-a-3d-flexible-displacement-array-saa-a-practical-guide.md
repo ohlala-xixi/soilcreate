@@ -54,6 +54,8 @@ faqs:
   - question: "How can SoilCreate fit into this workflow?"
     answer: "SoilCreate can support a practical monitoring package that combines field instruments, data collection, cloud reporting, and distributor support."
 ---
+For the [SCIS-FI-02 flexible inclinometer](/products/deformation-monitoring/flexible-inclinometer), start with a sketch of the measurement path. A [tunnel convergence ring](/cases/tunnel-convergence) follows the lining, while a horizontal array follows the settlement line. Mark where the array can be removed before specifying reuse.
+
 ## Definition
 
 A **3D flexible displacement array**, often called a flexible inclinometer, is a connected chain of sensing segments that reconstructs a three-dimensional deformation profile from installed measurement points. It is used where the shape of movement matters along a borehole, slope, embankment, retaining structure, tunnel, or settlement line.

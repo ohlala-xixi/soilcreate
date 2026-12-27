@@ -255,7 +255,28 @@ export default defineConfig({
       'script',
       {},
       `(function () {
-  if (!['soilcreate.com', 'www.soilcreate.com'].includes(location.hostname)) return;
+  const productionHosts = ['soilcreate.com', 'www.soilcreate.com'];
+  const isProduction = productionHosts.includes(location.hostname);
+  let referrer = '';
+  try { referrer = new URL(document.referrer).hostname; } catch {}
+  let internal = !isProduction || ['localhost', '127.0.0.1', '[::1]'].includes(referrer);
+  // A local editor may open the public URL. Suppress only its tab, never an entire country.
+  if (isProduction) {
+    try {
+      const key = 'sc-local-preview';
+      if (internal) sessionStorage.setItem(key, '1');
+      else if (referrer && !productionHosts.includes(referrer)) sessionStorage.removeItem(key);
+      else internal = sessionStorage.getItem(key) === '1';
+    } catch {}
+  }
+  window.scLocalPreview = internal;
+  if (internal) return;
+  ${isProductionBuild && geoinflowUrl ? `
+  const stats = document.createElement('script');
+  stats.src = '${geoinflowUrl}/script.js';
+  stats.setAttribute('data-website-id', '${geoinflowWebsiteId}');
+  stats.async = true;
+  document.head.appendChild(stats);` : ''}
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
@@ -269,10 +290,6 @@ export default defineConfig({
   }
 })();`
     ],
-    ...(isProductionBuild && geoinflowUrl ? [[
-      'script',
-      { defer: '', src: `${geoinflowUrl}/script.js`, 'data-website-id': geoinflowWebsiteId }
-    ]] : []),
     ['link', { rel: 'icon', href: '/images/logo/favicon.ico', sizes: 'any' }],
     ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/images/logo/favicon-32x32.png' }],
     ['link', { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/images/logo/favicon-16x16.png' }],

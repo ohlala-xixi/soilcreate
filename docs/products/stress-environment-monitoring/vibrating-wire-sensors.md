@@ -1,7 +1,7 @@
 ---
 layout: page
-title: "Vibrating-Wire Sensors and Acquisition | SoilCreate"
-description: "Vibrating-wire sensor and acquisition system for stress, strain, load, earth pressure, and pore water pressure monitoring."
+title: "Vibrating Wire Sensors | Load, Strain & Pressure"
+description: "Compare vibrating wire instruments for axial load, strain, earth pressure and pore water pressure. Match the measurement to a data acquisition channel."
 head:
   - - meta
     - name: keywords

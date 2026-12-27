@@ -1,8 +1,8 @@
 ---
 layout: page
 title: Inclinometer Selector | Compare Sliding, IPI and Flexible Models
-searchTitle: "Inclinometer Selector | Sliding, IPI or Flexible"
-description: Choose a sliding, in-place or flexible inclinometer by casing, monitoring layout and data needs. Check your options and prepare an enquiry with your answers.
+searchTitle: "Inclinometer Selector | Manual, IPI or Flexible?"
+description: "Compare a portable probe, fixed IPI and flexible array for your borehole, settlement line or tunnel. Get a suggested model and a project brief for your enquiry."
 ---
 
 <InclinometerSelector />

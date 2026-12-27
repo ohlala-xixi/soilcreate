@@ -23,6 +23,7 @@ export const englishToSpanishRoutes = [
   ['/solutions/rs485-modbus-inclinometer-register-map-compatibility', '/es/solutions/integracion-inclinometro-rs485-modbus-mapa-registros'],
   ['/solutions/ipi-factory-site-acceptance-test-evidence', '/es/solutions/pruebas-aceptacion-ipi-fat-sat-antes-envio'],
   ['/solutions/inclinometer-monitoring-total-cost-ownership-worksheet', '/es/solutions/costos-monitoreo-inclinometro-comparar-cotizaciones'],
+  ['/solutions/portable-inclinometer-a0-a180-checksum-field-guide', '/es/solutions/guia-practica-inclinometro-portatil-deslizante-a0-a180'],
   ['/contact', '/es/contact'],
   ['/privacy', '/es/privacy'],
   ['/terms', '/es/terms'],

@@ -59,6 +59,10 @@ const rawHtml = computed(() => {
     html = html.replace(specificationTableMarker, renderInclinometerSpecifications(props.product, props.locale))
   }
   if (props.product === 'flexible-inclinometer') {
+    const layout = isSpanish.value
+      ? '<p>Para un trazado curvo, compare el arco instrumentado con la cuerda láser en los <a href="/es/cases/tunnel-convergence">casos de convergencia de túneles</a>.</p>'
+      : '<p>Comparing a shape array inclinometer with a fixed IPI? Review the <a href="/cases/tunnel-convergence">tunnel convergence monitoring cases</a> for curved layouts or use the <a href="/solutions/flexible-inclinometer-specification-guide-for-geotechnical-monitoring-procurement#rfq-worksheet">RFQ worksheet</a> to specify sensing length and cable separately.</p>'
+    html = html.replace('<ul class="feature-list">', layout + '<ul class="feature-list">')
     html = html.replace(/(<div class="faq-list reveal">\s*)/, `$1${measurementTermsFaq[isSpanish.value ? 'es' : 'en']}\n      `)
   }
   if (['flexible-inclinometer', 'in-place-inclinometer'].includes(props.product) && html.includes('<!-- ====== OVERVIEW ====== -->')) {
@@ -347,6 +351,9 @@ const localizedRelatedSolutions = computed(() =>
       <nav v-if="isInclinometer" class="sc-instrument-links" :aria-label="isSpanish ? 'Selección de inclinómetros' : 'Inclinometer selection'">
         <a :href="selectorRoute(locale)">{{ isSpanish ? 'Comparar inclinómetros en el selector' : 'Compare models in the inclinometer selector' }} →</a>
         <a v-if="!isSpanish && product === 'flexible-inclinometer'" href="/solutions/flexible-inclinometer-specification-guide-for-geotechnical-monitoring-procurement">Prepare a flexible inclinometer RFQ →</a>
+        <a v-if="product === 'sliding-inclinometer'" :href="isSpanish ? '/es/solutions/guia-practica-inclinometro-portatil-deslizante-a0-a180' : '/solutions/inclinometer-operation-and-error-control-a-field-guide-for-reliable-readings'">
+          {{ isSpanish ? 'Comprobar las lecturas A0 y A180' : 'Review survey errors and repeat readings' }} →
+        </a>
       </nav>
 
       <section v-if="relatedProducts.length" class="sc-section">

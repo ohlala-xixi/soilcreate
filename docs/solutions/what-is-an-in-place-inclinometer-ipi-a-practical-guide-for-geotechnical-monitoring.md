@@ -1,8 +1,8 @@
 ---
 layout: seo-article
 title: "What Is an In-Place Inclinometer (IPI)? Working Principle, Spacing & Field Guide"
-searchTitle: "What Is an In-Place Inclinometer (IPI)?"
-description: "Learn how an in-place inclinometer measures movement in a borehole, how to choose sensor spacing and how casing orientation affects readings."
+searchTitle: "What Is an In-Place Inclinometer? IPI Spacing & Setup"
+description: "See how an IPI string records lateral movement at selected depths. Compare sensor spacing, casing orientation and logger requirements before installation."
 answerFirst: "An in-place inclinometer (IPI) is a permanently installed chain of biaxial tilt sensors suspended inside a grooved borehole casing to measure lateral ground or structural displacement automatically. Unlike manual probes, an IPI captures continuous trends between site visits for excavations, slopes, retaining walls, tunnels, and dams."
 category: "Product Guides"
 categoryId: "product-guides"
@@ -66,6 +66,8 @@ faqs:
   - question: "Where can I review technical specifications and quotation inputs for SoilCreate IPI?"
     answer: "Visit the SoilCreate SCIS-IPI-03 In-Place Inclinometer product page for full technical specifications, RS-485/Modbus protocol manuals, procurement checklists, and project quotation inquiries."
 ---
+
+If you are deciding between periodic surveys and automated readings, use the [inclinometer selector](/products/inclinometer-selector) to compare the same borehole layout with both options. For an installed string, review [logger communication and missing readings](/solutions/automated-inclinometer-installation-troubleshooting-common-field-errors-and-fixes) before the first scheduled survey.
 
 ## What Is an In-Place Inclinometer (IPI)?
 

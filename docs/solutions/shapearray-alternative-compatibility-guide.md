@@ -51,7 +51,7 @@ relatedArticles:
     href: "/solutions/inclinometer-monitoring-total-cost-ownership-worksheet"
     category: "Procurement Guide"
     summary: "Compare manual field visits against automated arrays on a uniform multi-year TCO basis."
-  - title: "What Is a 3D Flexible Displacement Array (SAA)? A Practical Guide"
+  - title: "What Is a 3D Flexible Displacement Array? A Practical Guide"
     href: "/solutions/what-is-a-3d-flexible-displacement-array-saa-a-practical-guide"
     category: "Product Guides"
     summary: "Understand segment geometry, reference ends, and 3D deformation reconstruction in deep boreholes."
@@ -77,9 +77,9 @@ Continuous MEMS tilt arrays have proven that automated 3D profiling can replace 
 
 ## Side-by-Side Comparison: SCIS-FI-02 vs. Conventional Fixed-Length Arrays & Rigid IPI
 
-The table below compares verified specifications of the [SoilCreate SCIS-FI-02 flexible inclinometer](/products/deformation-monitoring/flexible-inclinometer) against conventional fixed-length shape-array systems and traditional rigid in-place inclinometer (IPI) strings.
+The table below compares verified specifications of the [SoilCreate SCIS-FI-02 flexible inclinometer](/products/deformation-monitoring/flexible-inclinometer) against conventional fixed-length sensor arrays and traditional rigid in-place inclinometer (IPI) strings.
 
-| Engineering Parameter | SoilCreate SCIS-FI-02 (Modular Flexible Array) | Conventional Fixed-Length Shape Array | Traditional Rigid IPI String |
+| Engineering Parameter | SoilCreate SCIS-FI-02 (Modular Flexible Array) | Conventional Fixed-Length Array | Traditional Rigid IPI String |
 |---|---|---|---|
 | **Sensing Architecture** | 1 MEMS accelerometer per segment; 3D (X, Y, Z) | Continuous MEMS tilt segments | Discrete biaxial MEMS probes on rods |
 | **Segment / Gauge Length** | **0.3 m / 0.5 m / 1.0 m** (field-assembled, adjustable) | 0.25 m / 0.5 m (factory-sealed fixed length) | 0.5 m – 3.0 m fixed spacing |

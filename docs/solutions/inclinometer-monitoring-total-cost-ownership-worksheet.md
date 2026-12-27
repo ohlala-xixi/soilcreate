@@ -70,6 +70,8 @@ For a [sliding inclinometer survey system](/products/deformation-monitoring/slid
 
 Before opening the quotations, write down the job: how many locations, for how long, what observations must be available, how late they may arrive and who reviews them. A monthly manual survey and an automated series are different services. Compare cost only after checking which options meet the requirement.
 
+Use the [procurement worksheet for flexible arrays](/solutions/flexible-inclinometer-specification-guide-for-geotechnical-monitoring-procurement#rfq-worksheet) to list cable runs and logger integration separately. For a mixed fleet, compare the [instrument choices by project type](/solutions/soilcreate-inclinometer-selection-guide-for-different-geotechnical-projects) before estimating repeat site visits.
+
 ## Start With a Two-Year Budget, Not a Payback Claim
 
 Here is an intentionally simple example in invented budget units. These are not market rates or SoilCreate prices. Assume both options are acceptable for the task being compared. In this illustration, a visit covers the same set of monitoring locations each time; the visit rate is for that complete round, not for each sensor. All totals below are undiscounted subtotals for the listed activities over two years.

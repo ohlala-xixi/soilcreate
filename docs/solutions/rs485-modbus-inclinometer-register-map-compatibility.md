@@ -70,6 +70,8 @@ A [Bluetooth borehole inclinometer probe](/products/deformation-monitoring/slidi
 
 "The logger supports RS485" leaves the integration unfinished. A successful connection must turn the returned bytes into the right quantity, with the right unit and the right installed sensor identity.
 
+Before comparing logger bids, use the [flexible array compatibility checklist](/solutions/shapearray-alternative-compatibility-guide) to identify the device variant, protocol and cable layout for the bench test.
+
 ## A Real Document Example: Two Registers Make One Value
 
 The SoilCreate website links a *Flexible Inclinometer Modbus RTU Protocol Manual*, V1.0, dated 20 January 2026. Its worked example gives us something specific to examine. It is a documentation example, not a captured field measurement or confirmation of compatibility with every supplied firmware version.

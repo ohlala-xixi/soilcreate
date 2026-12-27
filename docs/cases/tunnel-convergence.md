@@ -1,7 +1,7 @@
 ---
-title: "Tunnel Convergence Monitoring Cases"
-description: "Tunnel convergence monitoring with flexible inclinometer arrays, laser rangefinders, settlement, edge devices and cloud warning."
-ogImage: "/images/case/deep-foundation-pit/deep-foundation-pit-hero.jpg"
+title: "Tunnel Convergence Monitoring | Ring & Laser Cases"
+description: "Explore tunnel monitoring projects in Qingdao, Shanghai and Zhuhai. See how a flexible ring, laser chord and settlement reference describe different movements."
+ogImage: "/images/products/flexible-inclinometer/flexible-inclinometer-convergence-monitoring.svg"
 ---
 
 

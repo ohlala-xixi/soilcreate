@@ -236,20 +236,40 @@ async function reset() {
       <ContactInquiryForm :product-name="enquiry.product" :locale="locale" :project-brief="enquiry.brief" />
     </section>
 
-    <section v-if="locale === 'en' && isComparing" class="selector-advantages" aria-labelledby="selector-examples">
-      <h2 id="selector-examples">Which readings do you need?</h2>
-      <div class="selector-evidence">
+    <section v-if="isComparing" class="selector-advantages" aria-labelledby="selector-examples">
+      <h2 id="selector-examples">{{ locale === 'es' ? '¿Qué lecturas necesita?' : 'Which readings do you need?' }}</h2>
+      <div v-if="locale === 'es'" class="selector-evidence">
+        <article>
+          <h3>Varios sondeos por visita</h3>
+          <p>Con tubería ranurada y acceso periódico, una sola sonda puede recorrer varios sondeos.</p>
+          <a href="/es/products/deformation-monitoring/sliding-inclinometer">Inclinómetro deslizante</a>
+        </article>
+        <article>
+          <h3>Lecturas entre visitas</h3>
+          <p>Para registrar movimientos a profundidades concretas, compare la posición de los sensores con las zonas de interés.</p>
+          <a href="/es/products/deformation-monitoring/in-place-inclinometer">Inclinómetro fijo (IPI)</a>
+        </article>
+        <article>
+          <h3>Asentamiento o convergencia</h3>
+          <p>Para un tramo horizontal o un anillo de túnel, indique el recorrido y el punto de salida del cable.</p>
+          <a href="/es/products/deformation-monitoring/flexible-inclinometer">Inclinómetro flexible</a>
+        </article>
+      </div>
+      <div v-else class="selector-evidence">
         <article>
           <h3>Monthly checks across several boreholes</h3>
           <p>Can a technician visit every casing on schedule? With grooved casing and reliable access, start with a sliding probe.</p>
+          <a href="/solutions/portable-inclinometer-a0-a180-checksum-field-guide">Check paired A0/A180 readings →</a>
         </article>
         <article>
           <h3>Movement between excavation stages</h3>
           <p>If a crew cannot return for each stage, compare fixed IPI readings at selected depths with a full flexible profile.</p>
+          <a href="/solutions/flexible-inclinometer-vs-in-place-inclinometer-tco-accuracy">Compare IPI and flexible array costs →</a>
         </article>
         <article>
           <h3>Settlement along an embankment</h3>
           <p>For a horizontal line, start with a flexible array. Mark the section you need to measure and where the cable can exit.</p>
+          <a href="/solutions/flexible-inclinometer-specification-guide-for-geotechnical-monitoring-procurement">Specify a flexible array →</a>
         </article>
       </div>
     </section>

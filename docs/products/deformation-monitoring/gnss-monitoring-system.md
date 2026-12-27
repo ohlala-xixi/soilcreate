@@ -1,7 +1,7 @@
 ---
 layout: page
-title: "GNSS Monitoring System | SoilCreate"
-description: "All-in-one GNSS monitoring receiver for millimetre-level 3D displacement monitoring in slopes, mines, dams, bridges, and wide-area outdoor sites."
+title: "GNSS Monitoring System for Slopes, Dams & Bridges"
+description: "Track surface displacement at outdoor monitoring points. Review the GNSS receiver, power supply and communication options for your site."
 head:
   - - meta
     - name: keywords

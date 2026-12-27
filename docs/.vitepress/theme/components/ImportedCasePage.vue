@@ -1,5 +1,7 @@
 <script setup>
 import { computed } from 'vue'
+import { spanishProductCards } from '../data/spanish.js'
+import { caseTranslationsEs } from '../data/caseTranslationsEs.js'
 import { importedCases } from '../data/importedCases.js'
 import catalog from '../data/products.json'
 import InquiryForm from './InquiryForm.vue'
@@ -238,6 +240,14 @@ function localizeHtml(html) {
     .replaceAll('href="/contact"', 'href="/es/contact"')
     .replaceAll('href="/products/"', 'href="/es/products/"')
     .replaceAll('href="/"', 'href="/es/"')
+  if (['tunnel-convergence', 'deep-foundation-pit', 'bridge-structure'].includes(props.page)) {
+    // Translate complete text nodes so short labels never change URLs or CSS classes.
+    localized = localized.replace(/>([^<>]+)</g, (whole, value) => {
+      const key = value.trim().replaceAll('&amp;', '&')
+      return Object.hasOwn(caseTranslationsEs, key) ? '>' + caseTranslationsEs[key] + '<' : whole
+    }).replace(/alt="([^"]+)"/g, (whole, key) =>
+      Object.hasOwn(caseTranslationsEs, key) ? 'alt="' + caseTranslationsEs[key] + '"' : whole)
+  }
   for (const [from, to] of spanishTextEntries) {
     localized = localized.replaceAll(from, to)
   }
@@ -297,6 +307,11 @@ const relatedProducts = computed(() =>
   (relatedProductMap[props.page] || [])
     .map((href) => productsByHref.value[href])
     .filter(Boolean)
+    .map(product => {
+      if (props.locale !== 'es') return product
+      const name = spanishProductCards.find(card => card.sku === product.sku)?.name || product.name
+      return { ...product, name, imageAlt: name }
+    })
     .slice(0, 4)
 )
 
@@ -311,6 +326,18 @@ const localizedProductHref = (href) => props.locale === 'es' ? productHrefMap[hr
 <template>
   <div>
     <div v-html="html"></div>
+    <section v-if="page === 'tunnel-convergence'" class="sc-container sc-tunnel-guide">
+      <template v-if="locale === 'es'">
+        <h2>Cómo comparar el perfil con la distancia medida por láser</h2>
+        <p>Marque en el plano los extremos de la cuerda y el arco instrumentado. Así podrá comparar las lecturas de la misma sección y comprobar por separado el asentamiento de la clave.</p>
+        <a href="/es/solutions/sistema-monitoreo-tuneles-convergencia-estabilidad-macizo-rocoso">Guía de monitoreo de túneles y asentamiento de la clave →</a>
+      </template>
+      <template v-else>
+        <h2>How to compare a laser chord with a ring profile</h2>
+        <p>Mark both laser targets and the instrumented arc on the same section drawing. Match the profile to the chord at the same time, then check crown elevation against its own reference.</p>
+        <a href="/solutions/tunnel-monitoring-system-how-to-track-convergence-and-rock-mass-stability-over-time">See a worked example of tunnel convergence and crown settlement →</a>
+      </template>
+    </section>
     <section v-if="relatedProducts.length" class="sc-container sc-case-product-links">
       <h2 class="sc-section-title">{{ props.locale === 'es' ? 'Productos relacionados' : 'Related Products' }}</h2>
       <div class="sc-related-grid">
@@ -318,7 +345,7 @@ const localizedProductHref = (href) => props.locale === 'es' ? productHrefMap[hr
           <div class="sc-related-img">
             <img :src="product.image" :alt="product.imageAlt || product.name" width="480" height="300" loading="lazy" decoding="async" />
           </div>
-          <div class="sc-related-title">{{ product.name }}</div>
+          <div class="sc-related-title">{{ product.name }}<span v-if="locale === 'es' && !productHrefMap[product.href]" lang="es"> (en inglés)</span></div>
           <div class="sc-related-sku">{{ product.sku }}</div>
         </a>
       </div>
@@ -328,3 +355,10 @@ const localizedProductHref = (href) => props.locale === 'es' ? productHrefMap[hr
     </section>
   </div>
 </template>
+
+<style scoped>
+.sc-tunnel-guide { margin-block: 2rem; }
+.sc-tunnel-guide h2 { font-size: clamp(1.25rem, 3vw, 1.65rem); line-height: 1.3; }
+.sc-tunnel-guide p { max-width: 78ch; margin: .6rem 0; line-height: 1.65; }
+.sc-tunnel-guide a { color: #125951; font-weight: 650; text-decoration: underline; }
+</style>

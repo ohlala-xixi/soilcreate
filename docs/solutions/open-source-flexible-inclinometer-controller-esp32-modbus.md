@@ -66,7 +66,7 @@ faqs:
 
 For decades, automated subsurface monitoring has forced engineering teams into a frustrating trade-off: buy high-precision sensors, and accept a closed, proprietary data logger and paid desktop software ecosystem along with them.
 
-At SoilCreate, we believe genuine engineering confidence means being willing to place your core acquisition code directly in front of the engineers, integrators, and project owners who rely on the data. That is why we are opening the complete acquisition layer of our [SCIS-FI-02 flexible inclinometer (shape array)](/products/deformation-monitoring/flexible-inclinometer) platform:
+At SoilCreate, we believe genuine engineering confidence means being willing to place your core acquisition code directly in front of the engineers, integrators, and project owners who rely on the data. That is why we are opening the complete acquisition layer of our [SCIS-FI-02 flexible inclinometer](/products/deformation-monitoring/flexible-inclinometer) platform:
 
 - **Open Private Protocol (V2026)** — fully documented
 - **Native RS-485 / Modbus RTU** — supported across our automated inclinometer line

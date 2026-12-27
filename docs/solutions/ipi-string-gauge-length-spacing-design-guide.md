@@ -62,6 +62,8 @@ faqs:
     answer: "With full carbon-fiber rods weighing only 120 g/m (tensile strength ≥5.5 kN), a single technician can typically assemble and hand-lower a 60–100 m SCIS-IPI-03 string without hoisting equipment."
 ---
 
+Once the sensor depths are fixed, map each sensor ID to its logger channel. This [automated monitoring example](/solutions/automated-inclinometer-monitoring-system-from-sensor-data-to-cloud-alarms) follows the reading from the borehole to the dashboard.
+
 ## Core Design Rule: Use Zoned Spacing Instead of Uniform Density
 
 Every [in-place inclinometer (IPI)](/products/deformation-monitoring/in-place-inclinometer) sensor measures the average inclination across its rigid gauge length (`L`) and converts it to incremental lateral displacement `Δd = L · sin(θ)`. Because hardware cost scales directly with MEMS node count, efficient geotechnical designs use **zoned spacing**:

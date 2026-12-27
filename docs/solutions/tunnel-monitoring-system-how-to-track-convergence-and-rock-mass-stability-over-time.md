@@ -1,14 +1,14 @@
 ---
 layout: seo-article
-title: "Tunnel Monitoring System: Tracking Convergence, Crown Settlement & Surrounding Ground Stability"
-searchTitle: "Tunnel Monitoring for Convergence and Rock Movement"
-description: "Choose instruments to monitor tunnel lining convergence, crown settlement, ground displacement and support loads from excavation through operation."
-answerFirst: "A tunnel monitoring system combines lining convergence, crown settlement, surrounding ground displacement, support load, and groundwater measurements along a shared excavation timeline. Linking lining deformation with deep borehole profiles helps engineers verify whether ground response is stabilizing after support installation."
+title: "Tunnel Monitoring System Design for Convergence and Settlement"
+searchTitle: "Tunnel Monitoring System | Convergence vs Settlement"
+description: "Compare changes in tunnel width, lining profile and crown elevation. Use a worked example to define instrument locations, baselines and logger records."
+answerFirst: "A shorter laser chord describes a change in distance between two points. It cannot show which side moved or how far the crown settled. A tunnel monitoring plan pairs each question with a defined reference, a section drawing and a baseline reading."
 category: "Monitoring Applications"
 categoryId: "monitoring-applications"
 primaryKeyword: "tunnel monitoring system"
 readingTime: "8 min read"
-updated: "2026-11-28"
+updated: "2026-12-28"
 image: "/images/case/rail-transit/rail-transit-hero.jpg"
 imageAlt: "Underground rail transit tunnel monitored for lining convergence, settlement, and surrounding rock stability"
 head:
@@ -66,6 +66,19 @@ faqs:
   - question: "Can tunnel deformation sensors integrate into an existing SCADA or monitoring platform?"
     answer: "Yes. Sensors with documented RS-485 / Modbus RTU interfaces can feed third-party data loggers or tunnel SCADA systems once register maps, word/byte order, channel mapping, and fault-status codes are verified during bench testing."
 ---
+
+## Did the tunnel narrow, settle or change shape?
+
+Consider an illustrative section at chainage 120 m. A survey team records a springline chord and the elevation of the crown at two visits. The two records answer different questions.
+
+| Record at the same section | Baseline | Return visit | What changed |
+| --- | ---: | ---: | --- |
+| Distance between two wall targets | 8,000 mm | 7,997 mm | The chord shortened by 3 mm. |
+| Crown elevation relative to the survey datum | 102.450 m | 102.448 m | The crown was 2 mm lower relative to that datum. |
+
+Adding these values would combine two different measurements. The chord alone cannot distinguish one wall moving 3 mm from two walls each moving 1.5 mm. To investigate that question, keep the target coordinates or a profile tied to an independent reference. Record the timestamp, target IDs, excavation stage and any changes to the mounts alongside each visit.
+
+See the [tunnel convergence monitoring cases](/cases/tunnel-convergence) for ring layouts and independent laser checks. For a curved installation, review the [flexible inclinometer segment options](/products/deformation-monitoring/flexible-inclinometer) against the length of the monitored arc.
 
 ## What a Tunnel Monitoring System Actually Measures
 

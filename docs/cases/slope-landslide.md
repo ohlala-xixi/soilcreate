@@ -1,6 +1,6 @@
 ---
-title: "Slope and Landslide Monitoring Cases"
-description: "SoilCreate slope and landslide monitoring cases with GNSS, flexible inclinometers, in-place inclinometers, water level gauges, rainfall, and solar low-power deployment."
+title: "Slope Monitoring Systems | Landslide Case Studies"
+description: "See how slope monitoring projects combine GNSS, borehole inclinometers, rainfall and groundwater data to compare surface movement with displacement at depth."
 ogImage: "/images/case/slope-landslide/geohazard-pipeline-monitoring.jpg"
 ---
 

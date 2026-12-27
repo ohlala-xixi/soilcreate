@@ -55,7 +55,7 @@ function save(id, time) {
   }
 }
 function touch(id) {
-  if (!id) return
+  if (!id || window.scLocalPreview) return
   save(id, Date.now())
   trackEvent('sc_touch_' + id)
 }
@@ -82,6 +82,7 @@ export function trackResourceClick(event) {
 export function recentContent() {
   const now = Date.now()
   const snapshot = new Map()
+  if (window.scLocalPreview) return snapshot
   for (const id of ids) {
     const time = timestamp(id)
     if (!time) continue

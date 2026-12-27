@@ -62,6 +62,8 @@ faqs:
     answer: "Yes. You can load raw CSV profiles, inspect cumulative and incremental displacement curves, and export PNG figures free in your browser using the SoilCreate Inclinometer CSV Plotter (/tools/inclinometer-csv-plotter/)."
 ---
 
+When two visits disagree, keep both raw files and follow the [inclinometer survey error checklist](/solutions/inclinometer-operation-and-error-control-a-field-guide-for-reliable-readings) to compare station depths, probe orientation and changes to the reference before interpreting the profile.
+
 ## Why Two Passes (A0 and A180) Are Mandatory in Borehole Surveys
 
 A biaxial MEMS [portable inclinometer system](/products/deformation-monitoring/sliding-inclinometer) measures inclination along two orthogonal axes: the **A-axis** (in the plane of the guide wheels, aligned toward expected ground movement) and the **B-axis** (perpendicular to the wheels).

@@ -9,7 +9,13 @@ const spanishHrefMap = {
 const spanishProductNames = {
   'SCIS-SI-01-A / SCIS-SI-01-B': 'Inclinómetro deslizante portátil',
   'SCIS-IPI-03': 'Inclinómetro fijo (IPI)',
-  'SCIS-FI-02': 'Inclinómetro flexible'
+  'SCIS-FI-02': 'Inclinómetro flexible',
+  'SCIS-GNSS-100': 'Sistema de monitoreo GNSS',
+  'SCST Series': 'Nivel hidrostático',
+  'SCST-T01': 'Sensores de inclinación',
+  'SCST-WV02': 'Sensor inalámbrico de inclinación, temperatura y vibración',
+  'SCSE-VW01': 'Sensores de cuerda vibrante y adquisición de datos',
+  'SCDA-DG-01': 'Adquisición de datos y monitoreo en la nube'
 }
 
 const spanishSummaries = {

@@ -69,6 +69,8 @@ faqs:
     answer: "En la página del producto Inclinómetro Fijo SCIS-IPI-03 encontrará especificaciones completas, manuales RS-485/Modbus, lista de configuración de compras y formulario de cotización."
 ---
 
+Para comparar mediciones manuales y automáticas, utilice el [selector de inclinómetros](/es/products/inclinometer-selector). Si va a conectar la cadena a un registrador existente, consulte la [guía de integración RS-485 y Modbus](/es/solutions/integracion-inclinometro-rs485-modbus-mapa-registros).
+
 ## ¿Qué es un inclinómetro fijo (IPI)?
 
 Un **inclinómetro fijo (IPI, por sus siglas en inglés *In-Place Inclinometer*)** es una cadena de segmentos sensores de inclinación instalados de manera permanente o semipermanente dentro de una tubería inclinómétrica vertical ranurada. En lugar de enviar personal periódicamente con una sonda portátil, la cadena queda posicionada a profundidades conocidas y transmite lecturas de forma continua al registrador o plataforma en la nube.

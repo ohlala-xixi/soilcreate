@@ -67,6 +67,8 @@ faqs:
     answer: "Sí. Los sensores con interfaz documentada RS-485 / Modbus RTU pueden conectarse a registradores o plataformas SCADA verificando previamente el mapa de registros, orden de bytes y códigos de estado."
 ---
 
+Consulte los [casos de monitoreo de convergencia de túneles](/es/cases/tunnel-convergence) para comparar el perfil del revestimiento con la distancia medida entre dos puntos. Si el trazado sigue un arco, revise las opciones del [inclinómetro flexible](/es/products/deformation-monitoring/flexible-inclinometer).
+
 ## Qué mide un sistema integral de monitoreo de túneles
 
 La excavación redistribuye de inmediato las tensiones del macizo. Medir únicamente la convergencia interna indica cuánto se cerró la sección, pero no revela si el origen es aflojamiento superficial, deformación profunda detrás del revestimiento o aumento de presión de agua.

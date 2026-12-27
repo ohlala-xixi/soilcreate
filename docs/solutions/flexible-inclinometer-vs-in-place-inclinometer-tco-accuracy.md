@@ -62,6 +62,8 @@ faqs:
     answer: "Yes—this hybrid approach is industry best practice. Install automated SCIS-FI-02 or SCIS-IPI-03 in the 2–4 highest-risk holes for 24/7 alerts, and survey the remaining perimeter holes weekly with a 7.5 kg SCIS-SI-01 Bluetooth probe."
 ---
 
+If a specification calls for a [shape array inclinometer](/products/deformation-monitoring/flexible-inclinometer), mark the required path on the drawing first. A tunnel ring and a vertical string of fixed sensors cover different geometries. Use the [flexible inclinometer RFQ worksheet](/solutions/flexible-inclinometer-specification-guide-for-geotechnical-monitoring-procurement#rfq-worksheet) to separate the sensing length from the cable run before comparing prices.
+
 ## Head-to-Head Engineering Specification Comparison
 
 Both the [SCIS-FI-02 flexible inclinometer](/products/deformation-monitoring/flexible-inclinometer) and the [SCIS-IPI-03 in-place inclinometer](/products/deformation-monitoring/in-place-inclinometer) share SoilCreate's open **RS-485 / Modbus RTU** digital bus (up to **128 segments per cable with AutoID**) and **IP68 / 5 MPa** water-pressure protection, but their mechanical architecture serves different ground behaviors:

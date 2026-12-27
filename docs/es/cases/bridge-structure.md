@@ -1,6 +1,6 @@
 ---
 title: "Casos de monitoreo estructural de puentes"
-description: "Monitoreo estructural de puentes con GNSS, sensores de nivel hidrostatico, tiltmeters, sensores de cuerda vibrante, estaciones meteorologicas y nube."
+description: "Consulte los proyectos de Baijusi y Suzhou. Vea cómo se comparan el movimiento de las pilas, el asentamiento y la vibración con el tráfico y el viento."
 ogImage: "/images/case/bridge-structure/bridge-structure-hero.jpg"
 ---
 
