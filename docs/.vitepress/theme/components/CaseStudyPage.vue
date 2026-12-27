@@ -168,8 +168,8 @@ const articles = [
     href: '/solutions/flexible-inclinometer-geohazard-monitoring-landslide-rockfall-debris-flow',
     categoryId: 'monitoring-applications',
     category: 'Monitoring Applications',
-    image: '/images/case/slope-landslide/geohazard-pipeline-monitoring.jpg',
-    imageAlt: 'Automated flexible inclinometer and GNSS slope monitoring station in mountainous landslide terrain',
+    image: '/images/solutions/geohazard-monitoring/landslide-slip-surface-monitoring.jpg',
+    imageAlt: 'Large-scale mountain landslide runout zone illustrating deep slip-surface monitoring challenges',
     summary: 'How SCIS-FI-02 flexible inclinometers pinpoint 8–15 m slip planes, compensate casing twist, and cut highway landslide remediation costs by 40%.'
   },
   {

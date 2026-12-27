@@ -10,8 +10,8 @@ primaryKeyword: "flexible inclinometer landslide monitoring"
 readingTime: "7 min read"
 published: "2026-12-28"
 updated: "2026-12-28"
-image: "/images/case/slope-landslide/geohazard-pipeline-monitoring.jpg"
-imageAlt: "Automated flexible inclinometer and GNSS slope monitoring station in mountainous landslide terrain"
+image: "/images/solutions/geohazard-monitoring/landslide-slip-surface-monitoring.jpg"
+imageAlt: "Large-scale mountain landslide runout zone illustrating deep slip-surface monitoring challenges"
 head:
   - - meta
     - name: keywords
@@ -78,12 +78,18 @@ A modular 3D [flexible inclinometer (shape array, SCIS-FI-02)](/products/deforma
 ### A. Landslide Slip-Surface Identification & Early Warning
 Deploying a continuous flexible array down a borehole reveals the exact depth and thickness of the active shear plane from the cumulative displacement profile. In a mountainous landslide program in Southwest China, continuous monitoring detected a **3.2 mm/day displacement surge at 10–15 m depth**; cross-checking against pore-water pressure confirmed the active slip plane and triggered an early warning **14 days ahead of failure**, giving authorities ample time for safe evacuation.
 
+![Mountain landslide runout zone where continuous borehole flexible inclinometer arrays detect deep slip surfaces](/images/solutions/geohazard-monitoring/landslide-slip-surface-monitoring.jpg)
+
 ### B. Rockfall & High-Steep Slope Stability Evaluation
 On steep fractured slopes and highway cuts, layered borehole flexible inclinometers paired with surface [GNSS monitoring stations](/products/deformation-monitoring/gnss-monitoring-system) visualize the complete 3D deformation field in real time. In one highway cut-slope deployment, borehole profiles pinpointed peak lateral movement at **8 m depth** in the mid-slope zone; redesigning anchor and support spacing around that exact depth reduced subsequent slope displacement by **60%**.
+
+![Fractured rockfall and steep highway cut-slope collapse showing why early subsurface monitoring is critical](/images/solutions/geohazard-monitoring/rockfall-steep-slope-collapse.jpg)
 
 ### C. Debris-Flow Source Zones & Check-Dam Response
 - **Loose Source-Zone Creep:** Installing flexible inclinometer arrays in loose gully deposits tracks rain-triggered creep before mobilization. In a Yunnan debris-flow gully, the network captured a post-storm jump to **5 mm/day**, automatically triggering road-closure protocols before debris reached the highway.
 - **Impact-Load Structural Assessment:** Paired with vibration sensors on debris-flow check dams, inclinometer deflection profiles (capturing up to **12 mm peak dam deflection**) provide direct empirical data to reinforce high-stress sections and increase impact resistance by **30%**.
+
+![Mountain debris-flow gully and concrete check dam where inclinometer profiles track structural deflection under impact loads](/images/solutions/geohazard-monitoring/debris-flow-check-dam-gully.jpg)
 
 ## 3. Engineering Case Benchmarks
 
