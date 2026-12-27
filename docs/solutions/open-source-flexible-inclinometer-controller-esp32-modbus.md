@@ -106,10 +106,11 @@ Field technicians shouldn't need fragile legacy Windows utilities just to assign
 - **For Project Owners & Tenders:** During RFQ evaluations and FAT/SAT handovers, *"open protocol, auditable code"* gives geotechnical consultants and public-works authorities verifiable data sovereignty.
 - **For Industrial IoT Developers:** A battle-tested production reference covering multi-channel RS-485 polling, 4G/WiFi/Ethernet failover, weak-network MQTT chunking, and BLE field provisioning.
 
-## Ready to Inspect Our Open Protocols and Tools?
+## Ready to Inspect Our Open Source Code & Protocols?
 
-Download the complete communication protocol specifications directly—no login or email gate required:
+Inspect the live firmware repository and download the complete communication protocol specifications directly—no login or email gate required:
 
+- **Open-Source Controller Firmware (GitHub):** [View `soilcreate-controller` on GitHub](https://github.com/ohlala-xixi/soilcreate-controller)
 - **Modbus RTU Protocol PDF (4 pages, English):** [Download SoilCreate Inclinometer Modbus RTU Protocol (PDF)](/specs/soilcreate-inclinometer-modbus-rtu-protocol.pdf)
 - **RS-485 Proprietary Protocol PDF (4 pages, English):** [Download SoilCreate Inclinometer RS-485 Proprietary Protocol (PDF)](/specs/soilcreate-inclinometer-rs485-proprietary-protocol.pdf)
 - **All Datasheets & Manuals:** [SoilCreate Download Center](/downloads/)
