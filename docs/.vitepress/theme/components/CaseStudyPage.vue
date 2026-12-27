@@ -164,6 +164,15 @@ const articles = [
     summary: 'A buyer-friendly checklist for accuracy, range, temperature stability, communication, installation, and long-term service.'
   },
   {
+    title: 'Flexible Inclinometer Applications in Geohazard Monitoring: Landslides, Rockfalls & Debris Flows',
+    href: '/solutions/flexible-inclinometer-geohazard-monitoring-landslide-rockfall-debris-flow',
+    categoryId: 'monitoring-applications',
+    category: 'Monitoring Applications',
+    image: '/images/case/slope-landslide/geohazard-pipeline-monitoring.jpg',
+    imageAlt: 'Automated flexible inclinometer and GNSS slope monitoring station in mountainous landslide terrain',
+    summary: 'How SCIS-FI-02 flexible inclinometers pinpoint 8–15 m slip planes, compensate casing twist, and cut highway landslide remediation costs by 40%.'
+  },
+  {
     title: 'Open-Sourcing Our Flexible Inclinometer Controller Stack: ESP32-S3 Firmware, Open Modbus RTU & Android App',
     href: '/solutions/open-source-flexible-inclinometer-controller-esp32-modbus',
     categoryId: 'system-integration',
