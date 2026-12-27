@@ -232,13 +232,15 @@ test('contact pages point each selection action at its localized destination', (
   }
 })
 
-test('factory advantages follow the support map and precede product enquiry forms, off both homepages', () => {
+test('factory advantages precede the contact map and product enquiry forms, off both homepages', () => {
   const { products } = JSON.parse(readFileSync(new URL('../docs/.vitepress/theme/data/products.json', import.meta.url)))
   for (const prefix of ['', '/es']) {
     assert.ok(!builtHtml(prefix + '/').includes('id="factory-title"'))
     const contact = builtHtml(prefix + '/contact')
     const map = contact.indexOf('id="local-support-map"')
-    assert.ok(map >= 0 && contact.indexOf('id="factory-title"') > map)
+    const factory = contact.indexOf('id="factory-title"')
+    assert.ok(factory >= 0 && factory < map, prefix + '/contact')
+    assert.equal(contact.match(/id="factory-title"/g)?.length, 1)
     for (const { href } of products) {
       const route = prefix ? englishToSpanishRouteMap.get(href) : href
       if (!route || !route.startsWith(prefix + '/products/')) continue

@@ -114,8 +114,8 @@ const copy = computed(() => isSpanish.value
         </section>
       </div>
 
-      <GlobalSupportMap :locale="props.locale" />
       <FactoryDelivery :locale="props.locale" />
+      <GlobalSupportMap :locale="props.locale" />
     </div>
   </div>
 </template>
