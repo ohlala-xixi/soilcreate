@@ -21,21 +21,21 @@ const searchQuery = ref('')
 const copy = computed(() => isSpanish.value
   ? {
       heroTitle: 'Soluciones y proyectos',
-      heroIntro: 'Explore soluciones practicas de monitoreo para excavaciones profundas, taludes, presas, tuneles y sitios industriales. SoilCreate ayuda a contratistas y distribuidores a elegir instrumentos confiables y rentables para condiciones reales de campo.',
-      subscribeLabel: 'Mas soluciones de proyecto, mensualmente.',
+      heroIntro: 'Explore soluciones prácticas de monitoreo para excavaciones profundas, taludes, presas, túneles y sitios industriales. SoilCreate ayuda a contratistas y distribuidores a elegir instrumentos confiables y rentables para condiciones reales de campo.',
+      subscribeLabel: 'Reciba nuevas soluciones cada mes.',
       emailPlaceholder: 'Email corporativo',
       loading: 'Enviando...',
       subscribe: 'Suscribirse',
-      subscribed: '✓ Suscripcion completada',
-      failed: 'La suscripcion fallo. Intente nuevamente mas tarde.',
-      sidebar: 'Categorias de soluciones',
-      sidebarAria: 'Categorias de soluciones',
-      allNews: 'Todos los articulos',
+      subscribed: '✓ Suscripción completada',
+      failed: 'No se pudo completar la suscripción. Inténtelo de nuevo más tarde.',
+      sidebar: 'Categorías de soluciones',
+      sidebarAria: 'Categorías de soluciones',
+      allNews: 'Todos los artículos',
       searchLabel: 'Buscar soluciones',
       searchPlaceholder: 'Buscar tema o producto',
-      readArticle: 'Leer articulo ➔',
-      emptyTitle: 'Articulos proximamente',
-      emptyCopy: 'Pruebe con otra palabra clave o seleccione otra categoria.'
+      readArticle: 'Leer artículo ➔',
+      emptyTitle: 'No se encontraron artículos',
+      emptyCopy: 'Pruebe con otra palabra clave o seleccione otra categoría.'
     }
   : {
       heroTitle: 'Solutions & Projects',
@@ -52,18 +52,18 @@ const copy = computed(() => isSpanish.value
       searchLabel: 'Search solutions',
       searchPlaceholder: 'Search topic or product',
       readArticle: 'Read Article ➔',
-      emptyTitle: 'Articles coming soon',
+      emptyTitle: 'No matching articles',
       emptyCopy: 'Try another keyword or select a different category.'
     })
 
 const categories = [
-  { id: 'inclinometer-basics', label: 'Inclinometer Basics', labelEs: 'Fundamentos de inclinometros' },
-  { id: 'product-guides', label: 'Product Guides', labelEs: 'Guias de productos' },
-  { id: 'installation-troubleshooting', label: 'Installation & Troubleshooting', labelEs: 'Instalacion y solucion de problemas' },
+  { id: 'inclinometer-basics', label: 'Inclinometer Basics', labelEs: 'Fundamentos de inclinómetros' },
+  { id: 'product-guides', label: 'Product Guides', labelEs: 'Guías de productos' },
+  { id: 'installation-troubleshooting', label: 'Installation & Troubleshooting', labelEs: 'Instalación y solución de problemas' },
   { id: 'monitoring-applications', label: 'Monitoring Applications', labelEs: 'Aplicaciones de monitoreo' },
   { id: 'data-alarms-risk-warning', label: 'Data, Alarms & Risk Warning', labelEs: 'Datos, alarmas y alerta de riesgos' },
-  { id: 'automation-monitoring-technology', label: 'Automation & Monitoring Technology', labelEs: 'Automatizacion y tecnologia de monitoreo' },
-  { id: 'distributor-procurement-insights', label: 'Distributor & Procurement Insights', labelEs: 'Distribuidores y compras tecnicas' },
+  { id: 'automation-monitoring-technology', label: 'Automation & Monitoring Technology', labelEs: 'Automatización y tecnología de monitoreo' },
+  { id: 'distributor-procurement-insights', label: 'Distributor & Procurement Insights', labelEs: 'Distribuidores y compras técnicas' },
   { id: 'solutions-field-notes', label: 'Solutions & Field Notes', labelEs: 'Soluciones y notas de campo' }
 ]
 
@@ -162,6 +162,15 @@ const articles = [
     image: '/images/shared/hero/bridge-infrastructure-hero.jpg',
     imageAlt: 'Flexible inclinometer specification sheet for geotechnical monitoring procurement teams',
     summary: 'A buyer-friendly checklist for accuracy, range, temperature stability, communication, installation, and long-term service.'
+  },
+  {
+    title: 'Open-Sourcing Our Flexible Inclinometer Controller Stack: ESP32-S3 Firmware, Open Modbus RTU & Android App',
+    href: '/solutions/open-source-flexible-inclinometer-controller-esp32-modbus',
+    categoryId: 'system-integration',
+    category: 'System Integration',
+    image: '/images/solutions/open-source-inclinometer-controller/open-source-controller-stack.png',
+    imageAlt: 'SoilCreate open-source flexible inclinometer controller stack: ESP32-S3 CircuitPython firmware and Kotlin Jetpack Compose Android App',
+    summary: 'Full technical breakdown of our open-source ESP32-S3 CircuitPython firmware (~10 μA sleep, 2–4 RS-485 channels, Modbus RTU/MQTT) and Kotlin Android configuration app.'
   },
   {
     title: 'Modular Shape Array Inclinometer & Compatibility Guide: Open Modbus vs Proprietary Loggers',
@@ -430,21 +439,21 @@ const categoryCounts = computed(() => {
   return counts
 })
 
+const searchText = (value) => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+
 const filteredArticles = computed(() => {
-  const query = searchQuery.value.trim().toLowerCase()
+  const query = searchText(searchQuery.value)
   const scopedArticles = activeCategory.value === 'all'
     ? displayedArticles.value
     : displayedArticles.value.filter((article) => article.categoryId === activeCategory.value)
 
   if (!query) return scopedArticles
 
-  return scopedArticles.filter((article) => [
-    article.title,
-    article.summary,
-    article.category,
-    article.href,
-    article.imageAlt
-  ].join(' ').toLowerCase().includes(query))
+  const terms = query.split(' ')
+  return scopedArticles.filter((article) => {
+    const text = searchText([article.title, article.summary, article.category, article.href, article.imageAlt].join(' '))
+    return terms.every(term => text.includes(term))
+  })
 })
 
 const setCategory = (categoryId) => {
@@ -518,7 +527,7 @@ const submitSubscribe = async () => {
     </div>
   </div>
 
-  <main class="sc-container sc-news-container">
+  <div class="sc-container sc-news-container">
     <div class="sc-catalog-layout sc-news-layout">
       <aside class="sc-sidebar sc-news-sidebar" :aria-label="copy.sidebarAria">
         <div class="sc-sidebar-header">{{ copy.sidebar }}</div>
@@ -533,7 +542,7 @@ const submitSubscribe = async () => {
               :placeholder="copy.searchPlaceholder"
               autocomplete="off"
             />
-            <button v-if="searchQuery" type="button" class="sc-news-search-clear" aria-label="Clear search" @click="searchQuery = ''">×</button>
+            <button v-if="searchQuery" type="button" class="sc-news-search-clear" :aria-label="isSpanish ? 'Borrar búsqueda' : 'Clear search'" @click="searchQuery = ''">×</button>
           </div>
         </div>
         <ul class="sc-category-list">
@@ -590,5 +599,5 @@ const submitSubscribe = async () => {
         </div>
       </section>
     </div>
-  </main>
+  </div>
 </template>
