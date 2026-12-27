@@ -108,7 +108,15 @@ Field technicians shouldn't need fragile legacy Windows utilities just to assign
 
 ## Ready to Inspect Our Open Protocols and Tools?
 
+Download the complete communication protocol specifications directly—no login or email gate required:
+
+- **Modbus RTU Protocol PDF (4 pages, English):** [Download SoilCreate Inclinometer Modbus RTU Protocol (PDF)](/specs/soilcreate-inclinometer-modbus-rtu-protocol.pdf)
+- **RS-485 Proprietary Protocol PDF (4 pages, English):** [Download SoilCreate Inclinometer RS-485 Proprietary Protocol (PDF)](/specs/soilcreate-inclinometer-rs485-proprietary-protocol.pdf)
+- **All Datasheets & Manuals:** [SoilCreate Download Center](/downloads/)
+
+Related engineering resources:
+
 - Review our [RS-485 / Modbus RTU Register Map & Compatibility Guide](/solutions/rs485-modbus-inclinometer-register-map-compatibility).
 - Explore the [SCIS-FI-02 Modular Flexible Inclinometer](/products/deformation-monitoring/flexible-inclinometer) and [SCIS-IPI-03 In-Place Inclinometer](/products/deformation-monitoring/in-place-inclinometer).
 - Try our free, open-source browser tool: [SoilCreate Inclinometer CSV Plotter](/tools/inclinometer-csv-plotter/).
-- Want protocol documentation, controller source access, or an OEM/ODM technical discussion? [Contact our engineering team directly](/quote).
+- Want controller firmware/Android app source access or an OEM/ODM technical discussion? [Contact our engineering team directly](/quote).
