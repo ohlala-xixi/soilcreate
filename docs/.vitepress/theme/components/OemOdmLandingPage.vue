@@ -1,4 +1,6 @@
 <script setup>
+import { recentContent, trackContentAssists } from '../utils/contentAttribution.js'
+import { trackEvent } from '../utils/tracking.js'
 import { reactive, ref } from 'vue'
 import { contactEmail, formspreeEndpoint, whatsappLink, whatsappNumber } from '../data/site.js'
 
@@ -79,6 +81,7 @@ async function handleSubmit() {
       page_source: '/lp/oem-odm-inclinometer',
       _subject: `[Monitoring Project / OEM Inquiry] ${company || name}`
     }
+    const touches = recentContent()
     const res = await fetch(formspreeEndpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -86,16 +89,8 @@ async function handleSubmit() {
     })
     if (!res.ok) throw new Error(`Submission failed. Please email ${contactEmail} directly.`)
     submitted.value = true
-    try {
-      if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-        window.gtag('event', 'generate_lead', {
-          event_category: 'oem_landing_page',
-          event_label: interest
-        })
-      }
-    } catch {
-      // A tracking error should not interrupt a successful inquiry.
-    }
+    trackEvent('generate_lead', { form_name: 'oem_landing_page', page_path: payload.page_source })
+    trackContentAssists(touches)
   } catch (err) {
     errorMsg.value = err.message || `Unable to submit right now. Please email ${contactEmail} directly.`
   } finally {

@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import FactoryDelivery from './FactoryDelivery.vue'
 import { Content, useData } from 'vitepress'
 import InquiryForm from './InquiryForm.vue'
 import catalog from '../data/products.json'
@@ -218,6 +219,8 @@ const normalizedSolutions = computed(() =>
         </a>
       </div>
     </section>
+
+    <FactoryDelivery class="sc-section" :inclinometer="false" />
 
     <section class="sc-section" id="quote-form">
       <InquiryForm :product-name="frontmatter.title" />

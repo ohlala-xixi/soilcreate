@@ -5,7 +5,7 @@ description: Política de SoilCreate sobre el tratamiento de consultas, correos 
 
 # Política de privacidad
 
-Última actualización: 29 de octubre de 2026
+Última actualización: 27 de diciembre de 2026
 
 SoilCreate respeta la privacidad de los visitantes, clientes, distribuidores y socios de ingeniería que utilizan este sitio web.
 
@@ -36,6 +36,8 @@ No vendemos información de contacto personal ni profesional.
 Este sitio puede utilizar Google Tag Manager, Google Analytics y herramientas similares para entender el rendimiento del sitio y el comportamiento de los visitantes. Estas herramientas pueden usar cookies o tecnologías equivalentes.
 
 También utilizamos GEOInflow, una herramienta de análisis alojada por nosotros, para medir las visitas a páginas y ciertas interacciones, como el envío correcto de una consulta o el clic en un enlace de contacto. Los eventos de seguimiento recogen la URL y el tipo de evento y excluyen los datos introducidos en los formularios de consulta.
+
+Guardamos códigos de contenido y marcas de tiempo en este navegador para asociar las visitas a productos y los clics en solicitudes de presupuesto, vídeos o PDF con consultas enviadas correctamente en los 30 minutos siguientes. Cada contenido cuenta una vez por consulta. Eliminamos los registros asociados tras el envío y los caducados en la siguiente visita o envío.
 
 Puede gestionar las cookies desde la configuración de su navegador.
 

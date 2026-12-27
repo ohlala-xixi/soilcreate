@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import FactoryDelivery from './FactoryDelivery.vue'
 import InquiryForm from './InquiryForm.vue'
 import TechnologyStack from './TechnologyStack.vue'
 import catalog from '../data/products.json'
@@ -388,6 +389,8 @@ const localizedRelatedSolutions = computed(() =>
           </a>
         </div>
       </section>
+
+      <FactoryDelivery class="sc-section" :locale="props.locale" :inclinometer="isInclinometer" />
 
       <section class="sc-section" id="quote-form">
         <div v-if="!isSpanish && product === 'in-place-inclinometer'" class="sc-ipi-brief">

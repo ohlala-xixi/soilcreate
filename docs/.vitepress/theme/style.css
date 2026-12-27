@@ -4248,7 +4248,7 @@ a { text-underline-offset: 3px; }
   .sc-product-detail-content .grid-3,
   .sc-product-detail-content .grid-4,
   .sc-product-detail-content .gallery,
-  .sc-product-detail-content .assure-row { grid-template-columns: 1fr; }
+  .sc-product-detail-content .assure-row { grid-template-columns: minmax(0, 1fr); }
   .sc-product-detail-content section { padding: 56px 0; }
   .sc-product-detail-content .page-hero { padding: 64px 0 52px; }
   .sc-product-detail-content .visual { min-height: 260px; }

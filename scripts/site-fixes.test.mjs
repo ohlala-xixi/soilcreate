@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import config from '../docs/.vitepress/config.mjs'
-import { englishToSpanishRoutes } from '../docs/.vitepress/theme/data/languageRoutes.js'
+import { englishToSpanishRoutes, englishToSpanishRouteMap } from '../docs/.vitepress/theme/data/languageRoutes.js'
 import { productPageHtml } from '../docs/.vitepress/theme/data/productPageHtml.js'
 import { spanishProductPageHtml } from '../docs/.vitepress/theme/data/spanishProductPageHtml.js'
 
@@ -229,5 +229,29 @@ test('contact pages point each selection action at its localized destination', (
     const actions = contact.slice(panel, form)
     assert.ok(actions.includes(`href="${prefix}/products/inclinometer-selector"`))
     assert.ok(actions.includes('href="#contact-inquiry"'))
+  }
+})
+
+test('factory advantages follow the support map and precede product enquiry forms, off both homepages', () => {
+  const { products } = JSON.parse(readFileSync(new URL('../docs/.vitepress/theme/data/products.json', import.meta.url)))
+  for (const prefix of ['', '/es']) {
+    assert.ok(!builtHtml(prefix + '/').includes('id="factory-title"'))
+    const contact = builtHtml(prefix + '/contact')
+    const map = contact.indexOf('id="local-support-map"')
+    assert.ok(map >= 0 && contact.indexOf('id="factory-title"') > map)
+    for (const { href } of products) {
+      const route = prefix ? englishToSpanishRouteMap.get(href) : href
+      if (!route || !route.startsWith(prefix + '/products/')) continue
+      const html = builtHtml(route)
+      const start = html.indexOf('id="factory-title"')
+      const quote = html.indexOf('id="quote-form"')
+      assert.ok(start >= 0 && quote > start, route)
+      assert.equal(html.match(/id="factory-title"/g)?.length, 1, route)
+      const section = html.slice(start, quote)
+      assert.equal(section.match(/<figure[ >]/g)?.length, 4, route)
+      assert.equal(section.match(/<figcaption[ >]/g)?.length, 4, route)
+      assert.ok(!/nepal/i.test(section), route)
+      assert.ok(section.includes(prefix ? 'Embalaje para el envío' : 'Packing for shipment'), route)
+    }
   }
 })

@@ -225,7 +225,10 @@ function countryTooltip(country) {
   font-size: .88rem;
   font-weight: 700;
   text-decoration: none;
-  white-space: nowrap;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  text-wrap: balance;
 }
 .sc-map-cta:hover {
   background: #a64225;

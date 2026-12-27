@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import FactoryDelivery from './FactoryDelivery.vue'
 import ContactInquiryForm from './ContactInquiryForm.vue'
 import GlobalSupportMap from './GlobalSupportMap.vue'
 import PhotoPageHero from './PhotoPageHero.vue'
@@ -114,6 +115,7 @@ const copy = computed(() => isSpanish.value
       </div>
 
       <GlobalSupportMap :locale="props.locale" />
+      <FactoryDelivery :locale="props.locale" />
     </div>
   </div>
 </template>

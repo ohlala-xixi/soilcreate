@@ -1,5 +1,5 @@
 <script setup>
-import { Content, useData } from 'vitepress'
+import { Content, useData, useRoute } from 'vitepress'
 import Header from './components/Header.vue'
 import Footer from './components/Footer.vue'
 import ProductLayout from './components/ProductLayout.vue'
@@ -8,10 +8,13 @@ import SeoArticleLayout from './components/SeoArticleLayout.vue'
 import InquiryModal from './components/InquiryModal.vue'
 import FloatingInclinometerSelector from './components/FloatingInclinometerSelector.vue'
 import NewYearGreeting from './components/NewYearGreeting.vue'
-import { onMounted, onUnmounted } from 'vue'
+import { onMounted, onUnmounted, watch } from 'vue'
 import { openInquiry } from './utils/inquiry.js'
 import { initSmartInquiryTriggers } from './utils/smartInquiryTriggers.js'
 
+import { recentContent, trackProductPage, trackResourceClick } from './utils/contentAttribution.js'
+
+const route = useRoute()
 const { frontmatter } = useData()
 
 const handleGlobalEnquiryClick = (event) => {
@@ -20,14 +23,22 @@ const handleGlobalEnquiryClick = (event) => {
   openInquiry(target.dataset.product || 'General Inquiry')
 }
 
+let stopPageTracking
 let disposeSmartInquiryTriggers
 
 onMounted(() => {
+  recentContent() // prune expired touches even when the visitor never submits
+  stopPageTracking = watch(() => route.path.split(/[?#]/)[0], trackProductPage, { immediate: true })
+  document.addEventListener('click', trackResourceClick, true)
+  document.addEventListener('auxclick', trackResourceClick, true)
   document.addEventListener('click', handleGlobalEnquiryClick)
   disposeSmartInquiryTriggers = initSmartInquiryTriggers()
 })
 
 onUnmounted(() => {
+  stopPageTracking?.()
+  document.removeEventListener('click', trackResourceClick, true)
+  document.removeEventListener('auxclick', trackResourceClick, true)
   document.removeEventListener('click', handleGlobalEnquiryClick)
   disposeSmartInquiryTriggers?.()
 })

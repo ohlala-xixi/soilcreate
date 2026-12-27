@@ -214,7 +214,7 @@ const toggleCategory = (categoryId) => {
             <p class="sc-card-summary">{{ product.summary }}</p>
             <div class="sc-card-actions">
               <a :href="product.href" class="sc-card-link">{{ copy.viewDetails }}</a>
-              <button type="button" class="sc-card-quote" @click="openInquiry(product.name)">{{ copy.quote }}</button>
+              <button type="button" class="sc-card-quote" :data-product-path="product.href" @click="openInquiry(product.name)">{{ copy.quote }}</button>
             </div>
           </article>
         </div>

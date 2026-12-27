@@ -71,9 +71,16 @@ async function askEngineer() {
 }
 
 function update() {
-  const inlineActions = document.getElementById('home-product-actions')?.getBoundingClientRect()
-  const inlineActionsVisible = inlineActions && inlineActions.bottom > 0 && inlineActions.top < window.innerHeight
-  eligibleScroll.value = window.scrollY >= window.innerHeight * .75 && !inlineActionsVisible
+  if (!eligiblePage.value) return
+  const inView = (element) => {
+    const rect = element?.getBoundingClientRect()
+    return rect && rect.bottom > 0 && rect.top < window.innerHeight
+  }
+  const hasInlineHelp = inView(document.getElementById('home-product-actions')) ||
+    inView(document.querySelector('.sc-product-detail-resources')) ||
+    inView(document.querySelector('.sc-footer'))
+  eligibleScroll.value = window.scrollY >= window.innerHeight * .75 && !hasInlineHelp
+  if (hasInlineHelp && expanded.value) expanded.value = false
 
   if (!visible.value || hasOpened) {
     window.clearTimeout(autoTimer)

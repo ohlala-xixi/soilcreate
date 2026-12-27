@@ -1,4 +1,5 @@
 <script setup>
+import { recentContent, trackContentAssists } from '../utils/contentAttribution.js'
 import { computed, ref } from 'vue'
 import { useRoute } from 'vitepress'
 import { contactEmail, formspreeEndpoint } from '../data/site.js'
@@ -100,6 +101,7 @@ const submit = async () => {
   }
 
   try {
+    const touches = recentContent()
     const response = await fetch(formspreeEndpoint, {
       method: 'POST',
       headers: {
@@ -117,6 +119,7 @@ const submit = async () => {
       page_path: submission.page_path,
       form_locale: submission.form_locale
     })
+    trackContentAssists(touches)
     form.value = { name: '', company: '', email: '', phone: '', message: '' }
     urgent.value = false
     statusType.value = 'success'
