@@ -16,7 +16,32 @@ const subscribing = ref(false)
 const subscribeStatus = ref('')
 const subscribeStatusType = ref('success')
 const activeCategory = ref('all')
+const activeProduct = ref('all')
+const viewMode = ref('list') // list (default clean editorial list) | grid
 const searchQuery = ref('')
+
+const productFilters = computed(() => isSpanish.value
+  ? [
+      { id: 'all', label: 'Todos los productos' },
+      { id: 'fi', label: 'Inclinómetro Flexible (FI)' },
+      { id: 'ipi', label: 'Inclinómetro Fijo (IPI)' },
+      { id: 'si', label: 'Portátil Deslizante (SI)' },
+      { id: 'modbus', label: 'RS-485 / Código Abierto' },
+    ]
+  : [
+      { id: 'all', label: 'All Topics' },
+      { id: 'fi', label: 'Flexible (FI / SAA)' },
+      { id: 'ipi', label: 'In-Place (IPI)' },
+      { id: 'si', label: 'Sliding (SI)' },
+      { id: 'modbus', label: 'RS-485 & Open Source' },
+    ])
+
+const productRegex = {
+  fi: /flexible|shape\s*array|scis-fi|\bsaa\b|geohazard|deslizamiento|presa|dam-settlement/i,
+  ipi: /in-place|\bipi\b|scis-ipi|fijo|huajiachi|fat-sat/i,
+  si: /sliding|portable|a0-a180|portatil|deslizante|error-control/i,
+  modbus: /modbus|rs485|esp32|open-source|codigo-abierto|cloud-alarms/i,
+}
 
 const copy = computed(() => isSpanish.value
   ? {
@@ -488,9 +513,14 @@ const searchText = (value) => value.toLowerCase().normalize('NFD').replace(/\p{M
 
 const filteredArticles = computed(() => {
   const query = searchText(searchQuery.value)
-  const scopedArticles = activeCategory.value === 'all'
+  let scopedArticles = activeCategory.value === 'all'
     ? displayedArticles.value
     : displayedArticles.value.filter((article) => article.categoryId === activeCategory.value)
+
+  if (activeProduct.value !== 'all' && productRegex[activeProduct.value]) {
+    const rx = productRegex[activeProduct.value]
+    scopedArticles = scopedArticles.filter((article) => rx.test(`${article.title} ${article.summary} ${article.href}`))
+  }
 
   if (!query) return scopedArticles
 
@@ -499,6 +529,30 @@ const filteredArticles = computed(() => {
     const text = searchText([article.title, article.summary, article.category, article.href, article.imageAlt].join(' '))
     return terms.every(term => text.includes(term))
   })
+})
+
+const featuredHrefs = computed(() => isSpanish.value
+  ? [
+      '/es/solutions/caso-monitoreo-asentamiento-desplazamiento-presa-inclinometro-flexible',
+      '/es/solutions/controlador-inclinometro-flexible-codigo-abierto-esp32-modbus',
+    ]
+  : [
+      '/solutions/dam-settlement-deep-displacement-flexible-inclinometer-case',
+      '/solutions/open-source-flexible-inclinometer-controller-esp32-modbus',
+    ])
+
+const showFeatured = computed(() => viewMode.value === 'list' && activeCategory.value === 'all' && activeProduct.value === 'all' && !searchQuery.value.trim() && filteredArticles.value.length > 4)
+const featuredArticles = computed(() => {
+  if (!showFeatured.value) return []
+  const picked = featuredHrefs.value
+    .map(href => filteredArticles.value.find(a => a.href === href))
+    .filter(Boolean)
+  return picked.length === 2 ? picked : filteredArticles.value.slice(0, 2)
+})
+const listArticles = computed(() => {
+  if (!showFeatured.value) return filteredArticles.value
+  const featSet = new Set(featuredArticles.value.map(a => a.href))
+  return filteredArticles.value.filter(a => !featSet.has(a.href))
 })
 
 const setCategory = (categoryId) => {
@@ -618,26 +672,89 @@ const submitSubscribe = async () => {
       </aside>
 
       <section class="sc-product-grid-area sc-news-grid-area">
-        <div v-if="filteredArticles.length" class="sc-cs-grid sc-cs-grid--sidebar">
-          <a v-for="article in filteredArticles" :key="article.href" :href="article.href" class="sc-cs-card">
-            <div class="sc-cs-img">
-              <img
-                :src="article.image"
-                :alt="article.imageAlt"
-                width="480"
-                height="300"
-                loading="lazy"
-                decoding="async"
-              >
-              <span class="sc-cs-tag">{{ article.category }}</span>
-            </div>
-            <div class="sc-cs-content">
-              <h3>{{ article.title }}</h3>
-              <p>{{ article.summary }}</p>
-              <span class="sc-cs-readmore">{{ copy.readArticle }}</span>
-            </div>
-          </a>
+        <!-- 顶部筛选与视图切换栏 -->
+        <div class="sc-sol-toolbar">
+          <div class="sc-sol-pills" role="group" :aria-label="isSpanish ? 'Filtrar por producto' : 'Filter by product'">
+            <button
+              v-for="pf in productFilters"
+              :key="pf.id"
+              type="button"
+              class="sc-sol-pill"
+              :class="{ active: activeProduct === pf.id }"
+              @click="activeProduct = pf.id"
+            >
+              {{ pf.label }}
+            </button>
+          </div>
+          <div class="sc-sol-view-switch" role="group" :aria-label="isSpanish ? 'Vista' : 'View mode'">
+            <span class="sc-sol-count">{{ filteredArticles.length }} {{ isSpanish ? 'artículos' : 'articles' }}</span>
+            <button type="button" :class="{ active: viewMode === 'list' }" @click="viewMode = 'list'">
+              {{ isSpanish ? 'Lista' : 'List' }}
+            </button>
+            <button type="button" :class="{ active: viewMode === 'grid' }" @click="viewMode = 'grid'">
+              {{ isSpanish ? 'Tarjetas' : 'Cards' }}
+            </button>
+          </div>
         </div>
+
+        <template v-if="filteredArticles.length">
+          <!-- 精选区：仅展示最新 2 篇带独家实拍/架构图的重磅文章 -->
+          <div v-if="featuredArticles.length" class="sc-sol-featured">
+            <div class="sc-sol-section-label">{{ isSpanish ? 'Destacados recientes' : 'Featured Technical Notes' }}</div>
+            <div class="sc-sol-featured-grid">
+              <a v-for="article in featuredArticles" :key="article.href" :href="article.href" class="sc-sol-feat-card">
+                <div class="sc-sol-feat-img">
+                  <img :src="article.image" :alt="article.imageAlt" width="480" height="270" loading="eager" decoding="async">
+                  <span class="sc-cs-tag">{{ article.category }}</span>
+                </div>
+                <div class="sc-sol-feat-body">
+                  <h3>{{ article.title }}</h3>
+                  <p>{{ article.summary }}</p>
+                  <span class="sc-cs-readmore">{{ copy.readArticle }}</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- 默认清爽工程列表模式（消除重复配图，一屏可扫 7–8 篇） -->
+          <div v-if="viewMode === 'list'" class="sc-sol-list-wrap">
+            <div v-if="featuredArticles.length" class="sc-sol-section-label">
+              {{ isSpanish ? 'Biblioteca técnica completa' : 'All Technical Guides & Field Notes' }}
+            </div>
+            <div class="sc-sol-list">
+              <a v-for="article in listArticles" :key="article.href" :href="article.href" class="sc-sol-row">
+                <div class="sc-sol-row-main">
+                  <span class="sc-sol-cat">{{ article.category }}</span>
+                  <h3>{{ article.title }}</h3>
+                  <p>{{ article.summary }}</p>
+                </div>
+                <span class="sc-sol-row-cta">{{ copy.readArticle }}</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 备选卡片模式 -->
+          <div v-else class="sc-cs-grid sc-cs-grid--sidebar">
+            <a v-for="article in filteredArticles" :key="article.href" :href="article.href" class="sc-cs-card">
+              <div class="sc-cs-img">
+                <img
+                  :src="article.image"
+                  :alt="article.imageAlt"
+                  width="480"
+                  height="300"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <span class="sc-cs-tag">{{ article.category }}</span>
+              </div>
+              <div class="sc-cs-content">
+                <h3>{{ article.title }}</h3>
+                <p>{{ article.summary }}</p>
+                <span class="sc-cs-readmore">{{ copy.readArticle }}</span>
+              </div>
+            </a>
+          </div>
+        </template>
         <div v-else class="sc-news-empty">
           <h2>{{ copy.emptyTitle }}</h2>
           <p>{{ copy.emptyCopy }}</p>
@@ -646,3 +763,220 @@ const submitSubscribe = async () => {
     </div>
   </div>
 </template>
+
+<style scoped>
+.sc-sol-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.sc-sol-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sc-sol-pill {
+  border: 1px solid #d5dfe3;
+  background: #fff;
+  color: #334155;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.sc-sol-pill:hover {
+  border-color: #d96b27;
+  color: #d96b27;
+}
+.sc-sol-pill.active {
+  background: #1e2d35;
+  border-color: #1e2d35;
+  color: #fff;
+}
+.sc-sol-view-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sc-sol-count {
+  font-size: 12.5px;
+  color: #64748b;
+  margin-right: 6px;
+}
+.sc-sol-view-switch button {
+  border: 1px solid #d5dfe3;
+  background: #fff;
+  color: #475569;
+  border-radius: 6px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sc-sol-view-switch button.active {
+  background: #d96b27;
+  border-color: #d96b27;
+  color: #fff;
+}
+.sc-sol-section-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+.sc-sol-featured {
+  margin-bottom: 26px;
+}
+.sc-sol-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.sc-sol-feat-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.sc-sol-feat-card:hover {
+  transform: translateY(-2px);
+  border-color: #d96b27;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+.sc-sol-feat-img {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+.sc-sol-feat-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.sc-sol-feat-img .sc-cs-tag {
+  font-size: 11px;
+  padding: 4px 10px;
+  max-width: calc(100% - 24px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sc-sol-feat-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.sc-sol-feat-body h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.38;
+  color: #1e293b;
+}
+.sc-sol-feat-body p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #475569;
+  flex: 1;
+}
+.sc-sol-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+.sc-sol-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #edf2f7;
+  text-decoration: none;
+  color: inherit;
+  transition: background .15s ease;
+}
+.sc-sol-row:last-child {
+  border-bottom: none;
+}
+.sc-sol-row:hover {
+  background: #f8fafc;
+}
+.sc-sol-row:hover h3 {
+  color: #d96b27;
+}
+.sc-sol-row-main {
+  min-width: 0;
+  flex: 1;
+}
+.sc-sol-cat {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #c2571a;
+  background: #fff3eb;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+.sc-sol-row-main h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+  line-height: 1.38;
+  color: #0f172a;
+  font-weight: 700;
+  transition: color .15s ease;
+}
+.sc-sol-row-main p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #475569;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sc-sol-row-cta {
+  flex-shrink: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1e2d35;
+  white-space: nowrap;
+}
+.sc-sol-row:hover .sc-sol-row-cta {
+  color: #d96b27;
+}
+@media (max-width: 820px) {
+  .sc-sol-featured-grid {
+    grid-template-columns: 1fr;
+  }
+  .sc-sol-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+</style>
