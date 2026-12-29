@@ -164,6 +164,15 @@ const articles = [
     summary: 'A buyer-friendly checklist for accuracy, range, temperature stability, communication, installation, and long-term service.'
   },
   {
+    title: 'Automated Dam Settlement & Deep Horizontal Displacement Monitoring: Phase II Hydropower Hub Case Study',
+    href: '/solutions/dam-settlement-deep-displacement-flexible-inclinometer-case',
+    categoryId: 'solutions-field-notes',
+    category: 'Solutions & Field Notes',
+    image: '/images/solutions/dam-flexible-inclinometer-case/dam-project-valley-overview.jpg',
+    imageAlt: 'Phase II water conservancy dam valley and automated monitoring site overview',
+    summary: 'Field case study showing horizontal crest settlement trenches, deep vertical boreholes, and 4G RS-485 commissioning with SCIS-FI-02-H flexible inclinometers.'
+  },
+  {
     title: 'Flexible Inclinometer Applications in Geohazard Monitoring: Landslides, Rockfalls & Debris Flows',
     href: '/solutions/flexible-inclinometer-geohazard-monitoring-landslide-rockfall-debris-flow',
     categoryId: 'monitoring-applications',
