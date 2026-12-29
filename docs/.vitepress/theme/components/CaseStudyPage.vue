@@ -356,6 +356,33 @@ const spanishSolutionArticles = [
     summary: 'Compare matrices de inclinómetros flexibles, cadenas IPI y sondas deslizantes manuales por geometría, tubería, frecuencia de lectura y costo de ciclo de vida.'
   },
   {
+    title: 'Caso de Campo: Monitoreo Automatizado de Asentamiento y Desplazamiento Profundo en Presa (Fase II)',
+    href: '/es/solutions/caso-monitoreo-asentamiento-desplazamiento-presa-inclinometro-flexible',
+    categoryId: 'solutions-field-notes',
+    category: 'Notas de campo',
+    image: '/images/solutions/dam-flexible-inclinometer-case/dam-project-valley-overview.jpg',
+    imageAlt: 'Vista general del complejo hidráulico Fase II y zona de monitoreo automatizado de presa',
+    summary: 'Asentamiento horizontal en coronación, sondeos profundos y comisionado 4G RS-485 con inclinómetros flexibles SCIS-FI-02-H.'
+  },
+  {
+    title: 'Aplicaciones del Inclinómetro Flexible en Monitoreo de Riesgos Geológicos: Deslizamientos, Desprendimientos y Flujos de Detritos',
+    href: '/es/solutions/aplicaciones-inclinometro-flexible-monitoreo-deslizamientos-geotecnicos',
+    categoryId: 'monitoring-applications',
+    category: 'Aplicaciones de monitoreo',
+    image: '/images/solutions/geohazard-monitoring/landslide-slip-surface-monitoring.jpg',
+    imageAlt: 'Deslizamiento de ladera de gran escala donde los inclinómetros flexibles detectan superficies de corte profundas',
+    summary: 'Cómo SCIS-FI-02 ubica planos de falla de 8–15 m, corrige torsión de tubería y reduce hasta un 40 % los costos de remediación.'
+  },
+  {
+    title: 'Controlador de Inclinómetro Flexible de Código Abierto: Firmware ESP32-S3, Modbus RTU y App Android',
+    href: '/es/solutions/controlador-inclinometro-flexible-codigo-abierto-esp32-modbus',
+    categoryId: 'system-integration',
+    category: 'Automatización',
+    image: '/images/solutions/open-source-inclinometer-controller/open-source-controller-stack.png',
+    imageAlt: 'Arquitectura de código abierto del controlador de inclinómetro flexible SoilCreate: firmware ESP32-S3 y App Android Kotlin',
+    summary: 'Firmware CircuitPython en ESP32-S3 (~10 μA en reposo, 2–4 canales RS-485, MQTT) y App Android Kotlin con protocolos PDF descargables.'
+  },
+  {
     title: 'Guía Práctica de Inclinómetro Portátil Deslizante: Lecturas A0/A180, Checksum y Control de Errores',
     href: '/es/solutions/guia-practica-inclinometro-portatil-deslizante-a0-a180',
     categoryId: 'product-guides',
