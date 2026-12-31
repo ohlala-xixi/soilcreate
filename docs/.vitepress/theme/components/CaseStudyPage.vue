@@ -99,6 +99,15 @@ const localizedCategories = computed(() => categories.map((category) => ({
 
 const articles = [
   {
+    title: 'Sliding Inclinometer Raw CSV Data Guide: Decoding A0/A180, Checksum, Profile, ProfileK & N_Profile',
+    href: '/solutions/sliding-inclinometer-raw-csv-data-guide',
+    categoryId: 'product-guides',
+    category: 'Product Guides',
+    image: '/images/products/sliding-inclinometer/sliding-inclinometer-blue-reel.jpg',
+    imageAlt: 'SoilCreate SCIS-SI-01 Bluetooth sliding inclinometer probe and cable reel for raw CSV borehole data export',
+    summary: 'Column-by-column specification for SCIS-SI-01-A / SCIS-SI-01-B raw CSV exports—covering A0+A180 checksum QC, Profile vs ProfileK, and 2× N_Profile scaling, with a free 1-page PDF.'
+  },
+  {
     title: 'Automated Inclinometer Installation Troubleshooting: Common Field Errors and Fixes',
     href: '/solutions/automated-inclinometer-installation-troubleshooting-common-field-errors-and-fixes',
     categoryId: 'installation-troubleshooting',
@@ -371,6 +380,15 @@ const articles = [
 ]
 
 const spanishSolutionArticles = [
+  {
+    title: 'Guía de Datos CSV del Inclinómetro Deslizante: A0/A180, Checksum, Profile, ProfileK y N_Profile',
+    href: '/es/solutions/guia-datos-csv-inclinometro-deslizante',
+    categoryId: 'product-guides',
+    category: 'Guías de productos',
+    image: '/images/products/sliding-inclinometer/sliding-inclinometer-blue-reel.jpg',
+    imageAlt: 'Inclinómetro deslizante Bluetooth SoilCreate SCIS-SI-01 con carrete para exportación de datos CSV en sondeos',
+    summary: 'Referencia columna por columna del CSV bruto de SCIS-SI-01-A / SCIS-SI-01-B: checksum A0+A180, Profile vs ProfileK y escala 2× N_Profile, con PDF gratuito de 1 página.'
+  },
   {
     title: 'Inclinómetro Flexible vs Inclinómetro Tradicional: Comparativa Técnica y de Costos',
     href: '/es/solutions/inclinometro-flexible-vs-inclinometro-tradicional',

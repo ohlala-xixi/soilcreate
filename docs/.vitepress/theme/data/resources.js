@@ -11,7 +11,8 @@ function pdfDetails(locale, pages, bytes) {
     maximumFractionDigits: megabytes ? 1 : 0,
     minimumFractionDigits: megabytes ? 1 : 0
   }).format(bytes / (megabytes ? 1_000_000 : 1_000))
-  return `PDF · ${isSpanish ? 'En inglés' : 'English'} · ${pages} ${isSpanish ? 'páginas' : 'pages'} · ${amount} ${megabytes ? 'MB' : 'KB'}`
+  const pageWord = pages === 1 ? (isSpanish ? 'página' : 'page') : (isSpanish ? 'páginas' : 'pages')
+  return `PDF · ${isSpanish ? 'En inglés' : 'English'} · ${pages} ${pageWord} · ${amount} ${megabytes ? 'MB' : 'KB'}`
 }
 
 function pdfResource({ href, name, spanishName = name, pages, bytes, download, description }) {
@@ -103,6 +104,17 @@ export const userManuals = {
       es: 'Configure la aplicación Android, conecte el instrumento y registre una medición.'
     }
   }),
+  'sliding-inclinometer-csv-guide': pdfResource({
+    href: '/specs/soilcreate-sliding-inclinometer-raw-csv-data-guide.pdf',
+    name: `Sliding Inclinometer - ${slidingA} & ${slidingB} - Raw CSV Data Guide`,
+    spanishName: `Inclinómetro deslizante - ${slidingA} y ${slidingB} - Guía de datos CSV`,
+    pages: 1,
+    bytes: 272_193,
+    description: {
+      en: 'Column-by-column reference for A0/A180, B0/B180, checksum (A0+A180), Profile, ProfileK, and 2× N_Profile.',
+      es: 'Referencia columna por columna para A0/A180, B0/B180, checksum (A0+A180), Profile, ProfileK y N_Profile.'
+    }
+  }),
   'flexible-inclinometer': pdfResource({
     href: '/specs/soilcreate-flexible-inclinometer-scis-fi-02-user-manual.pdf',
     name: `Flexible Inclinometer - ${flexibleStandard} - User Manual`,
@@ -125,6 +137,7 @@ export const youtubeVideos = {
   'how-to-videos': [
     {
       id: 'rdYCyIqKbcc',
+      enquiry: true,
       image: '/images/products/smartwinch-inclinometer/smartwinch-inclinometer.webp?v=20261203',
       title: {
         en: 'SmartWinch Inclinometer',
@@ -133,6 +146,7 @@ export const youtubeVideos = {
     },
     {
       id: '-ypcJ9JsWag',
+      product: 'in-place-inclinometer',
       image: '/images/products/in-place-inclinometer/in-place-inclinometer-sensor-chain.jpg',
       title: {
         en: 'In-Place Inclinometer (IPI)',
@@ -141,6 +155,7 @@ export const youtubeVideos = {
     },
     {
       id: 'Sx-G2AxnhAs',
+      product: 'sliding-inclinometer',
       image: '/images/products/sliding-inclinometer/sliding-inclinometer-blue-reel.jpg',
       title: {
         en: 'Sliding Inclinometer',
@@ -150,6 +165,7 @@ export const youtubeVideos = {
     },
     {
       id: 'ivXj3ZMVCQA',
+      product: 'flexible-inclinometer',
       image: '/images/products/flexible-inclinometer/flexible-inclinometer.jpg',
       title: {
         en: 'Flexible Inclinometer',
