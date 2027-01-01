@@ -35,6 +35,8 @@ relatedProducts:
     image: "/images/products/in-place-inclinometer/in-place-inclinometer-ipi-product.jpg"
     imageAlt: "Inclinómetro fijo SCIS-IPI-03"
 relatedArticles:
+  - title: "Analizador Gratuito de Datos de Inclinómetro Deslizante (CSV y XLSX): Checksum, Sesgo R² y Multicampaña"
+    href: "/es/solutions/analizador-gratuito-datos-inclinometro-deslizante-csv-xlsx"
   - title: "Guía Práctica de Inclinómetro Portátil Deslizante: Lecturas A0/A180, Checksum y Control de Errores"
     href: "/es/solutions/guia-practica-inclinometro-portatil-deslizante-a0-a180"
   - title: "Integración de Inclinómetros RS485: Decodifique Una Respuesta Antes de Conectar el Sistema"

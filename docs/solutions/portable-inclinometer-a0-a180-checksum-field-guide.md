@@ -39,6 +39,10 @@ relatedProducts:
     image: "/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg"
     imageAlt: "SoilCreate SCIS-FI-02 flexible inclinometer"
 relatedArticles:
+  - title: "Free Sliding Inclinometer Data Analyzer (CSV & XLSX): Checksum QC & Bias-Shift Fix"
+    href: "/solutions/free-sliding-inclinometer-data-analyzer-csv-xlsx"
+    category: "Product Guides"
+    summary: "Run 100% local A0+A180 checksum QC, R² linear bias-shift diagnostics, and multi-survey plots in your browser."
   - title: "Inclinometer Operation and Error Control: A Field Guide for Reliable Readings"
     href: "/solutions/inclinometer-operation-and-error-control-a-field-guide-for-reliable-readings"
     category: "Installation & Troubleshooting"
@@ -86,7 +90,7 @@ Modern Bluetooth systems like the [SCIS-SI-01-A / SCIS-SI-01-B digital inclinome
 2. **Execute the A0 Pass (Bottom-Up):** Align the upper guide wheel with the **A0 groove** (marked at the casing collar toward the excavation or downslope direction). Pull upward in **0.5 m** cable-mark increments, pausing 2–3 seconds at each stop until the Bluetooth app confirms a stable reading.
 3. **Rotate 180° and Execute the A180 Pass:** Extract the probe, rotate it exactly **180°**, re-insert the upper wheel into the opposite **A180 groove**, lower to the exact same bottom depth, and repeat the bottom-up stops at identical 0.5 m marks.
 4. **Inspect Checksums Before Leaving the Borehole:** Review the A-axis and B-axis checksum curves immediately on the mobile app. Never pack up the reel until checksum stability is verified.
-5. **Plot & Export Immediately:** Export the CSV and verify cumulative displacement and incremental shear profiles using the free browser-based [SoilCreate Inclinometer CSV Plotter](/tools/inclinometer-csv-plotter/) (100% client-side, no software license required).
+5. **Plot & Export Immediately:** Export the `.csv` or `.xlsx` file and verify cumulative displacement, checksum outliers, and `R²` bias-shift diagnostics using our free browser-based [SoilCreate Sliding Inclinometer Data Analyzer V2.0](/tools/sliding-inclinometer-analyzer/) (100% local, zero server upload).
 
 ## Checksum Diagnostic Matrix: Field Errors vs. Real Ground Movement
 
@@ -114,4 +118,4 @@ Modern Bluetooth systems like the [SCIS-SI-01-A / SCIS-SI-01-B digital inclinome
 
 ## Validate Your Own CSV Data Free Online
 
-If you already have raw `A0 / A180` or depth-vs-displacement CSV files from any manual borehole survey, inspect cumulative movement, incremental shear zones, and export PNG charts right now with our open-source [Inclinometer CSV Plotter](/tools/inclinometer-csv-plotter/). For deeper field troubleshooting, also read our [Inclinometer Operation & Error Control Guide](/solutions/inclinometer-operation-and-error-control-a-field-guide-for-reliable-readings), or [compare SCIS-SI-01-A and SCIS-SI-01-B packages](/products/deformation-monitoring/sliding-inclinometer).
+If you already have raw `A0 / A180` `.csv` or `.xlsx` files from any manual borehole survey, run automatic checksum QC, linear bias-shift correction, and multi-survey shear-zone plots right now with our free [SoilCreate Sliding Inclinometer Data Analyzer V2.0](/tools/sliding-inclinometer-analyzer/) (or our lightweight [Inclinometer CSV Plotter](/tools/inclinometer-csv-plotter/)). For deeper field troubleshooting, also read our [Inclinometer Operation & Error Control Guide](/solutions/inclinometer-operation-and-error-control-a-field-guide-for-reliable-readings), or [compare SCIS-SI-01-A and SCIS-SI-01-B packages](/products/deformation-monitoring/sliding-inclinometer).

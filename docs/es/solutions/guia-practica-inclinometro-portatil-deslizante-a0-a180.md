@@ -40,6 +40,10 @@ relatedProducts:
     image: "/images/products/flexible-inclinometer/flexible-inclinometer-product.jpg"
     imageAlt: "Inclinómetro flexible SCIS-FI-02"
 relatedArticles:
+  - title: "Analizador Gratuito de Datos de Inclinómetro Deslizante (CSV y XLSX): Checksum y Sesgo R²"
+    href: "/es/solutions/analizador-gratuito-datos-inclinometro-deslizante-csv-xlsx"
+    category: "Guías de productos"
+    summary: "Ejecute control de calidad A0+A180, corrección lineal R² y gráficos multicampaña 100 % en el navegador."
   - title: "¿Qué es un Inclinómetro Fijo (IPI)? Principio, Espaciamiento y Guía de Campo"
     href: "/es/solutions/que-es-un-inclinometro-fijo-ipi-guia-practica"
     category: "Guías de productos"
@@ -89,7 +93,7 @@ Con un [inclinómetro portátil Bluetooth SCIS-SI-01](/es/products/deformation-m
 2. **Pasada ascendente A0:** Alinee la rueda superior con la ranura marcada **A0** en la boca del tubo. Suba el cable graduado en intervalos exactos de **0.5 m**, deteniéndose 2–3 segundos en cada cota hasta confirmar la lectura estable en la app Bluetooth.
 3. **Giro de 180° y pasada A180:** Extraiga la sonda, gírela exactamente **180°**, vuelva a bajarla por la ranura opuesta (**A180**) hasta la misma profundidad inicial y repita las paradas ascendentes en las mismas marcas de 0.5 m.
 4. **Auditoría inmediata del Checksum:** Revise las gráficas de checksum A y B en la pantalla del teléfono antes de recoger el carrete.
-5. **Validación y gráficas CSV gratis:** Exporte el archivo CSV y verifique al instante el desplazamiento acumulado y las zonas de corte en nuestra herramienta gratuita en navegador [SoilCreate Inclinometer CSV Plotter](/tools/inclinometer-csv-plotter/) (100 % local en su navegador, sin instalación).
+5. **Validación y gráficas CSV/XLSX gratis:** Exporte el archivo `.csv` o `.xlsx` y verifique al instante el checksum `A0+A180`, el diagnóstico lineal `R²` y las zonas de corte en nuestro [Analizador de Datos de Inclinómetro Deslizante SoilCreate V2.0](/tools/sliding-inclinometer-analyzer/) (100 % local en su navegador, sin instalación; también disponible nuestro [Inclinometer CSV Plotter](/tools/inclinometer-csv-plotter/)).
 
 ## Matriz de diagnóstico del Checksum: errores de campo vs. movimiento real
 

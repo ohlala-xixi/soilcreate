@@ -34,6 +34,8 @@ relatedProducts:
     image: "/images/products/in-place-inclinometer/in-place-inclinometer-ipi-product.jpg"
     imageAlt: "SoilCreate SCIS-IPI-03 in-place inclinometer"
 relatedArticles:
+  - title: "Free Sliding Inclinometer Data Analyzer (CSV & XLSX): Checksum QC, Bias-Shift Correction & Multi-Survey Tracking"
+    href: "/solutions/free-sliding-inclinometer-data-analyzer-csv-xlsx"
   - title: "A0 / A180 Checksum & Bias Shift: Step-by-Step Portable Inclinometer Survey Guide"
     href: "/solutions/portable-inclinometer-a0-a180-checksum-field-guide"
   - title: "Inclinometer Error Control: Checksum, Spiral, and Depth Discipline"

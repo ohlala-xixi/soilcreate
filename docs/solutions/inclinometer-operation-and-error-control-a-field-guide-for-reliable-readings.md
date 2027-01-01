@@ -38,6 +38,10 @@ relatedProducts:
     image: "/images/products/sliding-inclinometer/high-precision-sliding-inclinometer-product.jpg"
     imageAlt: "SoilCreate portable Bluetooth sliding inclinometer system"
 relatedArticles:
+  - title: "Free Sliding Inclinometer Data Analyzer (CSV & XLSX): Checksum QC & Bias-Shift Fix"
+    href: "/solutions/free-sliding-inclinometer-data-analyzer-csv-xlsx"
+    category: "Product Guides"
+    summary: "Inspect raw A0+A180 checksum spikes, R² linear bias-shift ramps, and multi-survey plots 100% locally in your browser."
   - title: "A0 and A180 Checks for a Portable Inclinometer"
     href: "/solutions/portable-inclinometer-a0-a180-checksum-field-guide"
     category: "Field Guide"
@@ -76,4 +80,4 @@ A manual reading made during a site visit and an hourly logger export may cover 
 - Original reading files, a separate repeat record and the processing settings.
 - An annotated plot showing the disputed interval, reviewer decision and reason for any correction.
 
-For the BH-04 example, the handover should say whether the crew confirmed the original depth reference and who reviewed the new plot. Leave the observation open if that evidence is missing.
+For the BH-04 example, the handover should say whether the crew confirmed the original depth reference and who reviewed the new plot. Leave the observation open if that evidence is missing. To audit raw `.csv` or `.xlsx` passes side by side—flagging checksum outliers and checking linear `R²` bias-shift vs. genuine non-linear shear without altering your source files—open the free [SoilCreate Sliding Inclinometer Data Analyzer V2.0](/tools/sliding-inclinometer-analyzer/).
