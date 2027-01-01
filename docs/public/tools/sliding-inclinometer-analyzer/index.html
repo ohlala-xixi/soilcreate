@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoilCreate · Sliding Inclinometer Data Analyzer V2.0 | Free Browser Tool</title>
+<meta name="description" content="Free 100% browser-based sliding inclinometer analyzer for SCIS-SI-01 raw .csv and .xlsx files. Single-pass A0+A180 checksum QC, dual-pass linear bias-shift correction, and multi-survey displacement tracking.">
+<link rel="canonical" href="https://soilcreate.com/tools/sliding-inclinometer-analyzer/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://soilcreate.com/tools/sliding-inclinometer-analyzer/">
+<meta property="og:site_name" content="SoilCreate">
+<meta property="og:title" content="SoilCreate · Sliding Inclinometer Data Analyzer V2.0">
+<meta property="og:description" content="100% local in-browser sliding inclinometer analyzer (.csv & .xlsx): single-pass checksum QC, dual-pass linear rotation correction, and multi-survey monitoring.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SoilCreate Sliding Inclinometer Data Analyzer V2.0","url":"https://soilcreate.com/tools/sliding-inclinometer-analyzer/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (Web Browser)","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"SoilCreate","url":"https://soilcreate.com/"}}</script>
+<style>
+  :root {
+    --slate: #2C3A42;
+    --slate-dark: #1E2A32;
+    --orange: #F15A24;
+    --orange-soft: #FFF4EE;
+    --teal: #138A72;
+    --teal-soft: #EEF9F6;
+    --blue: #2B5C8F;
+    --blue-soft: #F0F6FC;
+    --red: #C92A2A;
+    --red-soft: #FFF0F0;
+    --amber: #B45309;
+    --amber-soft: #FFF8EB;
+    --bg: #F4F6F8;
+    --card: #FFFFFF;
+    --border: #DCE3E8;
+    --text: #1F2933;
+    --muted: #5C6B73;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  .navbar {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 1px 4px rgba(30,42,50,0.05);
+  }
+  .navbar::after {
+    content: "";
+    display: block;
+    height: 3px;
+    background: linear-gradient(90deg, var(--orange) 0%, var(--orange) 22%, var(--slate) 22%, var(--slate) 100%);
+  }
+  .nav-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 11px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 14px; }
+  .brand-wrap img { height: 32px; width: auto; }
+  .brand-sep { width: 1px; height: 22px; background: #CBD4DB; }
+  .app-title { font-size: 16px; font-weight: 700; color: var(--slate-dark); display: flex; align-items: center; gap: 8px; }
+  .v-badge { font-size: 10px; font-weight: 800; background: var(--orange-soft); color: var(--orange); padding: 2px 6px; border-radius: 4px; border: 1px solid #FAD3C0; }
+  .app-sub { font-size: 11.5px; color: var(--muted); }
+  .nav-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6.5px 12px; border-radius: 6px; font-size: 12.2px; font-weight: 600;
+    cursor: pointer; border: 1px solid var(--border); background: #FFFFFF; color: var(--slate-dark);
+    transition: all 0.15s ease;
+  }
+  .btn:hover { background: #F1F5F8; border-color: #B8C4CC; }
+  .btn-primary { background: var(--orange); color: #FFFFFF; border-color: var(--orange); }
+  .btn-primary:hover { background: #D94A17; border-color: #D94A17; }
+  .btn-slate { background: var(--slate); color: #FFFFFF; border-color: var(--slate); }
+  .btn-slate:hover { background: var(--slate-dark); }
+  .btn-soft { background: var(--orange-soft); color: #B84214; border-color: #FAD3C0; }
+  .btn-soft:hover { background: #FFE8DB; }
+  .btn-teal { background: var(--teal-soft); color: var(--teal); border-color: #B6E4D9; }
+  .btn-teal:hover { background: #DFF5EF; }
+
+  .lang-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .lang-toggle button { border: none; background: #FFFFFF; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer; color: var(--muted); }
+  .lang-toggle button.active { background: var(--slate); color: #FFFFFF; }
+
+  .container { max-width: 1440px; margin: 0 auto; padding: 18px 24px 48px; }
+
+  .upload-card {
+    background: var(--card);
+    border: 2px dashed #B8C7D2;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    transition: all 0.15s ease;
+  }
+  .upload-card.dragover { border-color: var(--orange); background: #FFFBF8; }
+  .upload-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    cursor: pointer;
+  }
+  .up-left { display: flex; flex-direction: column; gap: 3px; }
+  .up-title { font-size: 14.5px; font-weight: 700; color: var(--slate-dark); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .fmt-pill { font-size: 10.5px; font-weight: 700; background: var(--blue-soft); color: var(--blue); padding: 2px 7px; border-radius: 4px; }
+  .mode-pill { font-size: 10.5px; font-weight: 700; background: var(--teal-soft); color: var(--teal); padding: 2px 8px; border-radius: 4px; }
+  .up-sub { font-size: 12px; color: var(--muted); }
+  .up-btns { display: flex; gap: 8px; align-items: center; }
+  input[type="file"] { display: none; }
+
+  .file-chips {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid #EAEFF2;
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: #F4F7F9; border: 1px solid var(--border); border-radius: 6px;
+    padding: 5px 10px; font-size: 12px; color: var(--slate-dark);
+  }
+  .chip.active-base { background: var(--blue-soft); border-color: #A8CBE8; }
+  .chip.selected-single { background: var(--orange-soft); border-color: #F5B89A; }
+  .chip-idx { font-size: 10.5px; font-weight: 800; background: var(--slate); color: #FFF; padding: 1px 6px; border-radius: 4px; }
+  .chip.active-base .chip-idx { background: var(--blue); }
+  .chip-meta { font-size: 11px; color: var(--muted); }
+  .chip-x { cursor: pointer; color: #8A98A3; font-weight: 800; padding: 0 3px; border: none; background: none; font-size: 14px; line-height: 1; }
+  .chip-x:hover { color: var(--red); }
+
+  .alert-banner {
+    background: var(--amber-soft);
+    border: 1px solid #F6C987;
+    border-left: 5px solid var(--orange);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 12.8px;
+    color: #7C3D0C;
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .control-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 16px; background: var(--card); padding: 11px 16px;
+    border-radius: 10px; border: 1px solid var(--border);
+  }
+  .axis-tabs { display: inline-flex; background: #EEF2F5; padding: 3px; border-radius: 8px; gap: 3px; }
+  .axis-tabs button {
+    border: none; background: transparent; padding: 6.5px 16px; border-radius: 6px;
+    font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer;
+  }
+  .axis-tabs button.active { background: var(--slate); color: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+  .ctrl-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.2px; color: var(--muted); }
+  
+  .control-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .ctrl-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .thresh-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding-top: 9px; border-top: 1px dashed #E2E8ED; font-size: 12px; color: var(--muted);
+  }
+  .thresh-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .num-field {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #F6F9FB; border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px;
+  }
+  .num-field label { font-size: 11.8px; font-weight: 600; color: var(--slate-dark); white-space: nowrap; }
+  .num-field input[type="number"] {
+    width: 58px; padding: 3px 5px; border: 1px solid #C6D1DA; border-radius: 4px;
+    font-size: 12px; font-weight: 700; color: var(--slate-dark); text-align: center; background: #FFFFFF;
+  }
+  .num-field input[type="number"]:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 2px rgba(241,90,36,0.14); }
+  .num-field span.unit { font-size: 11px; color: var(--muted); }
+  .thresh-tip { font-size: 11.5px; color: #7C3D0C; background: var(--amber-soft); padding: 3px 9px; border-radius: 5px; border: 1px solid #F6D8A8; }
+
+  .ctrl-right select {
+    padding: 5px 9px; border-radius: 6px; border: 1px solid var(--border);
+    font-size: 12.2px; color: var(--slate-dark); font-weight: 600; background: #FFFFFF;
+  }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; border-top: 3px solid var(--slate); }
+  .kpi-card.ok { border-top-color: var(--teal); }
+  .kpi-card.warn { border-top-color: var(--orange); }
+  .kpi-card.bad { border-top-color: var(--red); }
+  .kpi-label { font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  .kpi-val { font-size: 21px; font-weight: 800; color: var(--slate-dark); font-variant-numeric: tabular-nums; }
+  .kpi-card.ok .kpi-val { color: var(--teal); }
+  .kpi-card.warn .kpi-val { color: #C2410C; }
+  .kpi-card.bad .kpi-val { color: var(--red); }
+  .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+  .verdict-card {
+    background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--teal);
+    border-radius: 10px; padding: 15px 18px; margin-bottom: 16px;
+  }
+  .verdict-card.warn { border-left-color: var(--orange); }
+  .verdict-card.bad { border-left-color: var(--red); }
+  .verdict-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 9px; flex-wrap: wrap; }
+  .verdict-title { font-size: 15px; font-weight: 800; color: var(--slate-dark); }
+  .verdict-pill { padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+  .pill-ok { background: var(--teal-soft); color: var(--teal); }
+  .pill-warn { background: var(--amber-soft); color: var(--amber); }
+  .pill-bad { background: var(--red-soft); color: var(--red); }
+  .verdict-list { padding-left: 18px; font-size: 12.8px; color: #2B3942; display: flex; flex-direction: column; gap: 5px; }
+  .analogy-strip {
+    margin-top: 10px; padding: 9px 13px; background: var(--amber-soft);
+    border: 1px solid #FDE2B8; border-radius: 7px; font-size: 12.2px; color: #7C3D0C;
+  }
+
+  .charts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 16px; }
+  .charts-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .chart-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 13px 15px; display: flex; flex-direction: column;
+  }
+  .chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+  .chart-title { font-size: 13.5px; font-weight: 700; color: var(--slate-dark); }
+  .chart-sub { font-size: 11.2px; color: var(--muted); margin-top: 2px; }
+  .chart-svg-wrap { width: 100%; position: relative; }
+  .chart-svg-wrap svg { width: 100%; height: auto; display: block; }
+  .chart-legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 7px; font-size: 11.2px; color: var(--muted); justify-content: center; }
+  .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .leg-line { width: 15px; height: 3px; border-radius: 2px; display: inline-block; }
+  .leg-dash { border-top: 2.5px dashed; height: 0; width: 15px; display: inline-block; }
+
+  .table-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
+  .table-head { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .table-head h3 { font-size: 14px; font-weight: 700; color: var(--slate-dark); }
+  .table-scroll { overflow-x: auto; max-height: 480px; overflow-y: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.2px; font-variant-numeric: tabular-nums; }
+  thead th { position: sticky; top: 0; background: var(--slate); color: #FFFFFF; padding: 9px 10px; text-align: right; font-weight: 600; white-space: nowrap; z-index: 5; }
+  thead th:first-child, thead th.ctr { text-align: center; }
+  thead th.lft { text-align: left; }
+  thead th.m1 { background: #344955; }
+  thead th.m2 { background: #1F5E66; }
+  thead th.m3 { background: #D94E1F; }
+  tbody td { padding: 7px 10px; border-bottom: 1px solid #EAEFF2; text-align: right; white-space: nowrap; }
+  tbody td:first-child, tbody td.ctr { text-align: center; font-weight: 700; color: var(--slate-dark); }
+  tbody td.lft { text-align: left; font-weight: 600; }
+  tbody tr:nth-child(even) { background: #F8FAFB; }
+  tbody tr:hover { background: #FFF7F2; }
+  tbody tr.dimmed { opacity: 0.45; }
+  td.hl-prof { background: #FFF6F0; font-weight: 700; color: var(--slate-dark); }
+  td.hl-diff { background: #F0FAF8; font-weight: 700; color: #115E55; }
+  td.hl-err { background: var(--red-soft) !important; color: var(--red); font-weight: 700; }
+
+  .status-dot { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .st-ok { background: var(--teal-soft); color: var(--teal); }
+  .st-warn { background: var(--amber-soft); color: var(--amber); }
+  .st-bad { background: var(--red-soft); color: var(--red); }
+
+  .ref-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px 18px; }
+  .ref-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 10px; }
+  .ref-box { background: #F8FAFB; border: 1px solid var(--border); border-radius: 8px; padding: 11px 13px; font-size: 12.1px; line-height: 1.6; }
+  .ref-box h4 { font-size: 13px; color: var(--slate-dark); margin-bottom: 5px; }
+  .ref-box.m1 { border-top: 3px solid #344955; }
+  .ref-box.m2 { border-top: 3px solid #1F5E66; }
+  .ref-box.m3 { border-top: 3px solid var(--orange); }
+
+  .tooltip {
+    position: fixed; pointer-events: none; background: rgba(30,42,50,0.95); color: #FFF;
+    padding: 7px 10px; border-radius: 6px; font-size: 11.5px; line-height: 1.45;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.22); z-index: 999; display: none;
+  }
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; background: var(--slate-dark); color: #FFF;
+    padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.22); display: none; z-index: 1000;
+  }
+  .footer {
+    max-width: 1440px; margin: 0 auto; padding: 0 24px 28px; font-size: 12px; color: var(--muted);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  .footer span.brand { color: var(--orange); font-weight: 700; }
+
+  
+  /* Standards & Reference Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(20, 30, 38, 0.58);
+    backdrop-filter: blur(2px);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px; z-index: 1200;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #FFFFFF; width: 100%; max-width: 960px; max-height: 88vh;
+    border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 20px 50px rgba(15, 25, 32, 0.28);
+    border: 1px solid var(--border);
+  }
+  .modal-header {
+    background: var(--slate); color: #FFFFFF; padding: 15px 22px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 3px solid var(--orange);
+  }
+  .modal-header h2 { font-size: 16px; font-weight: 700; }
+  .modal-header p { font-size: 11.5px; color: #C5D2DA; margin-top: 2px; }
+  .modal-close {
+    background: rgba(255,255,255,0.12); border: none; color: #FFFFFF;
+    width: 30px; height: 30px; border-radius: 6px; font-size: 18px;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .modal-close:hover { background: var(--orange); }
+  .modal-body { padding: 18px 22px 24px; overflow-y: auto; font-size: 12.6px; line-height: 1.65; color: var(--text); }
+  .ref-sec { margin-bottom: 18px; }
+  .ref-sec:last-child { margin-bottom: 0; }
+  .ref-sec-title {
+    font-size: 13.5px; font-weight: 800; color: var(--slate-dark);
+    padding-left: 10px; border-left: 3.5px solid var(--orange);
+    margin-bottom: 10px;
+  }
+  .std-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .std-item {
+    background: #F8FAFB; border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .std-code { font-size: 12px; font-weight: 800; color: var(--orange); margin-bottom: 3px; }
+  .std-desc { font-size: 12px; color: #33414A; }
+  .modal-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; border: 1px solid var(--border); }
+  .modal-table th { background: #F1F5F8; color: var(--slate-dark); padding: 8px 10px; text-align: left; font-weight: 700; border-bottom: 1px solid var(--border); position: static; }
+  .modal-table td { padding: 7px 10px; border-bottom: 1px solid #EAEFF2; text-align: left; white-space: normal; font-weight: 400; color: #2B3942; }
+  .modal-table td:first-child { text-align: left; font-weight: 700; color: var(--slate-dark); white-space: nowrap; }
+  .modal-note {
+    background: var(--amber-soft); border: 1px solid #F6C987; border-left: 4px solid var(--orange);
+    border-radius: 7px; padding: 11px 14px; font-size: 12.2px; color: #7C3D0C;
+  }
+  .formula-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .f-item { background: #F8FAFB; border: 1px solid var(--border); border-radius: 6px; padding: 8px 11px; }
+  .f-item code { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 11.5px; background: #EAF0F4; padding: 1px 5px; border-radius: 3px; color: #1B2830; font-weight: 600; }
+
+  @media (max-width: 1080px) {
+    .charts-grid, .charts-grid.cols-2, .ref-grid, .std-grid, .formula-list { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .navbar .nav-actions, .upload-card, .control-bar .ctrl-right button { display: none !important; }
+    .table-scroll { max-height: none; overflow: visible; }
+    body { background: #FFFFFF; }
+  }
+</style>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="nav-inner">
+    <div class="brand-wrap">
+      <img src="data:image/png;base64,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RHcUo9hh6tO7cJ8ASAFQ7NiTfyIgAiIgAiIgAiIgAiIgAp1NQAqAzibcc90veshrpAAoOnN5KAIiIAIiIAIiIAIiIAIiEB8CUgDEJ65iJmnxxe1dyE8AKsuLHwD5KAIiIAIiIAIiIAIiIAIiIAKdSEAKgE6E26Od7oLAF3IGgHYB6IIIlJciIAIiIAIiIAIiIAIiIAKdSkAKgE7F23Md74qQaxeArqAuP0VABERABERABERABERABOJCQAqAuMRUvOTsEmlr+mgXgC4BL09FQAREQAREQAREQAREQARiQUAKgFhEU9yE7Bp5e/fuUzCP9QlAwVDKIREQAREQAREQAREQAREQgRIhIAVAiUREtxKjiwJTU9BFACu6KBTyVgREQAREQAREQAREQAREQAQ6h4AUAJ3DtUe72lWB71OgbQCTiYSVp1JdFQz5KwIiIAIiIAIiIAIiIAIiIAKdQkAKgE7B2qMd7bLA9ynQDIDq6mpzznVZOOSxCIiACIiACIiACIiACIiACHQGASkAOoNqj3az6wKfTCatorzcOvrX2ysAOuqG3hcBERABERABERABERABERCBUiMgBUCpxUjc5eli+asqKzssQe/evTrshhwQAREQAREQAREQAREQAREQgVIjIAVAqcVIzOXpavErC6EA0AyAro5G+S8CIiACIiACIiACIiACItAJBKQA6ASoPdjJLg96VWXHV+/vIwVAl8ejBBABERABERABERABERABESg8ASkACs+0B7vY9UGvqirAJwBSAHR9REoCERABERABERABERABERCBghOQAqDgSHuwgyUQ9IKsASAFQAnEpEQQAREQAREQAREQAREQAREoNAEpAApNtAe7VwpB1xoApRALkkEEREAEREAEREAEREAERKAUCUgBUIqxEk+ZSkLqQqwBoF0ASiIqJYQIiIAIiIAIiIAIiIAIiECBCUgBUGCgPde50gi5PgEojXiQFCIgAiIgAiIgAiIgAiIgAqVHQAqA0ouTeEpUIlIX4hMA7QJQIpEpMURABERABERABERABERABApKQAqAguLsuY6VSsgLMgOgd3WpBEdyiIAIiIAIiIAIiIAIiIAIiEDBCEgBUDCUPdqhkgl8QdYAqO5VMuGRICIgAiIgAiIgAiIgAiIgAiJQKAJSABSKZI92p3QCX5BPADQDoHQiVJKIgAiIgAiIgAiIgAiIgAgUjIAUAAVD2YMdKqGgF+QTgGp9AlBCUSpRREAEREAEREAEREAEREAECkRACoACgezJzpRS2A8cNdL61fZtt0iTJ4yzXlVV7X5fL4qACIiACIiACIiACIiACIhAqRKQAqBUYyY+cpWUpKNGjLDF8+ZYe/5SqTI7bs0qS6VS7Xld74iACIiACIiACIiACIiACIhASROQAqCkoycOwpWWjMlkwk7fuMEGDRzQZsHmzphuM6dMavN7ekEEREAEREAEREAEREAEREAE4kBACoA4xFIpy1iCslVX97JTN663VFlZq6Ubtu8Q++9nn2GJhLJEq6HJogiIgAiIgAiIgAiIgAiIQKwIqLcTq+gqPWFLVaKZUybbAfuPbJV4ZV5RcMIxa622pqZV9mVJBERABERABERABERABERABOJIQAqAOMZa6chcspKwEODxa1a1Sr6DDxhlc2dNb5VdWRIBERABERABERABERABERCBuBKQAiCuMVcScpe2EIvmHmbTJ0/MKyRT/v/5nLOsb58+ee3poQiIgAiIgAiIgAiIgAiIgAjEnYAUAHGPwa6UPwZ+/8PmTbZXbW1OSen8bzxmrY2sH57zuW6KgAiIgAiIgAiIgAiIgAiIQHciIAVAd4rNIoclDt7V1w2z2TOmWq4/Fv5btWxprke6JwIiIAIiIAIiIAIiIAIiIALdjoAUAN0uSosWoFh4VJZM2rGrV1ivqqpG8jrn7LijVtrgfQY2uq8LERABERABERABERABERABEeiuBKQA6K4x2+nhio8H9cOHh20BsyWeNW2KLV+yKPuWzkVABERABERABERABERABESgWxOQAqBbR28nBi5GTvvBflt75BF24Kj0toD99+pnX9hykqVSZTEKhUQVAREQAREQAREQAREQAREQgY4RkAKgY/x67NtxC3gqlbKjlh9hyWTSli1aYEOHDI5bECSvCIiACIiACIiACIiACIiACHSIgBQAHcLXY1+OXcCdc7Zk/hw76IBRdsK6NUERELtASGAREAEREAEREAEREAEREAER6AABKQA6AK/nvhrPkFdVVtq3/veXrW9Nn3gGQFKLgAiIgAiIgAiIgAiIgAiIQAcISAHQAXg99tUYB7y6uleMpZfoIiACIiACIiACIiACIiACItB+AlIAtJ9dj31TARcBERABERABERABERABERABEYgfASkA4hdnXS2x/BcBERABERABERABERABERABEYghASkAYhhpXSuyfBcBERABERABERABERABERABEYgjASkA4hhrXSmz/BYBERABERABERABERABERABEYglASkAYhltXSe0fBYBERABERABERABERABERABEYgnASkA4hlvXSW1/BUBERABERABERABERABERABEYgpASkAYhpxXSO2fBUBERABERABERABERABERABEYgrASkA4hpzXSG3/BQBERABERABERABERABERABEYgtASkAYht1xRdcPoqACIiACIiACIiACIiACIiACMSXgBQA8Y27Yksu/0RABERABERABERABERABERABGJMQAqAGEdecUWXbyIgAiIgAiIgAiIgAiIgAiIgAnEmIAVAnGOvmLLLLxEQAREQAREQAREQAREQAREQgVgTkAIg1tFXPOHlkwiIgAiIgAiIgAiIgAiIgAiIQLwJSAEQ7/grlvTyRwREQAREQAREQAREQAREQAREIOYEpACIeQQWR3z5IgIiIAIiIAIiIAIiIAIiIAIiEHcCUgDEPQaLIb/8EAEREAEREAEREAEREAEREAERiD0BKQBiH4WdHwD5IAIiIAIiIAIiIAIiIAIiIAIiEH8CUgDEPw47OwRyXwREQAREQAREQAREQAREQAREoBsQkAKgG0Ri5wZBrouACIiACIiACIiACIiACIiACHQHAlIAdIdY7MwwyG0REAEREAEREAEREAEREAEREIFuQUAKgG4RjZ0XCLksAiIgAiIgAiIgAiIgAiIgAiLQPQj8FwAAAP///KIrTQAAAAZJREFUAwBXIpKShgfUCwAAAABJRU5ErkJggg==" alt="SoilCreate">
+      <div class="brand-sep"></div>
+      <div>
+        <div class="app-title">
+          <span id="ui-app-title">滑动测斜仪数据分析平台</span>
+          <span class="v-badge">V2.0</span>
+        </div>
+        <div class="app-sub" id="ui-app-sub">SCIS-SI-01 · 支持 .csv / .xlsx · 单期质控 + 双期线性修正 + 多期滑坡演进监测</div>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-soft" onclick="loadDemo('two')" id="btn-demo-2">双期标定示例 (252807)</button>
+      <button class="btn" onclick="loadDemo('one')" id="btn-demo-1">单期深孔示例 (39.5m)</button>
+      <button class="btn btn-teal" onclick="loadDemo('multi')" id="btn-demo-m">多期监测示例 (6期)</button>
+      <button class="btn" onclick="openRefModal()" id="btn-ref-modal">📘 规范与判定标准</button>
+      <button class="btn" onclick="exportCSV()" id="btn-export">导出结果 CSV</button>
+      <button class="btn btn-slate" onclick="window.print()" id="btn-print">打印 / 存PDF</button>
+      <div class="lang-toggle">
+        <button id="lang-cn" onclick="setLang('cn')">中文</button>
+        <button id="lang-en" class="active" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="upload-card" id="drop-zone">
+    <div class="upload-top" onclick="document.getElementById('file-input').click()">
+      <div class="up-left">
+        <div class="up-title">
+          <span id="ui-up-title">点击上传或批量拖拽滑动测斜仪原始数据</span>
+          <span class="fmt-pill">.CSV / .XLSX</span>
+          <span class="mode-pill" id="ui-mode-pill">双期精算模式</span>
+        </div>
+        <div class="up-sub" id="ui-up-sub">拖入 1 份 = 单期质控；拖入 2 份 = 双期模块 1/2/3 线性修正；拖入 3~30+ 份 = 多期演进分析（自动按时间排序）</div>
+      </div>
+      <div class="up-btns" onclick="event.stopPropagation()">
+        <button class="btn btn-primary" type="button" onclick="document.getElementById('file-input').click()" id="ui-btn-add">+ 添加文件</button>
+        <button class="btn" type="button" onclick="clearAllFiles()" id="ui-btn-clear">清空全部</button>
+      </div>
+      <input type="file" id="file-input" accept=".csv,.xlsx,.txt" multiple>
+    </div>
+    <div class="file-chips" id="file-chips"></div>
+  </div>
+
+  <div class="alert-banner" id="mismatch-banner"></div>
+
+  <div class="control-bar">
+    <div class="ctrl-row">
+      <div class="axis-tabs">
+        <button id="tab-a" class="active" onclick="setAxis('A')">A 轴 (A-Axis)</button>
+        <button id="tab-b" onclick="setAxis('B')">B 轴 (B-Axis)</button>
+      </div>
+      <div class="ctrl-right">
+        <label id="ui-step-lbl">标距换算：</label>
+        <select id="step-mode" onchange="renderAll()">
+          <option value="0.5" id="opt-05">0.5 m 标准轮距 (Profile)</option>
+          <option value="1.0" id="opt-10">1.0 m 步距 (2× N_Profile)</option>
+        </select>
+        <label id="ui-orient-lbl">剖面视角：</label>
+        <select id="chart-orient" onchange="renderAll()">
+          <option value="vertical" id="opt-vert">工程竖向剖面（深度在纵轴）</option>
+          <option value="horizontal" id="opt-horiz">常规横向折线（深度在横轴）</option>
+        </select>
+        <label id="ui-cs-lbl">单点标红：</label>
+        <select id="cs-thresh" onchange="renderAll()">
+          <option value="0.5">±0.5 mm</option>
+          <option value="1.0" selected>±1.0 mm</option>
+          <option value="2.0">±2.0 mm</option>
+        </select>
+        <span id="base-select-wrap" style="display:none;align-items:center;gap:6px;">
+          <label id="ui-base-lbl">基准期：</label>
+          <select id="base-mode" onchange="renderAll()"></select>
+        </span>
+        <button class="btn btn-soft" onclick="copySummary()" id="btn-copy">一键复制诊断</button>
+      </div>
+    </div>
+    <div class="thresh-row">
+      <div class="thresh-group">
+        <span style="font-weight:700;color:var(--slate-dark)" id="ui-custom-hdr">自定义项目报警标准：</span>
+        <div class="num-field">
+          <label for="inp-disp-lim" id="ui-disp-lim-lbl">位移预警阈值</label>
+          <input type="number" id="inp-disp-lim" value="10" min="1" max="500" step="1" onchange="renderAll()">
+          <span class="unit">mm</span>
+        </div>
+        <div class="num-field">
+          <label for="inp-csa-lim" id="ui-csa-lim-lbl">A轴校验和极差上限</label>
+          <input type="number" id="inp-csa-lim" value="2.5" min="0.2" max="20" step="0.1" onchange="renderAll()">
+          <span class="unit">mm</span>
+        </div>
+        <div class="num-field">
+          <label for="inp-csb-lim" id="ui-csb-lim-lbl">B轴校验和极差上限</label>
+          <input type="number" id="inp-csb-lim" value="3.5" min="0.2" max="20" step="0.1" onchange="renderAll()">
+          <span class="unit">mm</span>
+        </div>
+      </div>
+      <div class="thresh-tip" id="ui-thresh-tip">💡 地铁/深基坑常用 10~15 mm，大型边坡常用 30~50 mm；B 轴极差标准可略宽于 A 轴</div>
+    </div>
+  </div>
+
+  <div class="kpi-grid" id="kpi-grid"></div>
+  <div class="verdict-card" id="verdict-card"></div>
+
+  <div class="table-card" id="multi-qc-card" style="display:none">
+    <div class="table-head">
+      <h3 id="ui-mqc-title">多期质控与异常期管理表（支持剔除废期 / 单期启用线性修正）</h3>
+      <span style="font-size:12px;color:var(--muted)" id="ui-mqc-hint">勾选“线性修正”将仅对该期执行模块三旋转偏置修正</span>
+    </div>
+    <div class="table-scroll">
+      <table id="multi-qc-table"></table>
+    </div>
+  </div>
+
+  <div class="charts-grid" id="charts-grid"></div>
+
+  <div class="table-card">
+    <div class="table-head">
+      <h3 id="ui-table-title">逐深度实时计算明细表</h3>
+      <span style="font-size:12px;color:var(--muted)" id="ui-table-hint">浅红底单元格表示校验和偏离整孔均值超出设定阈值</span>
+    </div>
+    <div class="table-scroll">
+      <table id="data-table"></table>
+    </div>
+  </div>
+
+  <div class="ref-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h3 style="font-size:14px;color:var(--slate-dark)" id="ui-ref-title">滑动测斜仪核心逻辑与工程风控红线速查</h3><button class="btn btn-soft" style="padding:4px 10px;font-size:11.8px" onclick="openRefModal()" id="btn-ref-more">查看完整规范、公式与红黄绿灯阈值 →</button></div>
+    <div class="ref-grid" id="ref-grid"></div>
+  </div>
+</div>
+
+<div class="footer">
+  <div><span class="brand">SoilCreate</span> | <a href="https://soilcreate.com/" style="color:inherit;text-decoration:none">www.soilcreate.com</a> | sales@soilcreate.com</div>
+  <div id="ui-privacy">100% 浏览器本地离线解析（原生支持 .csv 与 .xlsx），数据不上传至任何服务器</div>
+</div>
+
+
+<div class="modal-backdrop" id="ref-modal" onclick="if(event.target===this) closeRefModal()">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <div>
+        <h2 id="m-title">技术规范、计算公式与判定标准参考</h2>
+        <p id="m-sub">SoilCreate SCIS-SI-01 · 国际/国内岩土监测标准依据与白盒质控阈值</p>
+      </div>
+      <button class="modal-close" onclick="closeRefModal()" title="Close">×</button>
+    </div>
+    <div class="modal-body" id="m-body"></div>
+  </div>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DEMO = {"two": [{"name": "252807-20250710115104.csv", "text": "Depth,A0,A180,A0+A180,(A0-A180)/2,Profile,ProfileK,N_Profile,N_ProfileK\n1,129.99,-129.44,0.55,129.715,9.575,-129.715,19.15000,-259.43000\n2,87.48,-86.90,0.58,87.19,-120.140,-216.905,-240.28000,-433.81000\n3,44.23,-43.65,0.58,43.94,-207.330,-260.845,-414.66000,-521.69000\n4,18.14,-17.58,0.56,17.86,-251.270,-278.705,-502.54000,-557.41000\n5,9.43,-8.87,0.56,9.15,-269.130,-287.855,-538.26000,-575.71000\n6,5.08,-4.53,0.55,4.805,-278.280,-292.660,-556.56000,-585.32000\n7,4.22,-3.64,0.58,3.93,-283.085,-296.590,-566.17000,-593.18000\n8,3.31,-2.78,0.53,3.045,-287.015,-299.635,-574.03000,-599.27000\n9,2.48,-1.90,0.58,2.19,-290.060,-301.825,-580.12000,-603.65000\n10,1.59,-1.03,0.56,1.31,-292.250,-303.135,-584.50000,-606.27000\n11,0.72,-0.17,0.55,0.445,-293.560,-303.580,-587.12000,-607.16000\n12,-0.13,0.71,0.58,-0.42,-294.005,-303.160,-588.01000,-606.32000\n13,-0.99,1.57,0.58,-1.28,-293.585,-301.880,-587.17000,-603.76000\n14,-1.87,2.45,0.58,-2.16,-292.305,-299.720,-584.61000,-599.44000\n15,-2.75,3.30,0.55,-3.025,-290.145,-296.695,-580.29000,-593.39000\n16,-3.63,4.19,0.56,-3.91,-287.120,-292.785,-574.24000,-585.57000\n17,-7.97,8.52,0.55,-8.245,-283.210,-284.540,-566.42000,-569.08000\n18,-16.70,17.25,0.55,-16.975,-274.965,-267.565,-549.93000,-535.13000\n19,-42.75,43.31,0.56,-43.03,-257.990,-224.535,-515.98000,-449.07000\n20,-86.02,86.51,0.49,-86.265,-214.960,-138.270,-429.92000,-276.54000\n21,-128.44,128.95,0.51,-128.695,-128.695,-9.575,-257.39000,-19.15000\n\nB\nDepth,B0,B180,B0+B180,(B0-B180)/2,Profile,ProfileK,N_Profile,N_ProfileK\n1,-6.24,3.97,-2.27,-5.105,-69.430,5.105,-138.86000,10.21000\n2,-5.58,3.32,-2.26,-4.45,-64.325,9.555,-128.65000,19.11000\n3,-5.08,2.75,-2.33,-3.915,-59.875,13.470,-119.75000,26.94000\n4,-4.83,2.34,-2.49,-3.585,-55.960,17.055,-111.92000,34.11000\n5,-4.63,2.35,-2.28,-3.49,-52.375,20.545,-104.75000,41.09000\n6,-4.43,2.23,-2.20,-3.33,-48.885,23.875,-97.77000,47.75000\n7,-4.59,2.13,-2.46,-3.36,-45.555,27.235,-91.11000,54.47000\n8,-4.54,2.27,-2.27,-3.405,-42.195,30.640,-84.39000,61.28000\n9,-4.38,2.19,-2.19,-3.285,-38.790,33.925,-77.58000,67.85000\n10,-4.47,2.20,-2.27,-3.335,-35.505,37.260,-71.01000,74.52000\n11,-4.50,2.14,-2.36,-3.32,-32.170,40.580,-64.34000,81.16000\n12,-4.39,2.16,-2.23,-3.275,-28.850,43.855,-57.70000,87.71000\n13,-4.46,2.09,-2.37,-3.275,-25.575,47.130,-51.15000,94.26000\n14,-4.45,2.10,-2.35,-3.275,-22.300,50.405,-44.60000,100.81000\n15,-4.40,2.19,-2.21,-3.295,-19.025,53.700,-38.05000,107.40000\n16,-4.45,2.06,-2.39,-3.255,-15.730,56.955,-31.46000,113.91000\n17,-4.44,1.98,-2.46,-3.21,-12.475,60.165,-24.95000,120.33000\n18,-4.34,1.90,-2.44,-3.12,-9.265,63.285,-18.53000,126.57000\n19,-3.93,1.58,-2.35,-2.755,-6.145,66.040,-12.29000,132.08000\n20,-3.21,0.82,-2.39,-2.015,-3.390,68.055,-6.78000,136.11000\n21,-2.51,0.24,-2.27,-1.375,-1.375,69.430,-2.75000,138.86000"}, {"name": "252807-20250710144032.csv", "text": "Depth,A0,A180,A0+A180,(A0-A180)/2,Profile,ProfileK,N_Profile,N_ProfileK\n1,130.25,-130.35,-0.10,130.30,18.145,-130.30,36.29000,-260.6000\n2,87.68,-87.79,-0.11,87.735,-112.155,-218.035,-224.31000,-436.07000\n3,44.40,-44.49,-0.09,44.445,-199.890,-262.480,-399.78000,-524.96000\n4,18.25,-18.29,-0.04,18.27,-244.335,-280.750,-488.67000,-561.50000\n5,9.53,-9.65,-0.12,9.59,-262.605,-290.340,-525.21000,-580.68000\n6,5.19,-5.28,-0.09,5.235,-272.195,-295.575,-544.39000,-591.15000\n7,4.30,-4.36,-0.06,4.33,-277.430,-299.905,-554.86000,-599.81000\n8,3.45,-3.54,-0.09,3.495,-281.760,-303.400,-563.52000,-606.80000\n9,2.58,-2.64,-0.06,2.61,-285.255,-306.010,-570.51000,-612.02000\n10,1.72,-1.78,-0.06,1.75,-287.865,-307.760,-575.73000,-615.52000\n11,0.80,-0.87,-0.07,0.835,-289.615,-308.595,-579.23000,-617.19000\n12,-0.04,-0.04,-0.08,0.00,-290.450,-308.595,-580.90000,-617.19000\n13,-0.93,0.85,-0.08,-0.89,-290.450,-307.705,-580.90000,-615.41000\n14,-1.82,1.72,-0.10,-1.77,-289.560,-305.935,-579.12000,-611.87000\n15,-2.67,2.58,-0.09,-2.625,-287.790,-303.310,-575.58000,-606.62000\n16,-3.54,3.45,-0.09,-3.495,-285.165,-299.815,-570.33000,-599.63000\n17,-7.92,7.83,-0.09,-7.875,-281.670,-291.940,-563.34000,-583.88000\n18,-16.61,16.55,-0.06,-16.58,-273.795,-275.360,-547.59000,-550.72000\n19,-42.75,42.70,-0.05,-42.725,-257.215,-232.635,-514.43000,-465.27000\n20,-86.04,85.99,-0.05,-86.015,-214.490,-146.620,-428.98000,-293.24000\n21,-128.54,128.41,-0.13,-128.475,-128.475,-18.145,-256.95000,-36.29000\n\nB\nDepth,B0,B180,B0+B180,(B0-B180)/2,Profile,ProfileK,N_Profile,N_ProfileK\n1,-5.70,4.21,-1.49,-4.955,-68.710,4.955,-137.42000,9.91000\n2,-5.34,3.48,-1.86,-4.41,-63.755,9.365,-127.51000,18.73000\n3,-4.80,2.88,-1.92,-3.84,-59.345,13.205,-118.69000,26.41000\n4,-4.55,2.45,-2.10,-3.50,-55.505,16.705,-111.01000,33.41000\n5,-4.44,2.38,-2.06,-3.41,-52.005,20.115,-104.01000,40.23000\n6,-4.32,2.35,-1.97,-3.335,-48.595,23.450,-97.19000,46.90000\n7,-4.29,2.33,-1.96,-3.31,-45.260,26.760,-90.52000,53.52000\n8,-4.36,2.48,-1.88,-3.42,-41.950,30.180,-83.90000,60.36000\n9,-4.32,2.35,-1.97,-3.335,-38.530,33.515,-77.06000,67.03000\n10,-4.29,2.29,-2.00,-3.29,-35.195,36.805,-70.39000,73.61000\n11,-4.24,2.32,-1.92,-3.28,-31.905,40.085,-63.81000,80.17000\n12,-4.31,2.31,-2.00,-3.31,-28.625,43.395,-57.25000,86.79000\n13,-4.19,2.36,-1.83,-3.275,-25.315,46.670,-50.63000,93.34000\n14,-4.26,2.17,-2.09,-3.215,-22.040,49.885,-44.08000,99.77000\n15,-4.27,2.24,-2.03,-3.255,-18.825,53.140,-37.65000,106.28000\n16,-4.23,2.12,-2.11,-3.175,-15.570,56.315,-31.14000,112.63000\n17,-4.10,2.20,-1.90,-3.15,-12.395,59.465,-24.79000,118.93000\n18,-4.05,2.05,-2.00,-3.05,-9.245,62.515,-18.49000,125.03000\n19,-3.69,1.69,-2.00,-2.69,-6.195,65.205,-12.39000,130.41000\n20,-3.10,0.97,-2.13,-2.035,-3.505,67.240,-7.01000,134.48000\n21,-2.50,0.44,-2.06,-1.47,-1.470,68.710,-2.94000,137.42000"}], "one": [{"name": "Sample_DeepHole_39.5m_0.5mStep.csv", "text": "46233.4672222222\nA\nDepth,A0,A180,A0+A180,(A0-A180)/2,Profile\n0.5,-8.49,8.49,0,-8.49,-109.36\n1,-8.24,7.73,-0.51,-7.985,-100.87\n1.5,-6.13,5.59,-0.54,-5.86,-92.885\n2,-5.65,4.95,-0.7,-5.3,-87.025\n2.5,-5.27,4.64,-0.63,-4.955,-81.725\n3,-5.21,4.43,-0.78,-4.82,-76.77\n3.5,-5.19,4.48,-0.71,-4.835,-71.95\n4,-5.54,4.91,-0.63,-5.225,-67.115\n4.5,-4.42,3.94,-0.48,-4.18,-61.89\n5,-3.79,3.27,-0.52,-3.53,-57.71\n5.5,-2.96,2.48,-0.48,-2.72,-54.18\n6,-2.95,2.42,-0.53,-2.685,-51.46\n6.5,-3.72,3.21,-0.51,-3.465,-48.775\n7,-4.28,4.24,-0.04,-4.26,-45.31\n7.5,-3.87,3.14,-0.73,-3.505,-41.05\n8,-3.63,3.15,-0.48,-3.39,-37.545\n8.5,-4.25,3.67,-0.58,-3.96,-34.155\n9,-4.26,3.79,-0.47,-4.025,-30.195\n9.5,-4.24,3.77,-0.47,-4.005,-26.17\n10,-4.42,3.93,-0.49,-4.175,-22.165\n10.5,-3.77,3.19,-0.58,-3.48,-17.99\n11,-3.25,2.74,-0.51,-2.995,-14.51\n11.5,-2.97,2.49,-0.48,-2.73,-11.515\n12,-2.53,2.03,-0.5,-2.28,-8.785\n12.5,-1.77,1.26,-0.51,-1.515,-6.505\n13,-0.9,0.48,-0.42,-0.69,-4.99\n13.5,-0.14,-0.44,-0.58,0.15,-4.3\n14,-0.83,0.37,-0.46,-0.6,-4.45\n14.5,-0.9,0.43,-0.47,-0.665,-3.85\n15,-1.53,1.02,-0.51,-1.275,-3.185\n15.5,-2.41,1.95,-0.46,-2.18,-1.91\n16,-2.65,2.22,-0.43,-2.435,0.27\n16.5,-2.18,1.56,-0.62,-1.87,2.705\n17,-1.7,1.17,-0.53,-1.435,4.575\n17.5,-1.04,0.52,-0.52,-0.78,6.01\n18,-0.94,0.42,-0.52,-0.68,6.79\n18.5,-0.6,0.15,-0.45,-0.375,7.47\n19,-0.29,-0.15,-0.44,-0.07,7.845\n19.5,-0.03,-0.74,-0.77,0.355,7.915\n20,0.26,-0.82,-0.56,0.54,7.56\n20.5,-1.74,1.24,-0.5,-1.49,7.02\n21,-3.05,2.53,-0.52,-2.79,8.51\n21.5,-1.81,1.31,-0.5,-1.56,11.3\n22,-0.71,0.57,-0.14,-0.64,12.86\n22.5,-0.04,-0.88,-0.92,0.42,13.5\n23,-0.15,-0.42,-0.57,0.135,13.08\n23.5,-0.76,0.13,-0.63,-0.445,12.945\n24,-1.01,0.44,-0.57,-0.725,13.39\n24.5,-1.3,0.68,-0.62,-0.99,14.115\n25,-1.02,0.61,-0.41,-0.815,15.105\n25.5,0.07,-0.63,-0.56,0.35,15.92\n26,0.63,-1.14,-0.51,0.885,15.57\n26.5,0.89,-1.44,-0.55,1.165,14.685\n27,1.36,-1.88,-0.52,1.62,13.52\n27.5,1.55,-2.07,-0.52,1.81,11.9\n28,2.16,-2.68,-0.52,2.42,10.09\n28.5,2.1,-2.61,-0.51,2.355,7.67\n29,1.33,-1.88,-0.55,1.605,5.315\n29.5,1.17,-1.76,-0.59,1.465,3.71\n30,1.34,-1.89,-0.55,1.615,2.245\n30.5,0.85,-1.41,-0.56,1.13,0.63\n31,0.6,-1.18,-0.58,0.89,-0.5\n31.5,-0.4,-0.11,-0.51,-0.145,-1.39\n32,-0.77,0.2,-0.57,-0.485,-1.245\n32.5,-1.74,1.18,-0.56,-1.46,-0.76\n33,-1.52,0.96,-0.56,-1.24,0.7\n33.5,-1.35,0.72,-0.63,-1.035,1.94\n34,-0.72,0.14,-0.58,-0.43,2.975\n34.5,0.77,-1.35,-0.58,1.06,3.405\n35,-0.01,-0.59,-0.6,0.29,2.345\n35.5,-0.54,0,-0.54,-0.27,2.055\n36,-0.84,0.22,-0.62,-0.53,2.325\n36.5,-0.88,0.31,-0.57,-0.595,2.855\n37,-1.55,0.91,-0.64,-1.23,3.45\n37.5,0.09,-0.52,-0.43,0.305,4.68\n38,0.2,-0.75,-0.55,0.475,4.375\n38.5,0.5,-1.04,-0.54,0.77,3.9\n39,1.09,-1.6,-0.51,1.345,3.13\n39.5,1.52,-2.05,-0.53,1.785,1.785\nB\nDepth,B0,B180,B0+B180,(B0-B180)/2,Profile\n0.5,4.11,-6.32,-2.21,5.215,260.48\n1,6.41,-7.39,-0.98,6.9,255.265\n1.5,6.78,-7.6,-0.82,7.19,248.365\n2,6.63,-7.99,-1.36,7.31,241.175\n2.5,6.92,-7.44,-0.52,7.18,233.865\n3,8.21,-6.31,1.9,7.26,226.685\n3.5,6.64,-6.75,-0.11,6.695,219.425\n4,5.05,-5.82,-0.77,5.435,212.73\n4.5,5.08,-4.96,0.12,5.02,207.295\n5,3.56,-4.43,-0.87,3.995,202.275\n5.5,3.51,-4.2,-0.69,3.855,198.28\n6,3.42,-4.16,-0.74,3.79,194.425\n6.5,4.5,-4.4,0.1,4.45,190.635\n7,7.06,-4.45,2.61,5.755,186.185\n7.5,-0.72,-0.56,-1.28,-0.08,180.43\n8,-1.73,0.92,-0.81,-1.325,180.51\n8.5,-1.35,0.79,-0.56,-1.07,181.835\n9,-0.52,-0.11,-0.63,-0.205,182.905\n9.5,0.38,-1.43,-1.05,0.905,183.11\n10,0.55,-2.88,-2.33,1.715,182.205\n10.5,2.87,-3.93,-1.06,3.4,180.49\n11,2.76,-3.66,-0.9,3.21,177.09\n11.5,2.86,-3.84,-0.98,3.35,173.88\n12,1.99,-3.29,-1.3,2.64,170.53\n12.5,1.78,-2.73,-0.95,2.255,167.89\n13,2.35,-3.09,-0.74,2.72,165.635\n13.5,3.27,-4,-0.73,3.635,162.915\n14,3.68,-4.45,-0.77,4.065,159.28\n14.5,2.75,-3.3,-0.55,3.025,155.215\n15,2.24,-2.6,-0.36,2.42,152.19\n15.5,3.49,-3.55,-0.06,3.52,149.77\n16,3.15,-3.82,-0.67,3.485,146.25\n16.5,2.75,-3.49,-0.74,3.12,142.765\n17,1.93,-3.63,-1.7,2.78,139.645\n17.5,2.63,-3.26,-0.63,2.945,136.865\n18,3.2,-4.52,-1.32,3.86,133.92\n18.5,3.72,-4.59,-0.87,4.155,130.06\n19,3.84,-4.9,-1.06,4.37,125.905\n19.5,3.25,-4.3,-1.05,3.775,121.535\n20,3.87,-3.81,0.06,3.84,117.76\n20.5,3.05,-3.82,-0.77,3.435,113.92\n21,5.17,-3.32,1.85,4.245,110.485\n21.5,3.36,-4.07,-0.71,3.715,106.24\n22,3.67,-1.98,1.69,2.825,102.525\n22.5,2.07,-2.83,-0.76,2.45,99.7\n23,2.2,-3.22,-1.02,2.71,97.25\n23.5,2.83,-3.42,-0.59,3.125,94.54\n24,3.36,-3.81,-0.45,3.585,91.415\n24.5,4.43,-5.08,-0.65,4.755,87.83\n25,5.12,-5.91,-0.79,5.515,83.075\n25.5,3.37,-3.92,-0.55,3.645,77.56\n26,3.51,-4.02,-0.51,3.765,73.915\n26.5,4.33,-4.9,-0.57,4.615,70.15\n27,4.54,-4.8,-0.26,4.67,65.535\n27.5,4.69,-5.46,-0.77,5.075,60.865\n28,4.43,-5.4,-0.97,4.915,55.79\n28.5,3.06,-3.66,-0.6,3.36,50.875\n29,2.89,-3.86,-0.97,3.375,47.515\n29.5,2.88,-3.99,-1.11,3.435,44.14\n30,3.03,-4.17,-1.14,3.6,40.705\n30.5,3.63,-4.57,-0.94,4.1,37.105\n31,4.13,-4.68,-0.55,4.405,33.005\n31.5,2.98,-3.61,-0.63,3.295,28.6\n32,4.08,-4.82,-0.74,4.45,25.305\n32.5,4.77,-5.57,-0.8,5.17,20.855\n33,4.55,-4.86,-0.31,4.705,15.685\n33.5,2.98,-3.63,-0.65,3.305,10.98\n34,3.86,-4.62,-0.76,4.24,7.675\n34.5,4.09,-4.52,-0.43,4.305,3.435\n35,2.91,-3.62,-0.71,3.265,-0.87\n35.5,1.39,-2.33,-0.94,1.86,-4.135\n36,0.26,-1,-0.74,0.63,-5.995\n36.5,-1.2,0.3,-0.9,-0.75,-6.625\n37,-2.1,1.58,-0.52,-1.84,-5.875\n37.5,-1.81,1.55,-0.26,-1.68,-4.035\n38,-1.68,1.1,-0.58,-1.39,-2.355\n38.5,-1.22,0.68,-0.54,-0.95,-0.965\n39,-0.55,0.06,-0.49,-0.305,-0.015\n39.5,0.19,-0.39,-0.2,0.29,0.29"}]};
+
+const state = {
+  lang: (new URLSearchParams(location.search).get('lang') === 'cn' ? 'cn' : 'en'),
+  axis: 'A',
+  surveys: [],
+  activeSingleIdx: 0,
+  selectedDepthIdx: 0,
+  lastSummaryText: ''
+};
+
+const I18N = {
+  cn: {
+    appTitle: '滑动测斜仪数据分析平台',
+    appSub: 'SCIS-SI-01 · 支持 .csv / .xlsx · 单期质控 + 双期线性修正 + 多期滑坡演进监测',
+    demo2: '双期标定示例 (252807)',
+    demo1: '单期深孔示例 (39.5m)',
+    demoM: '多期监测示例 (6期)',
+    refBtn: '📘 规范与判定标准',
+    refMore: '查看完整规范、公式与红黄绿灯阈值 →',
+    exportCsv: '导出结果 CSV',
+    printPdf: '打印 / 存PDF',
+    upTitle: '点击上传或批量拖拽滑动测斜仪原始数据',
+    upSub: '拖入 1 份 = 单期质控；拖入 2 份 = 双期模块 1/2/3 线性修正；拖入 3~30+ 份 = 多期演进分析（自动按时间排序）',
+    btnAdd: '+ 添加文件',
+    btnClear: '清空全部',
+    stepLbl: '标距换算：',
+    opt05: '0.5 m 标准轮距 (Profile)',
+    opt10: '1.0 m 步距 (2× N_Profile)',
+    orientLbl: '剖面视角：',
+    optVert: '工程竖向剖面（深度在纵轴）',
+    optHoriz: '常规横向折线（深度在横轴）',
+    csLbl: '单点标红：',
+    customHdr: '自定义项目报警标准：',
+    dispLimLbl: '位移预警阈值',
+    csaLimLbl: 'A轴校验和极差上限',
+    csbLimLbl: 'B轴校验和极差上限',
+    threshTip: '💡 地铁/深基坑常用 10~15 mm，大型边坡常用 30~50 mm；B 轴极差标准可略宽于 A 轴',
+    baseLbl: '基准期：',
+    copyBtn: '一键复制诊断',
+    copied: '已复制诊断结论到剪贴板！',
+    mqcTitle: '多期质控与异常期管理表（支持剔除废期 / 单期启用线性修正）',
+    mqcHint: '勾选“线性修正”将仅对该期执行模块三旋转偏置修正',
+    tableTitle: '逐深度实时计算明细表',
+    tableHint: '浅红底单元格表示校验和偏离整孔均值超出设定阈值',
+    refTitle: '滑动测斜仪核心逻辑与工程风控红线速查',
+    privacy: '100% 浏览器本地离线解析（原生支持 .csv 与 .xlsx），数据不上传至任何服务器',
+    tabA: 'A 轴 (A-Axis)',
+    tabB: 'B 轴 (B-Axis)',
+    mode1: '单期质控模式',
+    mode2: '双期精算与线性修正模式',
+    modeM: '多期演进监测模式'
+  },
+  en: {
+    appTitle: 'Sliding Inclinometer Data Analyzer',
+    appSub: 'SCIS-SI-01 · Native .csv / .xlsx · Single-Pass QC + Dual-Pass Correction + Multi-Survey Tracking',
+    demo2: '2-Survey Demo (252807)',
+    demo1: 'Deep Hole Demo (39.5m)',
+    demoM: 'Multi-Survey Demo (6 Runs)',
+    refBtn: '📘 Standards & Criteria',
+    refMore: 'View Full Standards, Formulas & Thresholds →',
+    exportCsv: 'Export CSV',
+    printPdf: 'Print / PDF',
+    upTitle: 'Click or Drag & Drop Sliding Inclinometer Raw Files',
+    upSub: '1 file = Single-Pass QC | 2 files = Dual-Pass Modules 1–3 | 3–30+ files = Multi-Survey Progression (auto-sorted)',
+    btnAdd: '+ Add Files',
+    btnClear: 'Clear All',
+    stepLbl: 'Scale:',
+    opt05: '0.5 m Wheelbase (Profile)',
+    opt10: '1.0 m Step (2× N_Profile)',
+    orientLbl: 'Profile View:',
+    optVert: 'Vertical Borehole (Depth on Y)',
+    optHoriz: 'Horizontal Plot (Depth on X)',
+    csLbl: 'Point Flag:',
+    customHdr: 'Custom Project Limits:',
+    dispLimLbl: 'Disp. Alarm Limit',
+    csaLimLbl: 'A-Axis CS Spread Max',
+    csbLimLbl: 'B-Axis CS Spread Max',
+    threshTip: '💡 Metro/excavation ~10–15 mm; large slopes ~30–50 mm; B-axis limit is typically slightly wider than A-axis',
+    baseLbl: 'Baseline:',
+    copyBtn: 'Copy Summary',
+    copied: 'Diagnostic summary copied!',
+    mqcTitle: 'Multi-Survey QC Manager (Hide Bad Passes / Toggle Per-Run Linear Correction)',
+    mqcHint: 'Check "Fix" to apply Module 3 linear rotation correction to that specific run',
+    tableTitle: 'Depth-by-Depth Computed Data Table',
+    tableHint: 'Red cells flag checksum values deviating beyond threshold from mean',
+    refTitle: 'Core Formulas & Engineering Guardrails Reference',
+    privacy: '100% local in-browser parsing (.csv & .xlsx) — your files never leave this device',
+    tabA: 'A-Axis',
+    tabB: 'B-Axis',
+    mode1: 'Single-Pass QC Mode',
+    mode2: 'Dual-Pass Modules 1–3 Mode',
+    modeM: 'Multi-Survey Monitoring Mode'
+  }
+};
+
+async function inflateRawBytes(u8) {
+  const ds = new DecompressionStream('deflate-raw');
+  const writer = ds.writable.getWriter();
+  writer.write(u8);
+  writer.close();
+  const buf = await new Response(ds.readable).arrayBuffer();
+  return new Uint8Array(buf);
+}
+
+async function unzipXlsx(arrayBuffer) {
+  const u8 = new Uint8Array(arrayBuffer);
+  const view = new DataView(arrayBuffer);
+  let eocd = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65558); i--) {
+    if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('Invalid .xlsx (ZIP EOCD not found)');
+  const cdCount = view.getUint16(eocd + 10, true);
+  let cdOff = view.getUint32(eocd + 16, true);
+  const td = new TextDecoder('utf-8');
+  const entries = {};
+
+  for (let i = 0; i < cdCount; i++) {
+    if (view.getUint32(cdOff, true) !== 0x02014b50) break;
+    const method = view.getUint16(cdOff + 10, true);
+    const compSize = view.getUint32(cdOff + 20, true);
+    const nameLen = view.getUint16(cdOff + 28, true);
+    const extraLen = view.getUint16(cdOff + 30, true);
+    const commLen = view.getUint16(cdOff + 32, true);
+    const localOff = view.getUint32(cdOff + 42, true);
+    const name = td.decode(u8.subarray(cdOff + 46, cdOff + 46 + nameLen));
+    cdOff += 46 + nameLen + extraLen + commLen;
+
+    if (name === 'xl/sharedStrings.xml' || name === 'xl/worksheets/sheet1.xml' || name === 'xl/workbook.xml') {
+      const lNameLen = view.getUint16(localOff + 26, true);
+      const lExtraLen = view.getUint16(localOff + 28, true);
+      const dataStart = localOff + 30 + lNameLen + lExtraLen;
+      const compBytes = u8.subarray(dataStart, dataStart + compSize);
+      const rawBytes = method === 0 ? compBytes : await inflateRawBytes(compBytes);
+      entries[name] = td.decode(rawBytes);
+    }
+  }
+  return entries;
+}
+
+async function parseXlsxToRows(arrayBuffer) {
+  const entries = await unzipXlsx(arrayBuffer);
+  const parser = new DOMParser();
+  const sst = [];
+  if (entries['xl/sharedStrings.xml']) {
+    const doc = parser.parseFromString(entries['xl/sharedStrings.xml'], 'text/xml');
+    doc.querySelectorAll('si').forEach(si => {
+      let txt = '';
+      si.querySelectorAll('t').forEach(t => txt += t.textContent || '');
+      sst.push(txt);
+    });
+  }
+  if (!entries['xl/worksheets/sheet1.xml']) throw new Error('Worksheet sheet1.xml not found');
+  const sdoc = parser.parseFromString(entries['xl/worksheets/sheet1.xml'], 'text/xml');
+  const rows = [];
+  sdoc.querySelectorAll('sheetData > row').forEach(rowEl => {
+    const vals = [];
+    rowEl.querySelectorAll('c').forEach(c => {
+      const t = c.getAttribute('t');
+      const v = c.querySelector('v');
+      const isEl = c.querySelector('is');
+      if (t === 's' && v) vals.push(sst[parseInt(v.textContent, 10)] || '');
+      else if (t === 'inlineStr' && isEl) {
+        let s = ''; isEl.querySelectorAll('t').forEach(x => s += x.textContent || '');
+        vals.push(s);
+      } else if (v) vals.push(v.textContent || '');
+      else vals.push('');
+    });
+    rows.push(vals);
+  });
+  return rows;
+}
+
+function extractTimestampFromName(name) {
+  const m = name.match(/(20\d{2})[-_]?(\d{2})[-_]?(\d{2})[-_ T]?(\d{2})?:?(\d{2})?:?(\d{2})?/);
+  if (m) {
+    const [, y, mo, d, h='00', mi='00', s='00'] = m;
+    return {
+      sortKey: `${y}${mo}${d}${h}${mi}${s}`,
+      label: h !== '00' || mi !== '00' ? `${y}-${mo}-${d} ${h}:${mi}` : `${y}-${mo}-${d}`
+    };
+  }
+  return { sortKey: name, label: name.replace(/\.(csv|xlsx|txt)$/i, '').slice(0, 22) };
+}
+
+function excelSerialToLabel(num) {
+  if (isNaN(num) || num < 35000 || num > 70000) return null;
+  const ms = Math.round((num - 25569) * 86400 * 1000);
+  const dt = new Date(ms);
+  const p = v => String(v).padStart(2, '0');
+  const y = dt.getUTCFullYear(), mo = p(dt.getUTCMonth()+1), d = p(dt.getUTCDate());
+  const h = p(dt.getUTCHours()), mi = p(dt.getUTCMinutes()), s = p(dt.getUTCSeconds());
+  return { sortKey: `${y}${mo}${d}${h}${mi}${s}`, label: `${y}-${mo}-${d} ${h}:${mi}` };
+}
+
+function parseRowsToSurvey(rows, filename) {
+  const A = [], B = [];
+  let mode = 'A';
+  let tsObj = extractTimestampFromName(filename);
+
+  if (rows.length > 0 && rows[0].length === 1) {
+    const ser = excelSerialToLabel(parseFloat(rows[0][0]));
+    if (ser) tsObj = ser;
+  }
+
+  for (const cols of rows) {
+    if (!cols || cols.length === 0) continue;
+    const c0 = String(cols[0] || '').trim();
+    const c1 = String(cols[1] || '').trim();
+    if (!c0) continue;
+    if (c0.toUpperCase() === 'A' && !c1) { mode = 'A'; continue; }
+    if (c0.toUpperCase() === 'B' && !c1) { mode = 'B'; continue; }
+    if (c0.toLowerCase() === 'depth') {
+      if (c1.toUpperCase().startsWith('B')) mode = 'B';
+      else if (c1.toUpperCase().startsWith('A')) mode = 'A';
+      continue;
+    }
+    const d = parseFloat(c0), v0 = parseFloat(cols[1]), v180 = parseFloat(cols[2]);
+    if (!isNaN(d) && !isNaN(v0) && !isNaN(v180)) {
+      (mode === 'A' ? A : B).push({ depth: d, v0, v180 });
+    }
+  }
+  if (A.length === 0) throw new Error(`未识别到有效滑动测斜原始列 (Depth, A0, A180): ${filename}`);
+  const step = A.length >= 2 ? Math.round(Math.abs(A[1].depth - A[0].depth) * 1000) / 1000 : 0.5;
+  return {
+    id: Math.random().toString(36).slice(2, 9),
+    name: filename,
+    label: tsObj.label,
+    sortKey: tsObj.sortKey,
+    A, B, step,
+    enabled: true,
+    applyFix: false
+  };
+}
+
+function parseCSVTextToRows(text) {
+  return text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n')
+    .filter(l => l.trim().length > 0)
+    .map(l => l.split(',').map(c => c.trim().replace(/^"|"$/g, '')));
+}
+
+function computeSingleAxis(rawArr, scale) {
+  const n = rawArr.length;
+  const rows = rawArr.map(r => {
+    const checksum = r.v0 + r.v180;
+    const diff = r.v0 - r.v180;
+    const single = (diff / 2) * scale;
+    return { depth: r.depth, v0: r.v0, v180: r.v180, checksum, diff, single };
+  });
+  let cum = 0;
+  for (let i = n - 1; i >= 0; i--) { cum += rows[i].single; rows[i].profile = cum; }
+  let cumK = 0;
+  for (let i = 0; i < n; i++) { cumK -= rows[i].single; rows[i].profileK = cumK; }
+  for (let i = 0; i < n; i++) rows[i].revSingle = i < n - 1 ? rows[i].profile - rows[i+1].profile : rows[i].profile;
+  const cs = rows.map(r => r.checksum);
+  const csMean = cs.reduce((a,b)=>a+b,0) / n;
+  const csMax = Math.max(...cs), csMin = Math.min(...cs);
+  return { rows, csMean, csMax, csMin, csSpread: csMax - csMin };
+}
+
+function linearFit(ys) {
+  const n = ys.length;
+  const xs = ys.map((_, i) => i + 1);
+  const mx = xs.reduce((a,b)=>a+b,0) / n;
+  const my = ys.reduce((a,b)=>a+b,0) / n;
+  let sxx = 0, sxy = 0, syy = 0;
+  for (let i = 0; i < n; i++) {
+    sxx += (xs[i] - mx) ** 2;
+    sxy += (xs[i] - mx) * (ys[i] - my);
+    syy += (ys[i] - my) ** 2;
+  }
+  const slope = sxx > 0 ? sxy / sxx : 0;
+  const intercept = my - slope * mx;
+  const rsq = (sxx > 0 && syy > 0) ? (sxy ** 2) / (sxx * syy) : 0;
+  return { slope, intercept, rsq };
+}
+
+function computePair(raw1, raw2, scale) {
+  const c1 = computeSingleAxis(raw1, scale);
+  const c2 = computeSingleAxis(raw2, scale);
+  const n = Math.min(c1.rows.length, c2.rows.length);
+  const merged = [];
+  for (let i = 0; i < n; i++) {
+    const r1 = c1.rows[i], r2 = c2.rows[i];
+    merged.push({
+      depth: r1.depth,
+      s1_0: r1.v0, s1_180: r1.v180, s1_cs: r1.checksum, s1_single: r1.single, s1_prof: r1.profile,
+      s2_0: r2.v0, s2_180: r2.v180, s2_cs: r2.checksum, s2_single: r2.single, s2_prof: r2.profile,
+      d_single: r2.single - r1.single,
+      d_prof: r2.profile - r1.profile
+    });
+  }
+  const { slope, intercept, rsq } = linearFit(merged.map(r => r.d_prof));
+  let cc = 0;
+  for (let i = n - 1; i >= 0; i--) {
+    merged[i].s2_single_corr = merged[i].s2_single + slope;
+    cc += merged[i].s2_single_corr;
+    merged[i].s2_prof_corr = cc;
+    merged[i].resid = merged[i].s2_prof_corr - merged[i].s1_prof;
+    merged[i].trend = slope * (i + 1) + intercept;
+  }
+  const maxBefore = Math.max(...merged.map(r => Math.abs(r.d_prof)));
+  const maxAfter = Math.max(...merged.map(r => Math.abs(r.resid)));
+  const meanSingleDiff = merged.reduce((a,r)=>a+r.d_single,0) / n;
+  return {
+    rows: merged, c1, c2, slope, intercept, rsq,
+    topBefore: merged[0].d_prof, topAfter: merged[0].resid,
+    maxBefore, maxAfter, meanSingleDiff
+  };
+}
+
+
+function getLimits() {
+  const dispLimit = Math.max(0.5, parseFloat(document.getElementById('inp-disp-lim')?.value) || 10);
+  const csALimit = Math.max(0.2, parseFloat(document.getElementById('inp-csa-lim')?.value) || 2.5);
+  const csBLimit = Math.max(0.2, parseFloat(document.getElementById('inp-csb-lim')?.value) || 3.5);
+  const activeCsLimit = state.axis === 'A' ? csALimit : csBLimit;
+  const activeCsWarn = +(activeCsLimit * 0.45).toFixed(2);
+  const dispWarn = +(dispLimit * 0.5).toFixed(1);
+  return { dispLimit, dispWarn, csALimit, csBLimit, activeCsLimit, activeCsWarn };
+}
+
+function fmt(v, d=3) { return Number(v).toFixed(d); }
+
+function buildHorizontalChart({ title, sub, xs, series, trendline, yLabel, xLabel, outlierMask, extraControlHtml='' }) {
+  const W = 440, H = 270;
+  const pad = { t: 18, r: 18, b: 38, l: 52 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+  let allY = [];
+  series.forEach(s => allY.push(...s.ys));
+  if (trendline) allY.push(...trendline.ys);
+  let yMin = Math.min(...allY), yMax = Math.max(...allY);
+  if (yMin === yMax) { yMin -= 1; yMax += 1; }
+  const yPad = (yMax - yMin) * 0.12;
+  yMin -= yPad; yMax += yPad;
+
+  const n = xs.length;
+  const xPos = i => pad.l + (n > 1 ? (i / (n - 1)) * pw : pw / 2);
+  const yPos = v => pad.t + ph - ((v - yMin) / (yMax - yMin)) * ph;
+
+  let grid = '';
+  for (let t = 0; t <= 5; t++) {
+    const val = yMin + (t / 5) * (yMax - yMin);
+    const y = yPos(val);
+    grid += `<line x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}" stroke="#E6ECF0"/>`;
+    grid += `<text x="${pad.l-6}" y="${y+3.5}" text-anchor="end" font-size="10" fill="#6B7A84">${Math.abs(val)>=100?val.toFixed(0):val.toFixed(1)}</text>`;
+  }
+  if (yMin < 0 && yMax > 0) {
+    const y0 = yPos(0);
+    grid += `<line x1="${pad.l}" y1="${y0}" x2="${W-pad.r}" y2="${y0}" stroke="#9FB0BC" stroke-width="1.2" stroke-dasharray="3,3"/>`;
+  }
+  const stepX = Math.max(1, Math.ceil(n / 8));
+  for (let i = 0; i < n; i += stepX) {
+    grid += `<text x="${xPos(i)}" y="${H-pad.b+14}" text-anchor="middle" font-size="10" fill="#6B7A84">${xs[i]}</text>`;
+  }
+  if ((n - 1) % stepX !== 0) {
+    grid += `<text x="${xPos(n-1)}" y="${H-pad.b+14}" text-anchor="middle" font-size="10" fill="#6B7A84">${xs[n-1]}</text>`;
+  }
+
+  let paths = '';
+  series.forEach(s => {
+    const pts = s.ys.map((v, i) => `${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(' ');
+    paths += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width||2.1}" ${s.dash?'stroke-dasharray="5,4"':''} points="${pts}"/>`;
+    if (!s.noDots) {
+      s.ys.forEach((v, i) => {
+        const isBad = outlierMask && s.highlightOutliers && outlierMask[i];
+        paths += `<circle cx="${xPos(i).toFixed(1)}" cy="${yPos(v).toFixed(1)}" r="${isBad?4.2:2.6}" fill="${isBad?'#C92A2A':s.color}" stroke="#FFF" stroke-width="0.8" class="pt-dot" data-tip="${xs[i]} | ${s.name}: ${v.toFixed(3)}"/>`;
+      });
+    }
+  });
+
+  let tlSvg = '';
+  if (trendline) {
+    const pts = trendline.ys.map((v, i) => `${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(' ');
+    tlSvg += `<polyline fill="none" stroke="#F15A24" stroke-width="2" stroke-dasharray="6,4" points="${pts}"/>`;
+    tlSvg += `<rect x="${W-pad.r-154}" y="${pad.t+4}" width="150" height="34" rx="5" fill="rgba(255,255,255,0.93)" stroke="#FAD3C0"/>`;
+    tlSvg += `<text x="${W-pad.r-79}" y="${pad.t+18}" text-anchor="middle" font-size="10.2" font-weight="700" fill="#B84214">${trendline.eq}</text>`;
+    tlSvg += `<text x="${W-pad.r-79}" y="${pad.t+32}" text-anchor="middle" font-size="10.2" font-weight="700" fill="#B84214">${trendline.r2}</text>`;
+  }
+
+  const leg = series.map(s => `<span class="leg-item"><span class="${s.dash?'leg-dash':'leg-line'}" style="${s.dash?'border-color':'background'}:${s.color}"></span>${s.name}</span>`).join('')
+    + (trendline ? `<span class="leg-item"><span class="leg-dash" style="border-color:#F15A24"></span>${trendline.name}</span>` : '');
+
+  return `<div class="chart-card">
+    <div class="chart-head"><div><div class="chart-title">${title}</div><div class="chart-sub">${sub}</div></div>${extraControlHtml}</div>
+    <div class="chart-svg-wrap"><svg viewBox="0 0 ${W} ${H}">
+      <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H-pad.b}" stroke="#CBD4DB"/>
+      <line x1="${pad.l}" y1="${H-pad.b}" x2="${W-pad.r}" y2="${H-pad.b}" stroke="#CBD4DB"/>
+      ${grid}${paths}${tlSvg}
+      <text x="${pad.l+pw/2}" y="${H-5}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4A5A64">${xLabel}</text>
+      <text x="14" y="${pad.t+ph/2}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4A5A64" transform="rotate(-90 14 ${pad.t+ph/2})">${yLabel}</text>
+    </svg></div>
+    <div class="chart-legend">${leg}</div>
+  </div>`;
+}
+
+function buildVerticalProfileChart({ title, sub, depths, series, xLabel, yLabel, outlierMask, extraControlHtml='' }) {
+  const W = 440, H = 310;
+  const pad = { t: 26, r: 22, b: 36, l: 50 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+  let allX = [];
+  series.forEach(s => allX.push(...s.vals));
+  let xMin = Math.min(...allX, 0), xMax = Math.max(...allX, 0);
+  if (xMin === xMax) { xMin -= 1; xMax += 1; }
+  const xPad = (xMax - xMin) * 0.12;
+  xMin -= xPad; xMax += xPad;
+
+  const dMin = Math.min(...depths), dMax = Math.max(...depths);
+  const dSpan = dMax - dMin || 1;
+  const xPos = v => pad.l + ((v - xMin) / (xMax - xMin)) * pw;
+  const yPos = d => pad.t + ((d - dMin) / dSpan) * ph;
+
+  let grid = '';
+  for (let t = 0; t <= 4; t++) {
+    const val = xMin + (t / 4) * (xMax - xMin);
+    const x = xPos(val);
+    grid += `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${H-pad.b}" stroke="#E6ECF0"/>`;
+    grid += `<text x="${x}" y="${pad.t-7}" text-anchor="middle" font-size="10" fill="#6B7A84">${Math.abs(val)>=100?val.toFixed(0):val.toFixed(1)}</text>`;
+  }
+  const x0 = xPos(0);
+  grid += `<line x1="${x0}" y1="${pad.t}" x2="${x0}" y2="${H-pad.b}" stroke="#9FB0BC" stroke-width="1.3" stroke-dasharray="3,3"/>`;
+
+  const yTicks = 6;
+  for (let t = 0; t <= yTicks; t++) {
+    const d = dMin + (t / yTicks) * dSpan;
+    const y = yPos(d);
+    grid += `<line x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}" stroke="#E6ECF0"/>`;
+    grid += `<text x="${pad.l-6}" y="${y+3.5}" text-anchor="end" font-size="10" fill="#6B7A84">${d.toFixed(dSpan<15?1:0)}</text>`;
+  }
+
+  let paths = '';
+  series.forEach(s => {
+    const pts = s.vals.map((v, i) => `${xPos(v).toFixed(1)},${yPos(depths[i]).toFixed(1)}`).join(' ');
+    paths += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width||2.0}" ${s.dash?'stroke-dasharray="5,4"':''} points="${pts}"/>`;
+    if (!s.noDots) {
+      const dotStep = depths.length > 50 ? 2 : 1;
+      s.vals.forEach((v, i) => {
+        const isBad = outlierMask && s.highlightOutliers && outlierMask[i];
+        if (!isBad && i % dotStep !== 0 && i !== depths.length - 1) return;
+        paths += `<circle cx="${xPos(v).toFixed(1)}" cy="${yPos(depths[i]).toFixed(1)}" r="${isBad?4.2:2.5}" fill="${isBad?'#C92A2A':s.color}" stroke="#FFF" stroke-width="0.7" class="pt-dot" data-tip="Depth ${depths[i]} | ${s.name}: ${v.toFixed(3)}"/>`;
+      });
+    }
+  });
+
+  const leg = series.map(s => `<span class="leg-item"><span class="${s.dash?'leg-dash':'leg-line'}" style="${s.dash?'border-color':'background'}:${s.color}"></span>${s.name}</span>`).join('');
+
+  return `<div class="chart-card">
+    <div class="chart-head">
+      <div><div class="chart-title">${title}</div><div class="chart-sub">${sub}</div></div>
+      ${extraControlHtml}
+    </div>
+    <div class="chart-svg-wrap"><svg viewBox="0 0 ${W} ${H}">
+      <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H-pad.b}" stroke="#CBD4DB"/>
+      <line x1="${pad.l}" y1="${pad.t}" x2="${W-pad.r}" y2="${pad.t}" stroke="#CBD4DB"/>
+      <line x1="${pad.l}" y1="${H-pad.b}" x2="${W-pad.r}" y2="${H-pad.b}" stroke="#CBD4DB"/>
+      ${grid}${paths}
+      <text x="${pad.l+pw/2}" y="${H-6}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4A5A64">${xLabel}</text>
+      <text x="14" y="${pad.t+ph/2}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4A5A64" transform="rotate(-90 14 ${pad.t+ph/2})">${yLabel}</text>
+    </svg></div>
+    <div class="chart-legend">${leg}</div>
+  </div>`;
+}
+
+function checkDepthCompatible(surveys, axis) {
+  if (surveys.length <= 1) return true;
+  const ref = (axis === 'A' ? surveys[0].A : surveys[0].B);
+  for (let i = 1; i < surveys.length; i++) {
+    const arr = (axis === 'A' ? surveys[i].A : surveys[i].B);
+    if (arr.length !== ref.length) return false;
+    if (Math.abs(arr[0].depth - ref[0].depth) > 0.01 || Math.abs(arr[arr.length-1].depth - ref[ref.length-1].depth) > 0.01) return false;
+  }
+  return true;
+}
+
+function renderAll() {
+  const isCN = state.lang === 'cn';
+  const T = I18N[state.lang];
+  const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+
+  setTxt('ui-app-title', T.appTitle); setTxt('ui-app-sub', T.appSub);
+  setTxt('btn-demo-2', T.demo2); setTxt('btn-demo-1', T.demo1); setTxt('btn-demo-m', T.demoM);
+  setTxt('btn-ref-modal', T.refBtn); setTxt('btn-ref-more', T.refMore); setTxt('btn-export', T.exportCsv); setTxt('btn-print', T.printPdf);
+  setTxt('ui-up-title', T.upTitle); setTxt('ui-up-sub', T.upSub);
+  setTxt('ui-btn-add', T.btnAdd); setTxt('ui-btn-clear', T.btnClear);
+  setTxt('ui-step-lbl', T.stepLbl); setTxt('opt-05', T.opt05); setTxt('opt-10', T.opt10);
+  setTxt('ui-orient-lbl', T.orientLbl); setTxt('opt-vert', T.optVert); setTxt('opt-horiz', T.optHoriz);
+  setTxt('ui-cs-lbl', T.csLbl); setTxt('ui-base-lbl', T.baseLbl); setTxt('ui-custom-hdr', T.customHdr); setTxt('ui-disp-lim-lbl', T.dispLimLbl); setTxt('ui-csa-lim-lbl', T.csaLimLbl); setTxt('ui-csb-lim-lbl', T.csbLimLbl); setTxt('ui-thresh-tip', T.threshTip);
+  setTxt('btn-copy', T.copyBtn); setTxt('ui-mqc-title', T.mqcTitle); setTxt('ui-mqc-hint', T.mqcHint);
+  setTxt('ui-table-title', T.tableTitle); setTxt('ui-table-hint', T.tableHint);
+  setTxt('ui-ref-title', T.refTitle); setTxt('ui-privacy', T.privacy);
+  setTxt('tab-a', T.tabA); setTxt('tab-b', T.tabB);
+
+  renderReference();
+
+  const chipsEl = document.getElementById('file-chips');
+  if (state.surveys.length === 0) {
+    chipsEl.style.display = 'none';
+    setTxt('ui-mode-pill', isCN ? '等待上传数据' : 'Waiting for Files');
+    document.getElementById('kpi-grid').innerHTML = '';
+    document.getElementById('verdict-card').innerHTML = `<div class="verdict-title">${isCN ? '请上传至少 1 份滑动测斜仪 .csv 或 .xlsx 原始文件，或点击右上角示例按钮快速体验。' : 'Upload 1+ sliding inclinometer .csv / .xlsx files or click a demo button above.'}</div>`;
+    document.getElementById('charts-grid').innerHTML = '';
+    document.getElementById('data-table').innerHTML = '';
+    document.getElementById('multi-qc-card').style.display = 'none';
+    document.getElementById('mismatch-banner').style.display = 'none';
+    document.getElementById('base-select-wrap').style.display = 'none';
+    return;
+  }
+
+  const ax = state.axis;
+  const compatible = checkDepthCompatible(state.surveys, ax);
+  const effectiveMode = !compatible ? 'single' : (state.surveys.length === 1 ? 'single' : (state.surveys.length === 2 ? 'dual' : 'multi'));
+
+  if (state.activeSingleIdx >= state.surveys.length) state.activeSingleIdx = 0;
+
+  chipsEl.style.display = 'flex';
+  chipsEl.innerHTML = state.surveys.map((s, idx) => {
+    const arr = ax === 'A' ? s.A : s.B;
+    const isSel = effectiveMode === 'single' && idx === state.activeSingleIdx;
+    const isBase = effectiveMode !== 'single' && idx === 0;
+    const cls = isSel ? 'selected-single' : (isBase ? 'active-base' : '');
+    const clickAttr = !compatible ? `onclick="state.activeSingleIdx=${idx};renderAll();" style="cursor:pointer"` : '';
+    return `<div class="chip ${cls}" ${clickAttr}>
+      <span class="chip-idx">#${idx+1}</span>
+      <span>${s.name}</span>
+      <span class="chip-meta">(${arr.length} pts · ${s.step}m)</span>
+      <button class="chip-x" onclick="event.stopPropagation();removeSurvey(${idx})" title="Remove">×</button>
+    </div>`;
+  }).join('');
+
+  const mb = document.getElementById('mismatch-banner');
+  if (!compatible) {
+    mb.style.display = 'flex';
+    const desc = state.surveys.map((s,i)=>`#${i+1} ${s.name} (${s.A.length}pts)`).join(' vs ');
+    mb.innerHTML = isCN
+      ? `<div>⚠️ <b>检测到不同深度序列的测孔（无法直接相减）：</b>${desc}。已自动切换为<b>单孔独立质控模式</b>，点击上方文件标签即可自由切换查看每个测孔！</div>`
+      : `<div>⚠️ <b>Different borehole depths detected (cannot subtract):</b> ${desc}. Switched to <b>Single-Hole QC Mode</b> — click any file chip above to inspect each borehole individually.</div>`;
+  } else {
+    mb.style.display = 'none';
+  }
+
+  setTxt('ui-mode-pill', effectiveMode === 'single' ? T.mode1 : (effectiveMode === 'dual' ? T.mode2 : `${T.modeM} (${state.surveys.length})`));
+
+  const bWrap = document.getElementById('base-select-wrap');
+  const bSel = document.getElementById('base-mode');
+  if (effectiveMode === 'multi') {
+    bWrap.style.display = 'inline-flex';
+    const prevVal = bSel.value || '0';
+    let opts = state.surveys.map((s, i) => `<option value="${i}">#${i+1} ${s.label}</option>`).join('');
+    opts += `<option value="avg2">${isCN ? '前 2 期均值 (#1+#2)/2' : 'Avg First 2 (#1+#2)/2'}</option>`;
+    bSel.innerHTML = opts;
+    bSel.value = [...bSel.options].some(o => o.value === prevVal) ? prevVal : '0';
+  } else {
+    bWrap.style.display = 'none';
+  }
+
+  const scale = document.getElementById('step-mode').value === '1.0' ? 2.0 : 1.0;
+  const orient = document.getElementById('chart-orient').value;
+  const thresh = parseFloat(document.getElementById('cs-thresh').value);
+
+  document.getElementById('multi-qc-card').style.display = effectiveMode === 'multi' ? 'block' : 'none';
+
+  if (effectiveMode === 'single') renderSingleMode(state.surveys[state.activeSingleIdx], scale, orient, thresh);
+  else if (effectiveMode === 'dual') renderDualMode(state.surveys[0], state.surveys[1], scale, orient, thresh);
+  else renderMultiMode(state.surveys, scale, orient, thresh, bSel.value);
+
+  bindTooltips();
+}
+
+function renderSingleMode(survey, scale, orient, thresh) {
+  const isCN = state.lang === 'cn', ax = state.axis;
+  const raw = ax === 'A' ? survey.A : survey.B;
+  const res = computeSingleAxis(raw, scale);
+  const outlierMask = res.rows.map(r => Math.abs(r.checksum - res.csMean) > thresh);
+  const outliers = res.rows.filter((_, i) => outlierMask[i]);
+  const lim = getLimits();
+  const spreadSt = res.csSpread <= lim.activeCsWarn ? 'ok' : (res.csSpread <= lim.activeCsLimit ? 'warn' : 'bad');
+  const meanSt = Math.abs(res.csMean) <= 2.0 ? 'ok' : (Math.abs(res.csMean) <= 4.0 ? 'warn' : 'bad');
+
+  document.getElementById('kpi-grid').innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">${isCN ? '孔深范围 / 测点数' : 'Depth Range / Stations'}</div>
+      <div class="kpi-val">${raw[0].depth} ~ ${raw[raw.length-1].depth} m</div>
+      <div class="kpi-sub">${raw.length} pts · ${isCN ? `文件步距 ${survey.step}m` : `Step ${survey.step}m`}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">${isCN ? `${ax} 轴孔口管型` : `${ax}-Axis Top Profile`}</div>
+      <div class="kpi-val">${fmt(res.rows[0].profile, 2)} mm</div>
+      <div class="kpi-sub">${isCN ? `孔底首段: ${fmt(res.rows[res.rows.length-1].profile, 3)} mm` : `Bottom: ${fmt(res.rows[res.rows.length-1].profile, 3)} mm`}</div>
+    </div>
+    <div class="kpi-card ${meanSt}">
+      <div class="kpi-label">${isCN ? '校验和均值 (2×零偏)' : 'Checksum Mean'}</div>
+      <div class="kpi-val">${fmt(res.csMean, 2)}</div>
+      <div class="kpi-sub">${isCN ? '越近 0 越好 (±1.5 内优)' : 'Closer to 0 is better'}</div>
+    </div>
+    <div class="kpi-card ${spreadSt}">
+      <div class="kpi-label">${isCN ? '校验和极差 (Max−Min)' : 'Checksum Spread'}</div>
+      <div class="kpi-val">${fmt(res.csSpread, 2)}</div>
+      <div class="kpi-sub">${fmt(res.csMin, 2)} ~ ${fmt(res.csMax, 2)} (${isCN?'上限':'Max'} ${lim.activeCsLimit})</div>
+    </div>
+    <div class="kpi-card ${outliers.length===0?'ok':'bad'}">
+      <div class="kpi-label">${isCN ? `超阈异常点 (>±${thresh})` : `Outliers (>±${thresh})`}</div>
+      <div class="kpi-val">${outliers.length}</div>
+      <div class="kpi-sub">${outliers.length ? 'Depth: ' + outliers.slice(0,6).map(r=>r.depth).join(', ') + (outliers.length>6?'...':'') : (isCN ? '全孔平稳无跳变' : 'Steady across hole')}</div>
+    </div>
+  `;
+
+  const vc = document.getElementById('verdict-card');
+  vc.className = 'verdict-card ' + spreadSt;
+  const pillCls = spreadSt === 'ok' ? 'pill-ok' : (spreadSt === 'warn' ? 'pill-warn' : 'pill-bad');
+  const pillTxt = isCN
+    ? (spreadSt==='ok' ? '绿灯 · 单期质控优良' : (spreadSt==='warn' ? '黄灯 · 局部波动需核查' : '红灯 · 校验和明显跳变，建议排查/复测'))
+    : (spreadSt==='ok' ? 'PASS · Steady Single-Pass QC' : (spreadSt==='warn' ? 'CAUTION · Local Fluctuation' : 'ALERT · High Checksum Spread'));
+
+  const pts = isCN ? [
+    `<b>测孔概览（${survey.name}）：</b>共 <b>${raw.length}</b> 个测点（${raw[0].depth} ~ ${raw[raw.length-1].depth} m，文件步距 ${survey.step} m）。${ax} 轴孔口管型 <b>${fmt(res.rows[0].profile, 3)} mm</b> 反映测斜管初始形态（非土体位移）。`,
+    `<b>校验和质量诊断：</b>${ax} 轴均值 <b>${fmt(res.csMean, 2)}</b>、极差 <b>${fmt(res.csSpread, 2)}</b>。${outliers.length > 0 ? `共有 <b>${outliers.length}</b> 个测点超 ±${thresh} 警示线（Depth: ${outliers.map(r=>r.depth).join(', ')}），建议重点核查这些深度的测斜管接头、0°/180° 对深精度及判稳时间。` : '全孔校验和高度平稳，正反测质量优秀，可直接用于建基准。'}`,
+    survey.step >= 1.0 ? `<b>步距提示：</b>检测到 Depth 步距为 <b>${survey.step} m</b>（非标准 0.5 m 轮距），请在上方核对“标距换算”是否应选 1.0 m (2× N_Profile)。` : `<b>下一步：</b>可继续拖入同孔第 2 期（或 3~30 期）文件，自动解锁两期线性修正与多期位移演进分析。`
+  ] : [
+    `<b>Borehole Overview (${survey.name}):</b> <b>${raw.length}</b> stations (${raw[0].depth}–${raw[raw.length-1].depth} m, step ${survey.step} m). ${ax}-axis top profile (<b>${fmt(res.rows[0].profile, 3)} mm</b>) shows initial casing geometry.`,
+    `<b>Checksum QC:</b> Mean <b>${fmt(res.csMean, 2)}</b>, Spread <b>${fmt(res.csSpread, 2)}</b>. ${outliers.length > 0 ? `<b>${outliers.length}</b> outlier(s) exceed ±${thresh} (Depth: ${outliers.map(r=>r.depth).join(', ')}) — inspect casing joints, 0°/180° depth alignment, and stabilization pause.` : 'Checksum is rock-steady across all depths — ready as a clean baseline.'}`,
+    survey.step >= 1.0 ? `<b>Step Notice:</b> Detected step is <b>${survey.step} m</b> (standard probe wheelbase is 0.5 m). Verify whether 1.0 m (2× N_Profile) scaling applies.` : `<b>Next Step:</b> Drop a 2nd survey (or 3–30+ surveys) of the same borehole to unlock Modules 2 & 3 or Multi-Survey tracking.`
+  ];
+  vc.innerHTML = `<div class="verdict-head"><div class="verdict-title">${isCN ? `${ax} 轴单期质控自动诊断` : `${ax}-Axis Single-Pass QC Diagnosis`}</div><span class="verdict-pill ${pillCls}">${pillTxt}</span></div><ul class="verdict-list">${pts.map(p=>`<li>${p}</li>`).join('')}</ul>`;
+  state.lastSummaryText = pts.map(p => p.replace(/<[^>]+>/g, '')).join('\n');
+
+  const cg = document.getElementById('charts-grid');
+  cg.className = 'charts-grid cols-2';
+  const depths = res.rows.map(r => r.depth);
+  if (orient === 'vertical') {
+    cg.innerHTML =
+      buildVerticalProfileChart({
+        title: isCN ? `${ax} 轴 · 校验和竖向分布 (${ax}0+${ax}180)` : `${ax}-Axis · Checksum Profile`,
+        sub: isCN ? `上孔口、下孔底（红点 = 偏离均值超 ±${thresh}）` : `Top=collar, Bottom=base (red = >±${thresh})`,
+        depths,
+        series: [
+          { name: isCN ? '校验和' : 'Checksum', vals: res.rows.map(r=>r.checksum), color: '#2B5C8F', highlightOutliers: true },
+          { name: isCN ? `均值 (${fmt(res.csMean,2)})` : `Mean (${fmt(res.csMean,2)})`, vals: res.rows.map(()=>res.csMean), color: '#F15A24', dash: true, noDots: true }
+        ],
+        outlierMask,
+        xLabel: isCN ? '校验和 (mm)' : 'Checksum (mm)',
+        yLabel: isCN ? '深度 Depth (m)' : 'Depth (m)'
+      }) +
+      buildVerticalProfileChart({
+        title: isCN ? `${ax} 轴 · 孔底固定管型剖面 (${scale===2?'N_Profile':'Profile'})` : `${ax}-Axis · Bottom-Fixed Casing Profile`,
+        sub: isCN ? '岩土标准竖向视角：还原测斜管空间形态' : 'Standard vertical borehole view',
+        depths,
+        series: [{ name: scale===2?'N_Profile':'Profile', vals: res.rows.map(r=>r.profile), color: '#2C3A42' }],
+        xLabel: isCN ? '累计偏移 (mm)' : 'Cumulative Offset (mm)',
+        yLabel: isCN ? '深度 Depth (m)' : 'Depth (m)'
+      });
+  } else {
+    cg.innerHTML =
+      buildHorizontalChart({
+        title: isCN ? `${ax} 轴 · 校验和质控曲线` : `${ax}-Axis · Checksum QC`,
+        sub: isCN ? `红点 = 偏离均值超 ±${thresh}` : `Red dots = >±${thresh} from mean`,
+        xs: depths,
+        series: [
+          { name: isCN ? '校验和' : 'Checksum', ys: res.rows.map(r=>r.checksum), color: '#2B5C8F', highlightOutliers: true },
+          { name: isCN ? `均值 (${fmt(res.csMean,2)})` : `Mean`, ys: res.rows.map(()=>res.csMean), color: '#F15A24', dash: true, noDots: true }
+        ],
+        outlierMask,
+        yLabel: isCN ? '校验和 (mm)' : 'Checksum (mm)',
+        xLabel: isCN ? 'Depth (m)' : 'Depth (m)'
+      }) +
+      buildHorizontalChart({
+        title: isCN ? `${ax} 轴 · 孔底固定管型 (${scale===2?'N_Profile':'Profile'})` : `${ax}-Axis · Bottom-Fixed Profile`,
+        sub: isCN ? '孔底基准 = 0' : 'Bottom reference = 0',
+        xs: depths,
+        series: [{ name: scale===2?'N_Profile':'Profile', ys: res.rows.map(r=>r.profile), color: '#2C3A42' }],
+        yLabel: isCN ? '累计偏移 (mm)' : 'Offset (mm)',
+        xLabel: isCN ? 'Depth (m)' : 'Depth (m)'
+      });
+  }
+
+  const ths = isCN
+    ? ['Depth', `${ax}0`, `${ax}180`, `${ax}0+${ax}180 (校验和)`, `${ax}0-${ax}180 (差值)`, '单点值', scale===2?'N_Profile':'Profile (孔底)', scale===2?'N_ProfileK':'ProfileK (孔口)', '反算校验']
+    : ['Depth', `${ax}0`, `${ax}180`, 'Checksum', 'Diff', 'Interval', scale===2?'N_Profile':'Profile', scale===2?'N_ProfileK':'ProfileK', 'Rev Check'];
+  let html = `<thead><tr>${ths.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`;
+  res.rows.forEach((r, idx) => {
+    html += `<tr><td>${r.depth}</td><td>${fmt(r.v0,2)}</td><td>${fmt(r.v180,2)}</td><td class="${outlierMask[idx]?'hl-err':''}">${fmt(r.checksum,2)}</td><td>${fmt(r.diff,2)}</td><td>${fmt(r.single,3)}</td><td class="hl-prof">${fmt(r.profile,3)}</td><td>${fmt(r.profileK,3)}</td><td>${fmt(r.revSingle,3)}</td></tr>`;
+  });
+  document.getElementById('data-table').innerHTML = html + '</tbody>';
+}
+
+function renderDualMode(s1, s2, scale, orient, thresh) {
+  const isCN = state.lang === 'cn', ax = state.axis;
+  const raw1 = ax === 'A' ? s1.A : s1.B, raw2 = ax === 'A' ? s2.A : s2.B;
+  const res = computePair(raw1, raw2, scale);
+  const maxSpread = Math.max(res.c1.csSpread, res.c2.csSpread);
+  const lim = getLimits();
+  const spreadSt = maxSpread <= lim.activeCsWarn ? 'ok' : (maxSpread <= lim.activeCsLimit ? 'warn' : 'bad');
+  const rsqSt = res.rsq >= 0.90 ? 'warn' : (Math.abs(res.topBefore) <= 2.0 ? 'ok' : 'bad');
+  const residSt = res.maxAfter <= 1.5 ? 'ok' : (res.maxAfter <= 3.0 ? 'warn' : 'bad');
+
+  document.getElementById('kpi-grid').innerHTML = `
+    <div class="kpi-card ${spreadSt}">
+      <div class="kpi-label">${isCN ? '校验和极差 (S1 / S2)' : 'Checksum Spread (S1/S2)'}</div>
+      <div class="kpi-val">${fmt(res.c1.csSpread,2)} / ${fmt(res.c2.csSpread,2)}</div>
+      <div class="kpi-sub">${isCN ? `均值: ${fmt(res.c1.csMean,2)} / ${fmt(res.c2.csMean,2)}` : `Mean: ${fmt(res.c1.csMean,2)} / ${fmt(res.c2.csMean,2)}`}</div>
+    </div>
+    <div class="kpi-card ${Math.abs(res.topBefore)<=2?'ok':'warn'}">
+      <div class="kpi-label">${isCN ? '修正前顶端差值 (P₂−P₁)' : 'Top Diff Before (P₂−P₁)'}</div>
+      <div class="kpi-val">${res.topBefore>=0?'+':''}${fmt(res.topBefore,3)} mm</div>
+      <div class="kpi-sub">${isCN ? `单点均值差: ${fmt(res.meanSingleDiff,3)} mm/点` : `Avg step diff: ${fmt(res.meanSingleDiff,3)} mm`}</div>
+    </div>
+    <div class="kpi-card warn">
+      <div class="kpi-label">${isCN ? '线性斜率 k (SLOPE)' : 'Linear Slope k (SLOPE)'}</div>
+      <div class="kpi-val">${fmt(res.slope,4)}</div>
+      <div class="kpi-sub">${isCN ? `截距 b = ${fmt(res.intercept,3)}` : `Intercept b = ${fmt(res.intercept,3)}`}</div>
+    </div>
+    <div class="kpi-card ${rsqSt}">
+      <div class="kpi-label">${isCN ? '决定系数 R² (RSQ)' : 'R-Squared R² (RSQ)'}</div>
+      <div class="kpi-val">${fmt(res.rsq,4)}</div>
+      <div class="kpi-sub">${isCN ? (res.rsq>=0.9?'≥0.90 高度线性相关':'<0.90 非线性/波动') : (res.rsq>=0.9?'≥0.90 High linearity':'<0.90 Low linearity')}</div>
+    </div>
+    <div class="kpi-card ${residSt}">
+      <div class="kpi-label">${isCN ? '修正后顶端残差 (P₂′−P₁)' : 'Top Residual After'}</div>
+      <div class="kpi-val">${res.topAfter>=0?'+':''}${fmt(res.topAfter,3)} mm</div>
+      <div class="kpi-sub">${isCN ? `全段最大残差: ${fmt(res.maxAfter,3)} mm` : `Max |residual|: ${fmt(res.maxAfter,3)} mm`}</div>
+    </div>
+  `;
+
+  let overall = 'ok', pillCN = '绿灯 · 数据优质 / 重合良好', pillEN = 'PASS · Quality Verified';
+  if (maxSpread > lim.activeCsLimit) { overall = 'bad'; pillCN = `红灯 · ${ax}轴校验和极差超上限 (${lim.activeCsLimit} mm)，先复测`; pillEN = `ALERT · ${ax}-Axis CS Spread > ${lim.activeCsLimit} mm`; }
+  else if (Math.abs(res.topBefore) > 2.0 && res.rsq < 0.75) { overall = 'bad'; pillCN = '红灯 · R² 偏低，严禁强行线性修正'; pillEN = 'ALERT · Low R² — Do NOT Force Linear Fix'; }
+  else if (Math.abs(res.topBefore) > 2.0 && res.rsq >= 0.90) { overall = 'warn'; pillCN = '绿灯 (已识别旋转偏置) · 修正后重合'; pillEN = 'LINEAR BIAS · Tight Overlap After Fix'; }
+
+  const pts = isCN ? [
+    `<b>① 单次采集稳定性：</b>第 1 期校验和极差 <b>${fmt(res.c1.csSpread,2)}</b>（均值 ${fmt(res.c1.csMean,2)}），第 2 期极差 <b>${fmt(res.c2.csSpread,2)}</b>（均值 ${fmt(res.c2.csMean,2)}）。${maxSpread<=1.0?'硬件传感器响应非常稳定。':'校验和波动偏大，建议排查现场对深与测斜管导槽。'}`,
+    `<b>② 两期线性诊断（模块二）：</b>修正前顶端差值 <b>${res.topBefore>=0?'+':''}${fmt(res.topBefore,3)} mm</b>，拟合斜率 <b>k = ${fmt(res.slope,4)}</b>、<b>R² = ${fmt(res.rsq,4)}</b>。${res.rsq>=0.90?`R² 达 ${(res.rsq*100).toFixed(2)}%，确认存在显著线性系统偏移（每点固定偏约 ${fmt(Math.abs(res.slope),3)} mm）。`:(Math.abs(res.topBefore)<=1.5?'两期本身已高度重合。':'R² 偏低，曲线非直线（局部变形或粗差），严禁强行线性修正！')}`,
+    `<b>③ 修正复核（模块三）：</b>扣掉固定斜率后，顶端残差从 <b>${fmt(res.topBefore,3)} mm</b> 降至 <b>${fmt(res.topAfter,3)} mm</b>，全段最大绝对残差仅 <b>${fmt(res.maxAfter,3)} mm</b>。`
+  ] : [
+    `<b>1. Single-Pass Stability:</b> Checksum spread S1 = <b>${fmt(res.c1.csSpread,2)}</b> (mean ${fmt(res.c1.csMean,2)}), S2 = <b>${fmt(res.c2.csSpread,2)}</b> (mean ${fmt(res.c2.csMean,2)}).`,
+    `<b>2. Linear Diagnosis (Module 2):</b> Raw top diff = <b>${res.topBefore>=0?'+':''}${fmt(res.topBefore,3)} mm</b>, slope <b>k = ${fmt(res.slope,4)}</b>, <b>R² = ${fmt(res.rsq,4)}</b>.`,
+    `<b>3. Post-Fix Verification (Module 3):</b> Top residual drops to <b>${fmt(res.topAfter,3)} mm</b> (max |residual| = <b>${fmt(res.maxAfter,3)} mm</b>).`
+  ];
+  const analogy = res.rsq >= 0.85 && Math.abs(res.topBefore) > 1.5
+    ? `<div class="analogy-strip">${isCN ? `💡 <b>通俗理解：</b>就像没归零的电子秤连称 ${res.rows.length} 袋一样的米，每袋稳稳多显约 <b>${fmt(Math.abs(res.slope),2)}</b>，累计排成笔直斜坡（R² = <b>${fmt(res.rsq,4)}</b>），扣掉固定偏置后立刻重合！<i>（现场须用孔口全站仪排除真实悬臂倾覆。）</i>` : `💡 <b>Plain Analogy:</b> Like an unzeroed scale reading ~<b>${fmt(Math.abs(res.slope),2)}</b> high on every bag across ${res.rows.length} stations (R² = <b>${fmt(res.rsq,4)}</b>). <i>(Always verify no real cantilever wall tilt.)</i>`}</div>`
+    : '';
+  const vc = document.getElementById('verdict-card');
+  vc.className = 'verdict-card ' + overall;
+  vc.innerHTML = `<div class="verdict-head"><div class="verdict-title">${isCN ? `${ax} 轴 · 双期模块 1/2/3 自动诊断` : `${ax}-Axis · Dual-Pass Modules 1–3 Assessment`}</div><span class="verdict-pill ${overall==='ok'?'pill-ok':(overall==='warn'?'pill-warn':'pill-bad')}">${isCN?pillCN:pillEN}</span></div><ul class="verdict-list">${pts.map(p=>`<li>${p}</li>`).join('')}</ul>${analogy}`;
+  state.lastSummaryText = pts.map(p => p.replace(/<[^>]+>/g, '')).join('\n');
+
+  const cg = document.getElementById('charts-grid');
+  cg.className = 'charts-grid';
+  const depths = res.rows.map(r => r.depth);
+  const ch1 = buildHorizontalChart({
+    title: isCN ? `${ax} 轴 · 两期差值与线性趋势线` : `${ax}-Axis · Profile Diff & Trendline`,
+    sub: isCN ? '蓝=修正前，橙虚=趋势线，绿=修正残差' : 'Blue=Raw, Orange=Trend, Green=Residual',
+    xs: depths,
+    series: [
+      { name: isCN ? '修正前 (P₂−P₁)' : 'Raw Diff', ys: res.rows.map(r=>r.d_prof), color: '#2B5C8F' },
+      { name: isCN ? '修正后 (P₂′−P₁)' : 'Residual', ys: res.rows.map(r=>r.resid), color: '#138A72' }
+    ],
+    trendline: {
+      name: isCN ? '线性趋势线' : 'Linear Trendline',
+      ys: res.rows.map(r=>r.trend),
+      eq: `y = ${fmt(res.slope,4)}x ${res.intercept>=0?'+':'-'} ${fmt(Math.abs(res.intercept),3)}`,
+      r2: `R² = ${fmt(res.rsq,4)}`
+    },
+    yLabel: isCN ? '差值 (mm)' : 'Diff (mm)', xLabel: 'Depth'
+  });
+
+  const ch2 = orient === 'vertical'
+    ? buildVerticalProfileChart({
+        title: isCN ? `${ax} 轴 · 修正前管型剖面 (P₁ vs P₂)` : `${ax}-Axis · Before Correction`,
+        sub: isCN ? '孔底贴合、孔口剪刀口张开 = 旋转偏置' : 'Vertical borehole comparison before fix',
+        depths,
+        series: [
+          { name: 'P₁', vals: res.rows.map(r=>r.s1_prof), color: '#2C3A42' },
+          { name: 'P₂', vals: res.rows.map(r=>r.s2_prof), color: '#F15A24' }
+        ],
+        xLabel: isCN ? '管型 (mm)' : 'Profile (mm)', yLabel: 'Depth'
+      })
+    : buildHorizontalChart({
+        title: isCN ? `${ax} 轴 · 修正前管型对比` : `${ax}-Axis · Before Correction`,
+        sub: 'P₁ vs P₂',
+        xs: depths,
+        series: [
+          { name: 'P₁', ys: res.rows.map(r=>r.s1_prof), color: '#2C3A42' },
+          { name: 'P₂', ys: res.rows.map(r=>r.s2_prof), color: '#F15A24' }
+        ],
+        yLabel: isCN ? '管型 (mm)' : 'Profile (mm)', xLabel: 'Depth'
+      });
+
+  const ch3 = orient === 'vertical'
+    ? buildVerticalProfileChart({
+        title: isCN ? `${ax} 轴 · 修正后管型剖面 (P₁ vs P₂′)` : `${ax}-Axis · After Correction`,
+        sub: isCN ? '绿虚线贴合灰蓝线 = 旋转误差已消除' : 'Vertical borehole comparison after fix',
+        depths,
+        series: [
+          { name: 'P₁', vals: res.rows.map(r=>r.s1_prof), color: '#2C3A42' },
+          { name: 'P₂′', vals: res.rows.map(r=>r.s2_prof_corr), color: '#138A72', dash: true }
+        ],
+        xLabel: isCN ? '管型 (mm)' : 'Profile (mm)', yLabel: 'Depth'
+      })
+    : buildHorizontalChart({
+        title: isCN ? `${ax} 轴 · 修正后管型对比` : `${ax}-Axis · After Correction`,
+        sub: 'P₁ vs P₂′',
+        xs: depths,
+        series: [
+          { name: 'P₁', ys: res.rows.map(r=>r.s1_prof), color: '#2C3A42' },
+          { name: 'P₂′', ys: res.rows.map(r=>r.s2_prof_corr), color: '#138A72', dash: true }
+        ],
+        yLabel: isCN ? '管型 (mm)' : 'Profile (mm)', xLabel: 'Depth'
+      });
+
+  cg.innerHTML = ch1 + ch2 + ch3;
+
+  const ths = isCN
+    ? [['Depth',''],['S1_0°','m1'],['S1_180°','m1'],['S1_校验和','m1'],['S1_单点','m1'],['S1_P₁','m1'],['S2_0°','m1'],['S2_180°','m1'],['S2_校验和','m1'],['S2_单点','m1'],['S2_P₂','m1'],['单点差','m2'],['管型差','m2'],['修正单点','m3'],['修正P₂′','m3'],['残差','m3']]
+    : [['Depth',''],['S1_0°','m1'],['S1_180°','m1'],['S1_CS','m1'],['S1_Int','m1'],['S1_P₁','m1'],['S2_0°','m1'],['S2_180°','m1'],['S2_CS','m1'],['S2_Int','m1'],['S2_P₂','m1'],['Δ₂−Δ₁','m2'],['P₂−P₁','m2'],['Corr Δ₂′','m3'],['Corr P₂′','m3'],['Resid','m3']];
+  let html = `<thead><tr>${ths.map(([h,c])=>`<th class="${c}">${h}</th>`).join('')}</tr></thead><tbody>`;
+  res.rows.forEach(r => {
+    const e1 = Math.abs(r.s1_cs - res.c1.csMean) > thresh;
+    const e2 = Math.abs(r.s2_cs - res.c2.csMean) > thresh;
+    html += `<tr><td>${r.depth}</td><td>${fmt(r.s1_0,2)}</td><td>${fmt(r.s1_180,2)}</td><td class="${e1?'hl-err':''}">${fmt(r.s1_cs,2)}</td><td>${fmt(r.s1_single,3)}</td><td class="hl-prof">${fmt(r.s1_prof,3)}</td><td>${fmt(r.s2_0,2)}</td><td>${fmt(r.s2_180,2)}</td><td class="${e2?'hl-err':''}">${fmt(r.s2_cs,2)}</td><td>${fmt(r.s2_single,3)}</td><td class="hl-prof">${fmt(r.s2_prof,3)}</td><td>${fmt(r.d_single,3)}</td><td class="hl-diff">${fmt(r.d_prof,3)}</td><td>${fmt(r.s2_single_corr,3)}</td><td class="hl-prof">${fmt(r.s2_prof_corr,3)}</td><td class="hl-diff">${fmt(r.resid,3)}</td></tr>`;
+  });
+  document.getElementById('data-table').innerHTML = html + '</tbody>';
+}
+
+function renderMultiMode(surveys, scale, orient, thresh, baseVal) {
+  const isCN = state.lang === 'cn', ax = state.axis, lim = getLimits();
+  const computed = surveys.map(s => computeSingleAxis(ax === 'A' ? s.A : s.B, scale));
+  const nPts = computed[0].rows.length;
+  const depths = computed[0].rows.map(r => r.depth);
+
+  let baseProfile;
+  if (baseVal === 'avg2' && computed.length >= 2) {
+    baseProfile = depths.map((_, i) => (computed[0].rows[i].profile + computed[1].rows[i].profile) / 2);
+  } else {
+    const bIdx = Math.min(parseInt(baseVal, 10) || 0, computed.length - 1);
+    baseProfile = computed[bIdx].rows.map(r => r.profile);
+  }
+
+  const runs = surveys.map((s, idx) => {
+    const c = computed[idx];
+    const rawDisp = c.rows.map((r, i) => r.profile - baseProfile[i]);
+    const fit = linearFit(rawDisp);
+    let finalDisp = rawDisp;
+    if (s.applyFix) {
+      let cc = 0;
+      const fixedProf = new Array(nPts);
+      for (let i = nPts - 1; i >= 0; i--) {
+        cc += c.rows[i].single + fit.slope;
+        fixedProf[i] = cc;
+      }
+      finalDisp = fixedProf.map((v, i) => v - baseProfile[i]);
+    }
+    let maxAbs = 0, maxVal = 0, maxDepth = depths[0], maxIdx = 0;
+    finalDisp.forEach((v, i) => {
+      if (Math.abs(v) > maxAbs) { maxAbs = Math.abs(v); maxVal = v; maxDepth = depths[i]; maxIdx = i; }
+    });
+    const st = c.csSpread > lim.activeCsLimit || maxAbs > lim.dispLimit ? 'bad' : (c.csSpread > lim.activeCsWarn || maxAbs > lim.dispWarn || (maxAbs > 3 && fit.rsq >= 0.9 && !s.applyFix) ? 'warn' : 'ok');
+    return { survey: s, idx, c, rawDisp, finalDisp, fit, maxAbs, maxVal, maxDepth, maxIdx, st };
+  });
+
+  const activeRuns = runs.filter(r => r.survey.enabled);
+  const latest = activeRuns[activeRuns.length - 1] || runs[runs.length - 1];
+  const worstSpread = Math.max(...activeRuns.map(r => r.c.csSpread));
+  const maxDispRun = activeRuns.reduce((best, r) => r.maxAbs > best.maxAbs ? r : best, latest);
+
+  if (state.selectedDepthIdx >= nPts) state.selectedDepthIdx = maxDispRun.maxIdx;
+
+  document.getElementById('kpi-grid').innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">${isCN ? '已载入期数 / 启用期数' : 'Total / Active Surveys'}</div>
+      <div class="kpi-val">${surveys.length} / ${activeRuns.length}</div>
+      <div class="kpi-sub">${depths[0]} ~ ${depths[nPts-1]} m (${nPts} pts)</div>
+    </div>
+    <div class="kpi-card ${maxDispRun.maxAbs<=lim.dispWarn?'ok':(maxDispRun.maxAbs<=lim.dispLimit?'warn':'bad')}">
+      <div class="kpi-label">${isCN ? '全周期最大累计位移' : 'Peak Displacement'}</div>
+      <div class="kpi-val">${maxDispRun.maxVal>=0?'+':''}${fmt(maxDispRun.maxVal, 2)} mm</div>
+      <div class="kpi-sub">${isCN ? `Depth ${maxDispRun.maxDepth} m (#${maxDispRun.idx+1}) · 预警线 ${lim.dispLimit} mm` : `Depth ${maxDispRun.maxDepth} m (#${maxDispRun.idx+1}) · Limit ${lim.dispLimit} mm`}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">${isCN ? '最新一期孔口位移' : 'Latest Collar Disp.'}</div>
+      <div class="kpi-val">${latest.finalDisp[0]>=0?'+':''}${fmt(latest.finalDisp[0], 2)} mm</div>
+      <div class="kpi-sub">${latest.survey.label}</div>
+    </div>
+    <div class="kpi-card ${worstSpread<=lim.activeCsWarn?'ok':(worstSpread<=lim.activeCsLimit?'warn':'bad')}">
+      <div class="kpi-label">${isCN ? '最大单期校验和极差' : 'Worst Checksum Spread'}</div>
+      <div class="kpi-val">${fmt(worstSpread, 2)}</div>
+      <div class="kpi-sub">${isCN ? `${ax}轴极差红线: ${lim.activeCsLimit} mm` : `${ax}-Axis Max: ${lim.activeCsLimit} mm`}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">${isCN ? '平均单期变化幅度' : 'Avg Change / Period'}</div>
+      <div class="kpi-val">${fmt(activeRuns.length>1 ? latest.finalDisp[maxDispRun.maxIdx]/(activeRuns.length-1) : 0, 2)} mm</div>
+      <div class="kpi-sub">${isCN ? `跟踪深度 Depth ${depths[state.selectedDepthIdx]} m` : `Tracked Depth ${depths[state.selectedDepthIdx]} m`}</div>
+    </div>
+  `;
+
+  const badRuns = activeRuns.filter(r => r.c.csSpread > lim.activeCsLimit);
+  const rotRuns = activeRuns.filter((r, i) => i > 0 && r.maxAbs > 2.5 && r.fit.rsq >= 0.90 && !r.survey.applyFix);
+  const overall = (badRuns.length > 0 || maxDispRun.maxAbs > lim.dispLimit) ? 'bad' : (rotRuns.length > 0 || maxDispRun.maxAbs > lim.dispWarn ? 'warn' : 'ok');
+  const pts = isCN ? [
+    `<b>① 多期演进趋势：</b>共分析 <b>${activeRuns.length}</b> 期有效数据（基准：${baseVal==='avg2'?'前2期均值':'#'+(parseInt(baseVal,10)+1)}）。全周期最大累计水平位移出现在 <b>Depth ${maxDispRun.maxDepth} m</b>，峰值 <b>${maxDispRun.maxVal>=0?'+':''}${fmt(maxDispRun.maxVal, 2)} mm</b>。`,
+    badRuns.length > 0 ? `<b>② 校验和异常期预警：</b>第 ${badRuns.map(r=>'#'+(r.idx+1)).join(', ')} 期校验和极差超 ${ax} 轴上限 (${lim.activeCsLimit} mm)，可在下方质控表中取消勾选“显示”将其临时剔除。` : `<b>② 仪器采集健康度：</b>所有启用期数的校验和极差均 ≤ ${fmt(worstSpread,2)} mm，仪器长期稳定性良好。`,
+    rotRuns.length > 0 ? `<b>③ 疑似线性旋转期提醒：</b>第 ${rotRuns.map(r=>'#'+(r.idx+1)).join(', ')} 期呈高线性度斜坡（R² ≥ 0.90），如确认非真实悬臂前倾，可在下方表格单独勾选“线性修正”。` : `<b>③ 变形形态判定：</b>当前多期位移曲线未检测到明显的纯仪器旋转异常。`
+  ] : [
+    `<b>1. Multi-Survey Progression:</b> Analyzing <b>${activeRuns.length}</b> active surveys. Peak cumulative displacement is <b>${maxDispRun.maxVal>=0?'+':''}${fmt(maxDispRun.maxVal, 2)} mm</b> at <b>Depth ${maxDispRun.maxDepth} m</b>.`,
+    badRuns.length > 0 ? `<b>2. Checksum Outlier Runs:</b> Run(s) ${badRuns.map(r=>'#'+(r.idx+1)).join(', ')} exceed ${ax}-axis limit (${lim.activeCsLimit} mm) — uncheck "Show" below to exclude bad passes.` : `<b>2. Sensor Health:</b> All active surveys maintain checksum spread ≤ ${fmt(worstSpread,2)} mm.`,
+    rotRuns.length > 0 ? `<b>3. Potential Rotation Bias:</b> Run(s) ${rotRuns.map(r=>'#'+(r.idx+1)).join(', ')} show R² ≥ 0.90 — check "Fix" below only if confirmed not real cantilever tilting.` : `<b>3. Deformation Pattern:</b> No obvious pure rotation bias detected.`
+  ];
+  const vc = document.getElementById('verdict-card');
+  vc.className = 'verdict-card ' + overall;
+  vc.innerHTML = `<div class="verdict-head"><div class="verdict-title">${isCN ? `${ax} 轴 · 多期演进监测综合诊断 (${activeRuns.length} 期)` : `${ax}-Axis · Multi-Survey Diagnosis (${activeRuns.length} Runs)`}</div><span class="verdict-pill ${overall==='ok'?'pill-ok':(overall==='warn'?'pill-warn':'pill-bad')}">${isCN?(overall==='ok'?'绿灯 · 多期稳定':(overall==='warn'?'黄灯 · 接近预警或含线性偏置':(maxDispRun.maxAbs>lim.dispLimit?`红灯 · 位移超预警线 (${lim.dispLimit} mm)`:'红灯 · 含校验和异常期'))):(overall==='ok'?'PASS · Stable':'REVIEW · Check Trends / QC')}</span></div><ul class="verdict-list">${pts.map(p=>`<li>${p}</li>`).join('')}</ul>`;
+  state.lastSummaryText = pts.map(p => p.replace(/<[^>]+>/g, '')).join('\n');
+
+  const qTh = isCN
+    ? ['显示','期号','观测时间 / 文件','校验和均值','校验和极差','最大位移 (mm)','峰值深度','线性 R²','线性修正','状态']
+    : ['Show','Run','Time / File','CS Mean','CS Spread','Max Disp (mm)','Peak Depth','Linear R²','Fix','Status'];
+  let qHtml = `<thead><tr>${qTh.map((h,i)=>`<th class="${i===2?'lft':(i<2||i>=8?'ctr':'')}">${h}</th>`).join('')}</tr></thead><tbody>`;
+  runs.forEach(r => {
+    const stLbl = isCN ? (r.st==='ok'?'正常':(r.st==='warn'?'留意':'异常')) : (r.st==='ok'?'OK':(r.st==='warn'?'Review':'Alert'));
+    qHtml += `<tr class="${r.survey.enabled?'':'dimmed'}">
+      <td class="ctr"><input type="checkbox" ${r.survey.enabled?'checked':''} onchange="state.surveys[${r.idx}].enabled=this.checked;renderAll();"></td>
+      <td class="ctr">#${r.idx+1}</td>
+      <td class="lft">${r.survey.label}</td>
+      <td>${fmt(r.c.csMean, 2)}</td>
+      <td class="${r.c.csSpread>lim.activeCsLimit?'hl-err':''}">${fmt(r.c.csSpread, 2)}</td>
+      <td class="${r.maxAbs>lim.dispLimit?'hl-err':'hl-diff'}">${r.maxVal>=0?'+':''}${fmt(r.maxVal, 2)}</td>
+      <td>${r.maxDepth} m</td>
+      <td>${fmt(r.fit.rsq, 3)}</td>
+      <td class="ctr"><input type="checkbox" ${r.survey.applyFix?'checked':''} ${r.idx===0?'disabled':''} onchange="state.surveys[${r.idx}].applyFix=this.checked;renderAll();"></td>
+      <td class="ctr"><span class="status-dot st-${r.st}">${stLbl}</span></td>
+    </tr>`;
+  });
+  document.getElementById('multi-qc-table').innerHTML = qHtml + '</tbody>';
+
+  const palette = ['#94A3B8','#64748B','#3B82F6','#0EA5E9','#14B8A6','#F59E0B','#F15A24','#DC2626'];
+  const pickColor = (i, tot) => tot <= 1 ? '#F15A24' : palette[Math.min(palette.length - 1, Math.round((i / (tot - 1)) * (palette.length - 1)))];
+
+  const cg = document.getElementById('charts-grid');
+  cg.className = 'charts-grid';
+
+  const overlaySeries = activeRuns.map((r, i) => ({
+    name: `#${r.idx+1}`,
+    vals: r.finalDisp,
+    ys: r.finalDisp,
+    color: pickColor(i, activeRuns.length),
+    width: i === activeRuns.length - 1 ? 2.6 : 1.7,
+    noDots: activeRuns.length > 5 && i < activeRuns.length - 1
+  }));
+  const ch1 = orient === 'vertical'
+    ? buildVerticalProfileChart({
+        title: isCN ? `${ax} 轴 · 多期深层水平位移叠画图` : `${ax}-Axis · Multi-Survey Displacement`,
+        sub: isCN ? '颜色由浅→深代表早期→最新期（上孔口、下孔底）' : 'Light→Dark shows progression over time',
+        depths,
+        series: overlaySeries,
+        xLabel: isCN ? '累计水平位移 (mm)' : 'Cumulative Displacement (mm)',
+        yLabel: isCN ? '深度 Depth (m)' : 'Depth (m)'
+      })
+    : buildHorizontalChart({
+        title: isCN ? `${ax} 轴 · 多期位移叠画图` : `${ax}-Axis · Multi-Survey Displacement`,
+        sub: isCN ? '颜色由浅→深代表时间演进' : 'Light→Dark = progression',
+        xs: depths,
+        series: overlaySeries,
+        yLabel: isCN ? '位移 (mm)' : 'Disp (mm)', xLabel: 'Depth (m)'
+      });
+
+  const dIdx = state.selectedDepthIdx;
+  const depthOpts = depths.map((d, i) => `<option value="${i}" ${i===dIdx?'selected':''}>Depth ${d}m</option>`).join('');
+  const ch2 = buildHorizontalChart({
+    title: isCN ? `关键深度时程曲线 (Depth ${depths[dIdx]} m)` : `Time-Series at Depth ${depths[dIdx]} m`,
+    sub: isCN ? '观察变形是加速外推还是趋稳收敛' : 'Track acceleration vs. stabilization',
+    xs: activeRuns.map(r => `#${r.idx+1}`),
+    series: [{ name: `Depth ${depths[dIdx]}m`, ys: activeRuns.map(r => r.finalDisp[dIdx]), color: '#F15A24', width: 2.4 }],
+    yLabel: isCN ? '累计位移 (mm)' : 'Disp (mm)',
+    xLabel: isCN ? '观测期次' : 'Survey Run',
+    extraControlHtml: `<select style="font-size:11.5px;padding:3px 6px;border-radius:5px;border:1px solid #DCE3E8;flex-shrink:0" onchange="state.selectedDepthIdx=parseInt(this.value,10);renderAll();">${depthOpts}</select>`
+  });
+
+  const ch3 = buildHorizontalChart({
+    title: isCN ? `${ax} 轴 · 多期校验和健康追踪` : `${ax}-Axis · Checksum Drift Tracking`,
+    sub: isCN ? '监测探头零偏均值与波动极差是否随时间漂移' : 'Monitors sensor zero drift & stability across runs',
+    xs: activeRuns.map(r => `#${r.idx+1}`),
+    series: [
+      { name: isCN ? '校验和极差' : 'CS Spread', ys: activeRuns.map(r=>r.c.csSpread), color: '#2B5C8F' },
+      { name: isCN ? '校验和均值' : 'CS Mean', ys: activeRuns.map(r=>r.c.csMean), color: '#138A72', dash: true }
+    ],
+    yLabel: 'mm', xLabel: isCN ? '观测期次' : 'Survey Run'
+  });
+
+  cg.innerHTML = ch1 + ch2 + ch3;
+
+  let tHtml = `<thead><tr><th>Depth</th>${activeRuns.map(r=>`<th>#${r.idx+1} ${r.survey.label.slice(-11)}${r.survey.applyFix?'*':''}</th>`).join('')}</tr></thead><tbody>`;
+  depths.forEach((d, i) => {
+    tHtml += `<tr><td>${d}</td>${activeRuns.map((r, ri) => `<td class="${ri===activeRuns.length-1?'hl-diff':''}">${fmt(r.finalDisp[i], 2)}</td>`).join('')}</tr>`;
+  });
+  document.getElementById('data-table').innerHTML = tHtml + '</tbody>';
+}
+
+function renderReference() {
+  const isCN = state.lang === 'cn';
+  document.getElementById('ref-grid').innerHTML = isCN ? `
+    <div class="ref-box m1">
+      <h4>模块一 · 单期成管与校验和质控</h4>
+      • <b>单点值</b> = (0° − 180°) / 2（消零偏）<br>
+      • <b>校验和</b> = 0° + 180°：导轮在 A 轴平面内，<b>B 轴极差通常比 A 轴略大</b>（尤其 &gt;40 m 深孔或接管处），工程上常允许 B 轴略宽于 A 轴。<br>
+      • 支持直接拖入 <b>.csv</b> 与 <b>.xlsx</b>（自动识别 6 列及 9 列格式）。
+    </div>
+    <div class="ref-box m2">
+      <h4>模块二 · 两期/多期对比与线性诊断</h4>
+      • <b>位移曲线</b> = Pᵢ − P₀（剥离钻孔初始 1°~2° 偏斜）<br>
+      • <b>斜率 k &amp; R²</b>：R² ≥ 0.90 呈笔直斜坡多为系统旋转误差；若 R² 很低（0.3~0.5），代表局部滑面鼓包或乱跳，<b>严禁强行修正</b>。
+    </div>
+    <div class="ref-box m3">
+      <h4>模块三 · 线性修正与多期风控红线</h4>
+      • <b>修正单点</b> = Δᵢ + k → 自底向上重算管型 → 核查残差<br>
+      • <b>预警与红线</b>：地铁/深基坑常用 <b>10~15 mm</b>、大型自然边坡常用 <b>30~50 mm</b>，正式工程以设计院《监测预警值》为准；严禁对真实悬臂前倾盲目线性修正！
+    </div>
+  ` : `
+    <div class="ref-box m1">
+      <h4>Module 1 · Single-Pass Profile &amp; QC</h4>
+      • <b>Interval</b> = (0° − 180°) / 2 (cancels zero bias)<br>
+      • <b>Checksum (A vs B)</b>: Guide wheels lie in the A-axis plane, so <b>B-axis spread is naturally slightly larger</b> (&gt;40 m holes / couplings); practice allows a slightly wider B-axis limit.<br>
+      • Native offline <b>.csv</b> &amp; <b>.xlsx</b> support.
+    </div>
+    <div class="ref-box m2">
+      <h4>Module 2 · Comparison &amp; Linear Diagnosis</h4>
+      • <b>Displacement</b> = Pᵢ − P₀ (removes initial casing tilt)<br>
+      • <b>Slope k &amp; R²</b>: R² ≥ 0.90 flags straight rotation ramp; low R² (0.3–0.5) signals local shear zone or noise — <b>never force linear fix</b>.
+    </div>
+    <div class="ref-box m3">
+      <h4>Module 3 · Correction &amp; Multi-Survey Guardrails</h4>
+      • <b>Corrected Interval</b> = Δᵢ + k → re-sum upward → check residual<br>
+      • <b>Alarm &amp; Guardrail</b>: Metro/excavation ~<b>10–15 mm</b> vs. large natural slopes ~<b>30–50 mm</b> (follow official design thresholds); never auto-correct genuine cantilever tilting!
+    </div>
+  `;
+}
+
+function bindTooltips() {
+  const tip = document.getElementById('tooltip');
+  document.querySelectorAll('.pt-dot').forEach(el => {
+    el.addEventListener('mouseenter', () => { tip.textContent = el.getAttribute('data-tip'); tip.style.display = 'block'; });
+    el.addEventListener('mousemove', e => { tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY - 28) + 'px'; });
+    el.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  clearTimeout(window._t); window._t = setTimeout(() => t.style.display = 'none', 2400);
+}
+
+function setLang(l) {
+  state.lang = l;
+  if (document.getElementById('ref-modal').classList.contains('open')) renderRefModalContent();
+  document.getElementById('lang-cn').classList.toggle('active', l === 'cn');
+  document.getElementById('lang-en').classList.toggle('active', l === 'en');
+  renderAll();
+}
+
+function setAxis(ax) {
+  state.axis = ax;
+  document.getElementById('tab-a').classList.toggle('active', ax === 'A');
+  document.getElementById('tab-b').classList.toggle('active', ax === 'B');
+  renderAll();
+}
+
+function removeSurvey(idx) {
+  state.surveys.splice(idx, 1);
+  if (state.activeSingleIdx >= state.surveys.length) state.activeSingleIdx = 0;
+  renderAll();
+}
+
+function clearAllFiles() {
+  state.surveys = [];
+  document.getElementById('file-input').value = '';
+  renderAll();
+}
+
+function copySummary() {
+  if (!state.lastSummaryText) return;
+  navigator.clipboard.writeText(state.lastSummaryText).then(() => showToast(I18N[state.lang].copied));
+}
+
+function exportCSV() {
+  const table = document.getElementById('data-table');
+  if (!table || !table.querySelector('tr')) return;
+  const rows = [...table.querySelectorAll('tr')].map(tr =>
+    [...tr.querySelectorAll('th,td')].map(td => `"${td.textContent.replace(/"/g, '""')}"`).join(',')
+  );
+  const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `SoilCreate_${state.axis}Axis_Analysis.csv`;
+  a.click();
+}
+
+function buildMultiDemoSurveys() {
+  const dates = ['2026-06-01','2026-06-08','2026-06-15','2026-06-22','2026-06-29','2026-07-06'];
+  const growth = [0, 0.22, 0.52, 0.90, 1.38, 1.75];
+  const out = [];
+  for (let p = 0; p < dates.length; p++) {
+    const A = [], B = [];
+    for (let i = 0; i < 40; i++) {
+      const d = (i + 1) * 0.5;
+      const baseTiltA = 3.2 * Math.sin(d * 0.22) + 1.5;
+      const baseTiltB = -1.8 * Math.cos(d * 0.18) + 0.8;
+      const shear = growth[p] * Math.exp(-((d - 11.5) ** 2) / 3.2);
+      const nA = Math.sin(p * 7 + i * 3) * 0.04;
+      const nB = Math.cos(p * 5 + i * 4) * 0.05;
+      const zeroA = -0.35 + p * 0.02, zeroB = -0.45 - p * 0.01;
+      const trueA = baseTiltA + shear + nA;
+      const trueB = baseTiltB + shear * 0.25 + nB;
+      const csJ = Math.sin(i * 1.9 + p * 2.3) * 0.08; A.push({ depth: d, v0: +(trueA + zeroA + csJ).toFixed(2), v180: +(-trueA + zeroA + csJ).toFixed(2) });
+      B.push({ depth: d, v0: +(trueB + zeroB).toFixed(2), v180: +(-trueB + zeroB).toFixed(2) });
+    }
+    out.push({
+      id: 'demo_' + p,
+      name: `Demo-SlipHole-${dates[p]}.csv`,
+      label: dates[p],
+      sortKey: dates[p].replace(/-/g, ''),
+      A, B, step: 0.5, enabled: true, applyFix: false
+    });
+  }
+  return out;
+}
+
+function loadDemo(which) {
+  if (which === 'two') {
+    state.surveys = DEMO.two.map(d => parseRowsToSurvey(parseCSVTextToRows(d.text), d.name));
+    document.getElementById('step-mode').value = '0.5';
+  } else if (which === 'one') {
+    state.surveys = DEMO.one.map(d => parseRowsToSurvey(parseCSVTextToRows(d.text), d.name));
+    document.getElementById('step-mode').value = '0.5';
+    document.getElementById('chart-orient').value = 'vertical';
+  } else {
+    state.surveys = buildMultiDemoSurveys();
+    state.selectedDepthIdx = 0;
+    document.getElementById('step-mode').value = '0.5';
+    document.getElementById('chart-orient').value = 'vertical';
+  }
+  state.activeSingleIdx = 0;
+  renderAll();
+}
+
+async function handleFiles(fileList) {
+  const arr = [...fileList];
+  if (arr.length === 0) return;
+  let added = 0;
+  for (const file of arr) {
+    try {
+      let rows;
+      if (/\.xlsx$/i.test(file.name)) {
+        const buf = await file.arrayBuffer();
+        rows = await parseXlsxToRows(buf);
+      } else {
+        const txt = await file.text();
+        rows = parseCSVTextToRows(txt);
+      }
+      const s = parseRowsToSurvey(rows, file.name);
+      state.surveys.push(s);
+      added++;
+    } catch (err) {
+      alert(`文件解析失败 (${file.name}): ${err.message}`);
+    }
+  }
+  if (added > 0) {
+    state.surveys.sort((a, b) => a.sortKey.localeCompare(b.sortKey));
+    if (state.surveys[0].step <= 0.55) document.getElementById('step-mode').value = '0.5';
+    renderAll();
+  }
+}
+
+document.getElementById('file-input').addEventListener('change', e => {
+  handleFiles(e.target.files);
+  e.target.value = '';
+});
+const dz = document.getElementById('drop-zone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.classList.remove('dragover');
+  handleFiles(e.dataTransfer.files);
+});
+
+
+function openRefModal() {
+  renderRefModalContent();
+  document.getElementById('ref-modal').classList.add('open');
+}
+function closeRefModal() {
+  document.getElementById('ref-modal').classList.remove('open');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeRefModal(); });
+
+function renderRefModalContent() {
+  const isCN = state.lang === 'cn';
+  const lim = getLimits();
+  document.getElementById('m-title').textContent = isCN
+    ? '技术规范、计算公式与判定标准参考'
+    : 'Technical Standards, Formulas & Diagnostic Criteria Reference';
+  document.getElementById('m-sub').textContent = isCN
+    ? 'SoilCreate SCIS-SI-01 · 国际 / 国内岩土监测规范依据与白盒质控阈值说明'
+    : 'SoilCreate SCIS-SI-01 · International / National Standards & Transparent QC Thresholds';
+
+  document.getElementById('m-body').innerHTML = isCN ? `
+    <div class="ref-sec">
+      <div class="ref-sec-title">一、算法与数据质控参考规范</div>
+      <div class="std-grid">
+        <div class="std-item">
+          <div class="std-code">ISO 18674-3</div>
+          <div class="std-desc">国际标准化组织《岩土工程勘察与试验 · 现场仪器监测 第3部分：测斜仪位移测量》，规范了 0°/180° 正反测消偏、校验和质控及孔底固定累加原理。</div>
+        </div>
+        <div class="std-item">
+          <div class="std-code">ASTM D6230</div>
+          <div class="std-desc">美国材料试验协会《探头式滑动测斜仪监测土体位移标准试验方法》，定义 0.5 m 轮距连续提拉、校验和诊断及系统误差分析方法。</div>
+        </div>
+        <div class="std-item">
+          <div class="std-code">GB 50497-2019</div>
+          <div class="std-desc">中国国家标准《建筑基坑工程监测技术标准》，规定了深层水平位移（测斜）的测点间距、初始基准建档（建议连测 2 次核验）与变形速率分析。</div>
+        </div>
+        <div class="std-item">
+          <div class="std-code">Dunnicliff Bias-Shift 修正法</div>
+          <div class="std-desc">国际岩土监测经典线性旋转误差修正方法：通过最小二乘拟合两期差值斜率 k，在单点值层级扣除恒定系统偏置并重新自底向上积分。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ref-sec">
+      <div class="ref-sec-title">二、核心数学计算公式</div>
+      <div class="formula-list">
+        <div class="f-item"><b>1. 校验和 (Checksum)：</b><code>0° + 180°</code><br>真实倾角相互抵消，理论上整孔为平稳常数（<code>2 × 探头零偏</code>）。</div>
+        <div class="f-item"><b>2. 消偏单点值 (Interval)：</b><code>Δ = (0° − 180°) / 2</code><br>抵消恒定零偏；按 1.0 m 步距换算时自动 <code>× 2</code>。</div>
+        <div class="f-item"><b>3. 孔底固定管型 (Profile)：</b><code>P(i) = Δ(i) + P(i+1)</code><br>孔底下方为 0，自底向上逐段累加；孔口固定 <code>ProfileK</code> 为自顶向下累加 <code>-Δ</code>。</div>
+        <div class="f-item"><b>4. 相对位移与线性修正：</b><code>D = P₂ − P₁</code><br>拟合 <code>y = kx + b</code> 得斜率 <code>k (SLOPE)</code> 与 <code>R² (RSQ)</code>；修正单点 <code>Δ′ = Δ + k</code> 后重算管型。</div>
+      </div>
+    </div>
+
+    <div class="ref-sec">
+      <div class="ref-sec-title">三、本平台内置红 / 黄 / 绿灯判定阈值（基于 SCIS-SI-01 ±2 mm/25 m 精度与工程经验）</div>
+      <table class="modal-table">
+        <thead><tr><th>模式 / 指标</th><th>🟢 绿灯（优良/正常）</th><th>🟡 黄灯（留意/核查）</th><th>🔴 红灯（异常/禁止误修）</th></tr></thead>
+        <tbody>
+          <tr><td>单点校验和标红</td><td>偏离整孔均值 ≤ 设定阈值</td><td>—</td><td><code>|单点校验和 − 均值| &gt; 阈值</code>（可选 ±0.5 / ±1.0 / ±2.0 mm）</td></tr>
+          <tr><td>单期校验和极差</td><td><code>≤ ${lim.activeCsWarn} mm</code>（厂内通常 &lt; 0.6）</td><td><code>${lim.activeCsWarn} ~ ${lim.activeCsLimit} mm</code>（局部波动）</td><td><code>&gt; ${lim.activeCsLimit} mm</code>（当前 A:${lim.csALimit} / B:${lim.csBLimit} mm；建议核查对深/接头后复测）</td></tr>
+          <tr><td>校验和均值 (2×零偏)</td><td><code>|均值| ≤ 2.0 mm</code></td><td><code>2.0 ~ 4.0 mm</code></td><td><code>&gt; 4.0 mm</code>（&gt; 3.5 时建议做探头零点校准）</td></tr>
+          <tr><td>双期线性旋转判定</td><td>顶端差 <code>≤ 2.0 mm</code> 且极差合格</td><td>顶端差 <code>&gt; 2.0 mm</code> 且 <code>R² ≥ 0.90</code>（识别为线性旋转偏置）</td><td>顶端差 <code>&gt; 2.0 mm</code> 且 <code>R² &lt; 0.75</code>（非线性变形或粗差，<b>严禁强行线性修正</b>）</td></tr>
+          <tr><td>双期修正后最大残差</td><td><code>≤ 1.5 mm</code>（重合优良）</td><td><code>1.5 ~ 3.0 mm</code></td><td><code>&gt; 3.0 mm</code>（修正后仍有局部凸起，警惕真实滑裂面）</td></tr>
+          <tr><td>多期校验和 / 峰值位移</td><td>极差 <code>≤ ${lim.activeCsWarn} mm</code>；峰值 <code>≤ ${lim.dispWarn} mm</code></td><td>极差 <code>${lim.activeCsWarn} ~ ${lim.activeCsLimit} mm</code>；峰值 <code>${lim.dispWarn} ~ ${lim.dispLimit} mm</code></td><td>极差 <code>&gt; ${lim.activeCsLimit} mm</code>（隐藏废期）；峰值 <code>&gt; ${lim.dispLimit} mm</code>（超位移预警红线）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ref-sec">
+      <div class="modal-note">
+        <b>重要工程说明（当前自定义设置：位移预警 ${lim.dispLimit} mm ｜ A 轴极差上限 ${lim.csALimit} mm ｜ B 轴极差上限 ${lim.csBLimit} mm）：</b><br>
+        1. <b>不同项目位移预警值不同：</b>比如地铁/深基坑可能 <b>10~15 mm</b> 就红色报警，而大型自然边坡可能 <b>30~50 mm</b> 才报警，正式工程必须以设计院给出的《监测预警值》为准（可直接在页面顶部输入框自定义）。<br>
+        2. <b>A 轴 vs B 轴校验和天然有差异：</b>导轮在 A 轴平面内，因此 <b>B 轴校验和极差通常比 A 轴略大</b>（尤其在 40 m 以上深孔或接管处）；工程上常允许 B 轴比 A 轴略宽一点（页面顶部已分别提供 A 轴与 B 轴独立极差上限输入框）。<br>
+        3. <b>线性旋转修正边界：</b>仅用于消除探头导轮磨损、更换探头或零位重调引起的系统偏置；若边坡或悬臂支护墙发生真实整体前倾，严禁盲目修正，须结合孔口全站仪 / GNSS 实测位移交叉验证。
+      </div>
+    </div>
+  ` : `
+    <div class="ref-sec">
+      <div class="ref-sec-title">1. Referenced Geotechnical Standards &amp; Methodologies</div>
+      <div class="std-grid">
+        <div class="std-item">
+          <div class="std-code">ISO 18674-3</div>
+          <div class="std-desc">Geotechnical investigation and testing — Field instrumentation Part 3: Inclinometers. Defines 0°/180° paired passes, checksum QC, and bottom-fixed cumulative integration.</div>
+        </div>
+        <div class="std-item">
+          <div class="std-code">ASTM D6230</div>
+          <div class="std-desc">Standard Test Method for Monitoring Ground Movement Using Probe-Type Inclinometers. Covers 0.5 m wheelbase continuous pulls, checksum diagnostics, and systematic error analysis.</div>
+        </div>
+        <div class="std-item">
+          <div class="std-code">GB 50497-2019</div>
+          <div class="std-desc">Technical Standard for Monitoring of Building Excavation Engineering. Specifies deep lateral displacement interval practices, dual-pass baseline verification, and deformation rate tracking.</div>
+        </div>
+        <div class="std-item">
+          <div class="std-code">Dunnicliff Bias-Shift Correction</div>
+          <div class="std-desc">Industry-standard least-squares bias-shift method: fits linear slope k to the profile difference curve, removes constant bias at the interval level, and re-integrates from the bottom up.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ref-sec">
+      <div class="ref-sec-title">2. Core Calculation Formulas</div>
+      <div class="formula-list">
+        <div class="f-item"><b>1. Checksum (QC):</b> <code>0° + 180°</code><br>True casing tilt cancels out, leaving a theoretically constant <code>2 × probe zero offset</code>.</div>
+        <div class="f-item"><b>2. Zero-Corrected Interval:</b> <code>Δ = (0° − 180°) / 2</code><br>Cancels constant zero bias; automatically scaled <code>× 2</code> when 1.0 m step mode is selected.</div>
+        <div class="f-item"><b>3. Bottom-Fixed Profile:</b> <code>P(i) = Δ(i) + P(i+1)</code><br>Sums intervals upward from zero below bottom; top-fixed <code>ProfileK</code> sums <code>-Δ</code> downward.</div>
+        <div class="f-item"><b>4. Displacement &amp; Linear Fix:</b> <code>D = P₂ − P₁</code><br>Fits <code>y = kx + b</code> via <code>SLOPE</code> &amp; <code>RSQ</code>; adds <code>k</code> to each interval (<code>Δ′ = Δ + k</code>) and re-integrates.</div>
+      </div>
+    </div>
+
+    <div class="ref-sec">
+      <div class="ref-sec-title">3. Built-In Traffic-Light Criteria (Based on SCIS-SI-01 ±2 mm/25 m Accuracy &amp; Field Practice)</div>
+      <table class="modal-table">
+        <thead><tr><th>Mode / Metric</th><th>🟢 Green (Pass / Good)</th><th>🟡 Yellow (Review)</th><th>🔴 Red (Alert / Do Not Force Fix)</th></tr></thead>
+        <tbody>
+          <tr><td>Single-Point Checksum</td><td>Within ± threshold of mean</td><td>—</td><td><code>|Checksum − Mean| &gt; threshold</code> (±0.5 / ±1.0 / ±2.0 mm selectable)</td></tr>
+          <tr><td>Single-Pass CS Spread</td><td><code>≤ ${lim.activeCsWarn} mm</code> (lab &lt; 0.6)</td><td><code>${lim.activeCsWarn} – ${lim.activeCsLimit} mm</code> (local fluctuation)</td><td><code>&gt; ${lim.activeCsLimit} mm</code> (A:${lim.csALimit} / B:${lim.csBLimit} mm; verify &amp; re-survey)</td></tr>
+          <tr><td>Checksum Mean (2×Zero)</td><td><code>|Mean| ≤ 2.0 mm</code></td><td><code>2.0 – 4.0 mm</code></td><td><code>&gt; 4.0 mm</code> (&gt; 3.5 recommends probe zero-calibration)</td></tr>
+          <tr><td>Dual-Pass Rotation Check</td><td>Top diff <code>≤ 2.0 mm</code> &amp; clean CS</td><td>Top diff <code>&gt; 2.0 mm</code> &amp; <code>R² ≥ 0.90</code> (linear rotation bias detected)</td><td>Top diff <code>&gt; 2.0 mm</code> &amp; <code>R² &lt; 0.75</code> (non-linear / noise — <b>NEVER force linear fix</b>)</td></tr>
+          <tr><td>Post-Fix Max |Residual|</td><td><code>≤ 1.5 mm</code> (tight overlap)</td><td><code>1.5 – 3.0 mm</code></td><td><code>&gt; 3.0 mm</code> (persistent local bulge — inspect for shear plane)</td></tr>
+          <tr><td>Multi-Survey CS / Peak</td><td>CS <code>≤ ${lim.activeCsWarn} mm</code>; Peak <code>≤ ${lim.dispWarn} mm</code></td><td>CS <code>${lim.activeCsWarn} – ${lim.activeCsLimit} mm</code>; Peak <code>${lim.dispWarn} – ${lim.dispLimit} mm</code></td><td>CS <code>&gt; ${lim.activeCsLimit} mm</code> (hide pass); Peak <code>&gt; ${lim.dispLimit} mm</code> (alarm limit exceeded)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ref-sec">
+      <div class="modal-note">
+        <b>Important Engineering Notes (Active Custom Limits: Disp. ${lim.dispLimit} mm | A-Axis CS ${lim.csALimit} mm | B-Axis CS ${lim.csBLimit} mm):</b><br>
+        1. <b>Project-Specific Displacement Alarm Limits Vary:</b> Metro stations or deep urban excavations may trigger red alarms at <b>10–15 mm</b>, whereas large natural slopes may allow <b>30–50 mm</b>. Always follow the official Monitoring Warning Thresholds specified by the geotechnical design engineer (adjustable directly in the top bar).<br>
+        2. <b>Natural Difference Between A-Axis &amp; B-Axis Checksums:</b> Because the probe guide wheels lie in the A-axis plane, the <b>B-axis checksum spread is naturally slightly larger than the A-axis</b> — especially in deep boreholes (&gt; 40 m) or near casing couplings. Field practice commonly permits a slightly wider checksum tolerance on the B-axis (A-axis and B-axis limits can be set independently at the top).<br>
+        3. <b>Linear Rotation Correction Scope:</b> Apply ONLY to systematic bias (wheel wear, probe swaps, or zero re-calibration). Never auto-correct genuine cantilever wall/slope tilting — always verify collar displacement via total station or GNSS.
+      </div>
+    </div>
+  `;
+}
+
+const _params = new URLSearchParams(location.search);
+loadDemo(_params.get('demo') || 'two');
+if (_params.get('modal') === 'ref') openRefModal();
+</script>
+</body>
+</html>
