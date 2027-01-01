@@ -175,6 +175,16 @@ export const youtubeVideos = {
   ],
   'software-demos': [
     {
+      id: 'cQxrU-rrlfY',
+      product: 'sliding-inclinometer',
+      image: '/images/tools/sliding-inclinometer-analyzer-preview.jpg',
+      title: {
+        en: 'Sliding Inclinometer Data Analyzer V2.0',
+        es: 'Analizador de Datos de Inclinómetro Deslizante V2.0'
+      },
+      topic: 'videoSlidingInclinometer'
+    },
+    {
       id: '9vxMiAKMZOc',
       image: '/images/products/sliding-inclinometer/sliding-inclinometer-blue-reel.jpg',
       title: {

@@ -368,6 +368,7 @@
       <button class="btn" onclick="loadDemo('one')" id="btn-demo-1">单期深孔示例 (39.5m)</button>
       <button class="btn btn-teal" onclick="loadDemo('multi')" id="btn-demo-m">多期监测示例 (6期)</button>
       <button class="btn" onclick="openRefModal()" id="btn-ref-modal">📘 规范与判定标准</button>
+      <button class="btn btn-soft" onclick="openVideoModal()" id="btn-video-modal">▶ Video Guide</button>
       <button class="btn" onclick="exportCSV()" id="btn-export">导出结果 CSV</button>
       <button class="btn btn-slate" onclick="window.print()" id="btn-print">打印 / 存PDF</button>
       <div class="lang-toggle">
@@ -503,6 +504,27 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="video-modal" onclick="if(event.target===this) closeVideoModal()">
+  <div class="modal-box" style="max-width:920px" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <div>
+        <h2 id="v-title">75-Second Video Walkthrough</h2>
+        <p id="v-sub">Single-Pass Checksum QC · Dual-Pass Bias-Shift Fix · Multi-Survey Landslide Tracking</p>
+      </div>
+      <button class="modal-close" onclick="closeVideoModal()" title="Close">×</button>
+    </div>
+    <div class="modal-body" style="padding:16px 20px 20px;background:#0F172A">
+      <div style="position:relative;width:100%;padding-top:56.25%;border-radius:8px;overflow:hidden;background:#000">
+        <iframe id="video-iframe" src="" title="SoilCreate Sliding Inclinometer Data Analyzer V2.0 Walkthrough" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:#CBD5E1">
+        <span id="v-note">0:00 Intro · 0:10 Single-Pass QC · 0:22 Bias-Shift Fix · 0:40 Multi-Survey · 1:00 ISO/ASTM & Export</span>
+        <a href="https://youtu.be/cQxrU-rrlfY" target="_blank" rel="noopener noreferrer" style="color:#FF9466;font-weight:700;text-decoration:none">Watch on YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="tooltip" id="tooltip"></div>
 <div class="toast" id="toast"></div>
 
@@ -526,6 +548,7 @@ const I18N = {
     demo1: '单期深孔示例 (39.5m)',
     demoM: '多期监测示例 (6期)',
     refBtn: '📘 规范与判定标准',
+    videoBtn: '▶ 演示视频',
     refMore: '查看完整规范、公式与红黄绿灯阈值 →',
     exportCsv: '导出结果 CSV',
     printPdf: '打印 / 存PDF',
@@ -567,6 +590,7 @@ const I18N = {
     demo1: 'Deep Hole Demo (39.5m)',
     demoM: 'Multi-Survey Demo (6 Runs)',
     refBtn: '📘 Standards & Criteria',
+    videoBtn: '▶ Video Guide',
     refMore: 'View Full Standards, Formulas & Thresholds →',
     exportCsv: 'Export CSV',
     printPdf: 'Print / PDF',
@@ -991,7 +1015,7 @@ function renderAll() {
 
   setTxt('ui-app-title', T.appTitle); setTxt('ui-app-sub', T.appSub);
   setTxt('btn-demo-2', T.demo2); setTxt('btn-demo-1', T.demo1); setTxt('btn-demo-m', T.demoM);
-  setTxt('btn-ref-modal', T.refBtn); setTxt('btn-ref-more', T.refMore); setTxt('btn-export', T.exportCsv); setTxt('btn-print', T.printPdf);
+  setTxt('btn-ref-modal', T.refBtn); setTxt('btn-video-modal', T.videoBtn); setTxt('btn-ref-more', T.refMore); setTxt('btn-export', T.exportCsv); setTxt('btn-print', T.printPdf);
   setTxt('ui-up-title', T.upTitle); setTxt('ui-up-sub', T.upSub);
   setTxt('ui-btn-add', T.btnAdd); setTxt('ui-btn-clear', T.btnClear);
   setTxt('ui-step-lbl', T.stepLbl); setTxt('opt-05', T.opt05); setTxt('opt-10', T.opt10);
@@ -1699,7 +1723,18 @@ function openRefModal() {
 function closeRefModal() {
   document.getElementById('ref-modal').classList.remove('open');
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeRefModal(); });
+function openVideoModal() {
+  const isCN = state.lang === 'cn';
+  document.getElementById('v-title').textContent = isCN ? '75 秒软件操作演示视频（英文版）' : '75-Second Video Walkthrough';
+  document.getElementById('v-sub').textContent = isCN ? '单期校验和质控 · 双期线性旋转修正 · 多期滑坡演进与报告导出' : 'Single-Pass Checksum QC · Dual-Pass Bias-Shift Fix · Multi-Survey Landslide Tracking';
+  document.getElementById('video-iframe').src = 'https://www.youtube.com/embed/cQxrU-rrlfY?autoplay=1&rel=0';
+  document.getElementById('video-modal').classList.add('open');
+}
+function closeVideoModal() {
+  document.getElementById('video-modal').classList.remove('open');
+  document.getElementById('video-iframe').src = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeRefModal(); closeVideoModal(); } });
 
 function renderRefModalContent() {
   const isCN = state.lang === 'cn';

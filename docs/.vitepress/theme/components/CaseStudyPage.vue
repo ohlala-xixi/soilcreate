@@ -99,6 +99,15 @@ const localizedCategories = computed(() => categories.map((category) => ({
 
 const articles = [
   {
+    title: 'Free Sliding Inclinometer Data Analyzer (CSV & XLSX): Checksum QC, Bias-Shift Correction & Multi-Survey Tracking',
+    href: '/solutions/free-sliding-inclinometer-data-analyzer-csv-xlsx',
+    categoryId: 'product-guides',
+    category: 'Product Guides',
+    image: '/images/tools/sliding-inclinometer-analyzer-preview.jpg',
+    imageAlt: 'SoilCreate Sliding Inclinometer Data Analyzer V2.0 showing R² linear bias-shift diagnostics and vertical borehole profiles',
+    summary: 'Free 100% browser-based analyzer for SCIS-SI-01 raw .CSV & .XLSX files: single-pass A0+A180 checksum QC, R² linear bias-shift fix, and multi-survey landslide tracking, with 75-second video walkthrough.'
+  },
+  {
     title: 'Sliding Inclinometer Raw CSV Data Guide: Decoding A0/A180, Checksum, Profile, ProfileK & N_Profile',
     href: '/solutions/sliding-inclinometer-raw-csv-data-guide',
     categoryId: 'product-guides',
@@ -380,6 +389,15 @@ const articles = [
 ]
 
 const spanishSolutionArticles = [
+  {
+    title: 'Analizador Gratuito de Datos de Inclinómetro Deslizante (CSV y XLSX): Checksum, Sesgo R² y Multicampaña',
+    href: '/es/solutions/analizador-gratuito-datos-inclinometro-deslizante-csv-xlsx',
+    categoryId: 'product-guides',
+    category: 'Guías de productos',
+    image: '/images/tools/sliding-inclinometer-analyzer-preview.jpg',
+    imageAlt: 'Analizador de Datos de Inclinómetro Deslizante SoilCreate V2.0 mostrando diagnóstico lineal R² y perfiles verticales',
+    summary: 'Herramienta gratuita 100 % en el navegador para archivos brutos .CSV y .XLSX de SCIS-SI-01: QC A0+A180, corrección lineal R² y monitoreo multicampaña, con video demostrativo de 75 s.'
+  },
   {
     title: 'Guía de Datos CSV del Inclinómetro Deslizante: A0/A180, Checksum, Profile, ProfileK y N_Profile',
     href: '/es/solutions/guia-datos-csv-inclinometro-deslizante',

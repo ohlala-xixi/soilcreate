@@ -109,5 +109,5 @@ Always compare surveys along the **same axis** (`A` vs. `A`, `B` vs. `B`) using 
 
 Want to verify your `SCIS-SI-01` raw CSV file before writing your report?
 - **Download the 1-Page Printable Cheat Sheet**: [SoilCreate Sliding Inclinometer Raw CSV Data Guide (PDF)](/specs/soilcreate-sliding-inclinometer-raw-csv-data-guide.pdf)
-- **Inspect Curves Free in Browser**: Upload your exported CSV directly into our [Inclinometer CSV Plotter](/tools/inclinometer-csv-plotter/) to check cumulative displacement and checksum profiles locally without uploading project data to external servers.
+- **Analyze Raw CSV & XLSX Free in Browser**: Drop your exported files directly into the [SoilCreate Sliding Inclinometer Data Analyzer V2.0](/tools/sliding-inclinometer-analyzer/) for single-pass checksum QC, `R²` bias-shift correction, and multi-survey tracking (100% local, zero upload), or use the lightweight [Inclinometer CSV Plotter](/tools/inclinometer-csv-plotter/).
 - **Need Full Instrument Specs or a Quote?** Explore the [SCIS-SI-01-A / SCIS-SI-01-B Portable Sliding Inclinometer](/products/deformation-monitoring/sliding-inclinometer) or [contact our engineering team](/contact).

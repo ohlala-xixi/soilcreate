@@ -107,5 +107,5 @@ Compare siempre campañas sobre el **mismo eje** (`A` contra `A`, `B` contra `B`
 ## Descargue la guía y valide sus archivos CSV
 
 - **Hoja de referencia rápida (PDF)**: [SoilCreate Sliding Inclinometer Raw CSV Data Guide (PDF · En inglés)](/specs/soilcreate-sliding-inclinometer-raw-csv-data-guide.pdf)
-- **Grafique sus CSV gratis en el navegador**: Pruebe el [Inclinometer CSV Plotter](/tools/inclinometer-csv-plotter/) para revisar curvas acumuladas y checksum localmente.
+- **Analice sus archivos CSV y XLSX gratis en el navegador**: Arrastre sus archivos brutos al [Analizador de Datos de Inclinómetro Deslizante SoilCreate V2.0](/tools/sliding-inclinometer-analyzer/) (QC de checksum, corrección lineal `R²` y seguimiento multicampaña 100 % local), o use el [Inclinometer CSV Plotter](/tools/inclinometer-csv-plotter/).
 - **Especificaciones del equipo**: Consulte el [Inclinómetro Deslizante Portátil SCIS-SI-01-A / SCIS-SI-01-B](/es/products/deformation-monitoring/sliding-inclinometer) o [contacte a nuestro equipo técnico](/es/contact).
